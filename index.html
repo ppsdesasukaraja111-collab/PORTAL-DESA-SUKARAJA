@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="emerald" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Desa Digital & Pelayanan Surat Mandiri — Desa Sukaraja</title>
+  <style>
+    /* =====================================================================
+       1. SISTEM DESAIN GOVTECH NUSANTARA (4 Preset Tema + Light/Dark Mode)
+       100% CSS Murni Tanpa CDN Eksternal
+       ===================================================================== */
+    :root, [data-theme="emerald"] {
+      --primary: #064E3B;
+      --primary-2: #059669;
+      --primary-glow: rgba(5, 150, 105, 0.28);
+      --primary-soft: rgba(5, 150, 105, 0.10);
+      --primary-border: rgba(5, 150, 105, 0.24);
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.15);
+      --bg: #F5F7F6;
+      --bg-mesh-1: rgba(5, 150, 105, 0.09);
+      --bg-mesh-2: rgba(212, 175, 55, 0.08);
+      --surface: #FFFFFF;
+      --surface-2: #EFF4F2;
+      --glass: rgba(255, 255, 255, 0.80);
+      --glass-border: rgba(15, 23, 42, 0.08);
+      --text: #0F172A;
+      --muted: #475569;
+      --light: #64748B;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --dot-color: rgba(15, 23, 42, 0.045);
+      --exec-bg: #081511;
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.11);
+      --warning: #D97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --info: #0284C7;
+      --info-soft: rgba(2, 132, 199, 0.11);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 22px 54px rgba(15, 23, 42, 0.14), 0 6px 18px rgba(15, 23, 42, 0.06);
+      --shadow-glow: 0 10px 28px -6px var(--primary-glow);
+    }
+
+    [data-theme="royal"] {
+      --primary: #0F172A; --primary-2: #1D4ED8; --primary-glow: rgba(29, 78, 216, 0.28);
+      --primary-soft: rgba(29, 78, 216, 0.10); --primary-border: rgba(29, 78, 216, 0.24);
+      --gold: #C9A227; --gold-soft: rgba(201, 162, 39, 0.15);
+      --bg: #F4F6FA; --bg-mesh-1: rgba(29, 78, 216, 0.08); --bg-mesh-2: rgba(201, 162, 39, 0.08);
+      --surface-2: #ECEFF6; --exec-bg: #0A1020;
+    }
+    [data-theme="terracotta"] {
+      --primary: #7C2D12; --primary-2: #C2410C; --primary-glow: rgba(194, 65, 12, 0.28);
+      --primary-soft: rgba(194, 65, 12, 0.10); --primary-border: rgba(194, 65, 12, 0.24);
+      --gold: #D97706; --gold-soft: rgba(217, 119, 6, 0.14);
+      --bg: #FAF7F5; --bg-mesh-1: rgba(194, 65, 12, 0.08); --bg-mesh-2: rgba(217, 119, 6, 0.08);
+      --surface-2: #F3ECE7; --exec-bg: #1A0F0A;
+    }
+    [data-theme="obsidian"] {
+      --primary: #115E59; --primary-2: #0D9488; --primary-glow: rgba(13, 148, 136, 0.28);
+      --primary-soft: rgba(13, 148, 136, 0.10); --primary-border: rgba(13, 148, 136, 0.24);
+      --gold: #F59E0B; --gold-soft: rgba(245, 158, 11, 0.15);
+      --bg: #F4F9F9; --bg-mesh-1: rgba(13, 148, 136, 0.08); --bg-mesh-2: rgba(245, 158, 11, 0.08);
+      --surface-2: #E9F2F2; --exec-bg: #071616;
+    }
+
+    [data-mode="dark"] {
+      --bg: #070B10;
+      --bg-mesh-1: rgba(16, 185, 129, 0.11);
+      --bg-mesh-2: rgba(212, 175, 55, 0.09);
+      --surface: #0F1620;
+      --surface-2: #161F2C;
+      --glass: rgba(15, 22, 32, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --text: #F1F5F9;
+      --muted: #CBD5E1;
+      --light: #94A3B8;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --dot-color: rgba(255, 255, 255, 0.045);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 26px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 10% 6%, var(--bg-mesh-1) 0px, transparent 48%),
+        radial-gradient(at 90% 14%, var(--bg-mesh-2) 0px, transparent 44%),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding-bottom: 88px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    @media (min-width: 960px) { body { padding-bottom: 0; } }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+    img { max-width: 100%; display: block; }
+    .num { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.3); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .anim-fade { animation: fadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-float { animation: floatY 4.8s ease-in-out infinite; }
+    .anim-float-slow { animation: floatY 5.8s ease-in-out infinite 0.7s; }
+    .spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
+
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 640px) { .container { padding: 0 24px; } }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .flex { display: flex; } .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; } .items-start { align-items: flex-start; } .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .justify-end { justify-content: flex-end; }
+    .gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-5 { gap: 20px; } .gap-6 { gap: 24px; }
+    .flex-1 { flex: 1; min-width: 0; } .shrink-0 { flex-shrink: 0; } .w-full { width: 100%; }
+    .mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; } .mt-8 { margin-top: 32px; }
+    .mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; } .mb-8 { margin-bottom: 32px; }
+    .text-xs { font-size: 12px; } .text-sm { font-size: 13.5px; } .text-base { font-size: 15px; } .text-lg { font-size: 18px; } .text-xl { font-size: 22px; } .text-2xl { font-size: 26px; }
+    .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; } .font-semibold { font-weight: 600; }
+    .text-muted { color: var(--muted); } .text-light { color: var(--light); } .text-primary { color: var(--primary-2); } .text-gold { color: var(--gold); } .text-danger { color: var(--danger); }
+    .text-center { text-align: center; } .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hidden { display: none !important; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-sm { padding: 14px 16px; border-radius: var(--radius-md); }
+    .card-glass {
+      background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+    }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--primary-border); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700;
+      transition: all 0.18s ease; white-space: nowrap; line-height: 1.2;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%); color: #fff; box-shadow: var(--shadow-glow); }
+    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, #B8901F 0%, var(--gold) 100%); color: #0F172A; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-2); border: 1px solid var(--primary-border); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(220,38,38,0.22); }
+    .btn-danger-solid { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+    .btn-xs { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary-2); border: 1px solid var(--primary-border); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(212,175,55,0.28); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-info { background: var(--info-soft); color: var(--info); }
+    .live-dot { width: 7px; height: 7px; border-radius: 99px; background: #10B981; animation: pulseDot 1.8s infinite; display: inline-block; }
+    .offline-dot { width: 7px; height: 7px; border-radius: 99px; background: #F59E0B; display: inline-block; }
+
+    /* Form Controls */
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .input, .select, .textarea {
+      width: 100%; padding: 10px 13px; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); background: var(--surface); color: var(--text);
+      font-size: 13.5px; outline: none; transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary-2); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .textarea { resize: vertical; min-height: 76px; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 13px; overflow: hidden;
+      background: #fff; border: 1.5px solid var(--gold); padding: 3px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-desktop { display: none; align-items: center; gap: 2px; background: var(--surface-2); padding: 4px; border-radius: 13px; border: 1px solid var(--border); }
+    @media (min-width: 960px) { .nav-desktop { display: flex; } }
+    .nav-btn { padding: 7px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: var(--muted); transition: all 0.15s; white-space: nowrap; }
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.active { background: var(--surface); color: var(--primary-2); font-weight: 700; box-shadow: var(--shadow-sm); }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text); display: inline-flex; align-items: center; justify-content: center;
+    }
+    .count-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px;
+      background: var(--danger); color: #fff; font-size: 10px; font-weight: 800;
+    }
+
+    /* Mobile Bottom Tab Bar */
+    .mobile-nav {
+      position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 45;
+      background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: var(--shadow-lg);
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 6px;
+    }
+    @media (min-width: 960px) { .mobile-nav { display: none; } }
+    .mnav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 6px 2px; border-radius: 13px; font-size: 10px; font-weight: 600; color: var(--light); gap: 3px;
+    }
+    .mnav-btn.active { background: var(--primary-soft); color: var(--primary-2); font-weight: 700; }
+
+    /* Hero */
+    .hero-split { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; padding: 14px 0 10px 0; }
+    @media (min-width: 960px) { .hero-split { grid-template-columns: 1.08fr 0.92fr; gap: 38px; padding: 24px 0 14px 0; } }
+    .hero-title { font-size: clamp(30px, 4.8vw, 50px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin: 14px 0; }
+    .text-gradient { background: linear-gradient(135deg, var(--primary-2) 0%, var(--gold) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .quick-track { display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 6px; box-shadow: var(--shadow-md); max-width: 490px; }
+    .quick-track input { flex: 1; border: none; background: transparent; padding: 8px 12px; outline: none; font-size: 13px; min-width: 0; }
+
+    .hero-visual { position: relative; padding: 14px 6px 28px 6px; }
+    .hero-frame { border-radius: 26px; overflow: hidden; aspect-ratio: 4/3; border: 1px solid var(--glass-border); box-shadow: var(--shadow-lg); background: var(--exec-bg); }
+    .hero-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .float-kades { position: absolute; bottom: 2px; left: -2px; max-width: 265px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+    .float-badge-top { position: absolute; top: 0; right: 2px; padding: 7px 12px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .float-qr { position: absolute; bottom: 4px; right: 4px; padding: 8px; text-align: center; }
+
+    /* Bento Gallery */
+    .gallery-bento { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 640px) { .gallery-bento { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) {
+      .gallery-bento { grid-template-columns: repeat(3, 1fr); }
+      .gallery-bento .g-featured { grid-column: span 2; }
+    }
+    .g-card { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--border); box-shadow: var(--shadow-sm); cursor: pointer; background: var(--exec-bg); text-align: left; padding: 0; }
+    .g-card.g-featured { aspect-ratio: 16/9; }
+    @media (min-width: 960px) { .g-card.g-featured { aspect-ratio: auto; min-height: 100%; } }
+    .g-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .g-card:hover img { transform: scale(1.06); }
+    .g-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.05) 35%, rgba(2,6,23,0.88) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; color: #fff; }
+
+    .avatar-ring { border-radius: 999px; overflow: hidden; flex-shrink: 0; border: 2.5px solid var(--gold); background: var(--surface-2); box-shadow: 0 4px 14px rgba(212,175,55,0.25); }
+    .avatar-ring img { width: 100%; height: 100%; object-fit: cover; }
+
+    .checkerboard {
+      height: 120px; border-radius: 12px; border: 1px dashed var(--border-strong);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px;
+      background-image: linear-gradient(45deg, #e5e7eb 25%, transparent 25%), linear-gradient(-45deg, #e5e7eb 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e5e7eb 75%), linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+      background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      background-color: #ffffff;
+    }
+    .checkerboard img { max-height: 100%; max-width: 100%; object-fit: contain; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 18px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 8px 15px; border-radius: 12px; font-size: 12.5px; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%); border-color: transparent; color: #fff; box-shadow: var(--shadow-glow); }
+
+    /* Admin Executive Sidebar */
+    .admin-shell { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    @media (min-width: 960px) { .admin-shell { grid-template-columns: 262px 1fr; } }
+    .admin-sidebar {
+      background: var(--exec-bg); color: #E2E8F0; border-radius: 22px; padding: 18px;
+      border: 1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow-lg);
+      position: sticky; top: 82px;
+    }
+    .admin-nav-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 600; color: #94A3B8;
+      text-align: left; transition: all 0.15s; margin-bottom: 3px;
+    }
+    .admin-nav-btn:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    .admin-nav-btn.active { background: linear-gradient(135deg, var(--primary-2) 0%, var(--primary) 100%); color: #fff; font-weight: 700; }
+
+    /* Timeline, Progress, Table */
+    .timeline { display: flex; flex-direction: column; gap: 14px; border-left: 2px solid var(--border-strong); padding-left: 18px; margin-left: 8px; }
+    .tl-item { position: relative; }
+    .tl-dot { position: absolute; left: -25px; top: 3px; width: 12px; height: 12px; border-radius: 99px; background: var(--border-strong); border: 2px solid var(--surface); }
+    .tl-item.done .tl-dot { background: var(--primary-2); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    .progress { width: 100%; height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+    .progress-bar { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary-2), var(--gold)); transition: width 0.35s ease; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 700; padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Modal & Lightbox */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 14px; overflow-y: auto;
+    }
+    .modal-box {
+      background: var(--surface); border-radius: 22px; width: 100%; max-width: 640px;
+      max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: var(--shadow-lg); border: 1px solid var(--border); animation: fadeUp 0.2s ease;
+    }
+    .modal-box.modal-lg { max-width: 920px; }
+    .modal-header { padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; font-size: 13.5px; }
+    .modal-footer { padding: 12px 20px; border-top: 1px solid var(--border); background: var(--surface-2); display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    .lb-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; }
+    .lb-thumb { width: 68px; height: 46px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; opacity: 0.55; flex-shrink: 0; padding: 0; }
+    .lb-thumb.active { border-color: var(--gold); opacity: 1; }
+    .lb-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Toast */
+    .toast-wrap { position: fixed; bottom: 84px; right: 14px; z-index: 80; display: flex; flex-direction: column; gap: 8px; max-width: 340px; pointer-events: none; }
+    @media (min-width: 960px) { .toast-wrap { bottom: 20px; } }
+    .toast { pointer-events: auto; padding: 12px 14px; border-radius: 14px; color: #fff; font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,0.12); animation: fadeUp 0.2s ease; }
+    .toast-success { background: #0B1914; border-left: 4px solid #10B981; }
+    .toast-error { background: #450A0A; border-left: 4px solid #EF4444; }
+    .toast-warning { background: #451A03; border-left: 4px solid #F59E0B; }
+
+    .alert { padding: 11px 14px; border-radius: 13px; font-size: 12.5px; display: flex; gap: 8px; align-items: flex-start; }
+    .alert-warning { background: var(--warning-soft); border: 1px solid rgba(217,119,6,0.28); color: var(--warning); }
+    .alert-danger { background: var(--danger-soft); border: 1px solid rgba(220,38,38,0.28); color: var(--danger); }
+    .alert-success { background: var(--success-soft); border: 1px solid rgba(5,150,105,0.28); color: var(--success); }
+
+    .exec-footer { background: var(--exec-bg); color: #CBD5E1; padding: 40px 0 26px 0; margin-top: 44px; border-top: 1px solid rgba(255,255,255,0.08); }
+
+    /* Surat A4 Resmi (Selalu Kertas Putih) */
+    .a4-preview {
+      background: #FFFFFF !important; color: #000000 !important; padding: 30px 36px;
+      border: 1px solid #CBD5E1; border-radius: 10px;
+      font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5;
+    }
+    .kop-double-line { border-top: 3px solid #000; border-bottom: 1px solid #000; height: 5px; margin: 10px 0 18px 0; }
+    #print-area { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 1.5cm 1.8cm; }
+      body { background: #fff !important; padding: 0 !important; background-image: none !important; }
+      #app-shell, #mobile-nav, #modal-root, #toast-container { display: none !important; }
+      #print-area { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#beranda" class="brand" data-nav="beranda">
+          <div class="brand-logo" id="header-logo"></div>
+          <div style="min-width:0;line-height:1.18;">
+            <div id="nav-nama-desa" class="font-extrabold text-sm truncate">Desa Sukaraja</div>
+            <div id="nav-sub-desa" class="text-xs text-light truncate">Praya Timur • Lombok Tengah</div>
+          </div>
+        </a>
+
+        <nav class="nav-desktop">
+          <button type="button" class="nav-btn active" data-nav="beranda">Beranda</button>
+          <button type="button" class="nav-btn" data-nav="profil">Profil</button>
+          <button type="button" class="nav-btn" data-nav="transparansi">Transparansi</button>
+          <button type="button" class="nav-btn" data-nav="layanan">Layanan Surat</button>
+          <button type="button" class="nav-btn" data-nav="potensi">UMKM & Berita</button>
+          <button type="button" class="nav-btn" data-nav="pengaduan">Lapor Warga</button>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="conn-badge" class="badge badge-warning hidden" style="font-size:10px;"></span>
+          <button type="button" id="mode-toggle-btn" class="icon-btn" data-action="toggle-mode" title="Ganti Mode Terang / Gelap"></button>
+          <button type="button" class="btn btn-primary btn-sm" data-nav="admin">
+            <span id="top-admin-icon"></span>
+            <span>Admin</span>
+            <span id="top-admin-badge" class="count-dot hidden">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-main" class="container anim-fade" style="padding-top:18px; padding-bottom:24px; min-height:calc(100vh - 220px);"></main>
+
+    <footer class="exec-footer">
+      <div class="container">
+        <div class="grid grid-3 gap-6 text-sm">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div id="footer-logo" style="width:42px;height:42px;background:#fff;border-radius:12px;padding:3px;border:1.5px solid var(--gold);flex-shrink:0;"></div>
+              <div>
+                <div id="footer-nama-desa" class="font-extrabold text-base" style="color:#fff;">Desa Sukaraja</div>
+                <div class="text-xs" style="color:var(--gold);">Portal Desa Digital Resmi</div>
+              </div>
+            </div>
+            <p id="footer-alamat" class="text-xs" style="color:#94A3B8;margin:0 0 10px 0;"></p>
+            <span id="footer-jam" class="badge badge-gold"></span>
+          </div>
+          <div>
+            <div class="font-bold mb-3 text-sm" style="color:#fff;">Navigasi Cepat</div>
+            <div class="grid grid-2 gap-2 text-xs" style="color:#94A3B8;">
+              <button type="button" style="text-align:left;" data-nav="beranda">Beranda & Galeri</button>
+              <button type="button" style="text-align:left;" data-nav="profil">Profil & Perangkat</button>
+              <button type="button" style="text-align:left;" data-nav="transparansi">Transparansi APBDes</button>
+              <button type="button" style="text-align:left;" data-nav="layanan">Layanan Surat</button>
+              <button type="button" style="text-align:left;" data-nav="potensi">UMKM & Berita</button>
+              <button type="button" style="text-align:left;" data-nav="pengaduan">Lapor Warga</button>
+            </div>
+          </div>
+          <div>
+            <div class="font-bold mb-3 text-sm" style="color:#fff;">Layanan & Kontak</div>
+            <p class="text-xs" style="color:#94A3B8;margin:0 0 12px 0;">Terhubung langsung dengan admin pelayanan Pemerintah Desa.</p>
+            <div class="flex flex-wrap gap-2">
+              <a id="footer-wa-link" href="#" target="_blank" rel="noopener" class="btn btn-gold btn-sm">WhatsApp Desa</a>
+              <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.06);color:#fff;border-color:rgba(255,255,255,0.16);" data-nav="admin">Panel Admin</button>
+            </div>
+          </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.08);margin-top:24px;padding-top:14px;" class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div id="footer-copyright">© 2026 Pemerintah Desa Sukaraja</div>
+          <div style="color:#64748B;">GovTech Nusantara • Code.gs v2.0 Ready</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav">
+    <button type="button" class="mnav-btn active" data-nav="beranda"><span data-icon="home"></span><span>Beranda</span></button>
+    <button type="button" class="mnav-btn" data-nav="layanan"><span data-icon="file"></span><span>Surat</span></button>
+    <button type="button" class="mnav-btn" data-nav="potensi"><span data-icon="store"></span><span>UMKM</span></button>
+    <button type="button" class="mnav-btn" data-nav="pengaduan"><span data-icon="megaphone"></span><span>Lapor</span></button>
+    <button type="button" class="mnav-btn" data-nav="admin"><span data-icon="lock"></span><span>Admin</span></button>
+  </nav>
+
+  <div id="toast-container" class="toast-wrap"></div>
+
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box">
+      <div class="modal-header">
+        <div id="modal-title" class="font-extrabold text-base">Modal</div>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="print-area"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =====================================================================
+       1. KONFIGURASI KONEKSI BACKEND GOOGLE APPS SCRIPT (Code.gs v2.0)
+       ===================================================================== */
+    const DEFAULT_GAS_URL = ""; // Tempel URL Web App /exec Google Apps Script di sini jika ingin langsung hardcoded untuk GitHub Pages
+
+    const KEYS = {
+      GAS_URL: 'pdd_gas_url',
+      TOKEN: 'pdd_admin_token',
+      CACHE: 'pdd_cache_v2'
+    };
+
+    const mem = {};
+    const safeStorage = {
+      get(k) {
+        try { if (window.localStorage) { const v = window.localStorage.getItem(k); if (v !== null) return v; } } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+      },
+      set(k, v) {
+        mem[k] = String(v);
+        try { if (window.localStorage) { window.localStorage.setItem(k, String(v)); return true; } } catch (e) {
+          if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
+            toast('Penyimpanan lokal penuh. Gunakan URL/Drive atau hapus foto lama.', 'warning');
+          }
+        }
+        return false;
+      },
+      remove(k) {
+        delete mem[k];
+        try { if (window.localStorage) window.localStorage.removeItem(k); } catch (e) {}
+      }
+    };
+
+    function getActiveGasUrl() {
+      const saved = (safeStorage.get(KEYS.GAS_URL) || '').trim();
+      return saved || (DEFAULT_GAS_URL || '').trim();
+    }
+
+    function getStorageInfo() {
+      let bytes = 0;
+      try { bytes = new Blob([JSON.stringify(db)]).size; } catch (e) { bytes = (JSON.stringify(db) || '').length; }
+      const max = 4.5 * 1024 * 1024;
+      return {
+        bytes,
+        pct: Math.min(100, Math.round((bytes / max) * 100)),
+        label: bytes > 1048576 ? (bytes / 1048576).toFixed(2) + ' MB' : (bytes / 1024).toFixed(1) + ' KB'
+      };
+    }
+
+    /* =====================================================================
+       2. IKON SVG & ILUSTRASI SVG LOKAL (100% OFFLINE)
+       ===================================================================== */
+    const ICONS = {
+      home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>',
+      file: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>',
+      chart: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg>',
+      store: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21v-7h6v7"/></svg>',
+      megaphone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 5v-6l8-4V5l-8-4v6L6 11H4a1 1 0 0 0-1 1z"/></svg>',
+      lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+      moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+      eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+      arrow: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>'
+    };
+
+    const DEFAULT_LOGO_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 3L57 13V31C57 47 46 58 32 61.5C18 58 7 47 7 31V13L32 3Z" fill="#064E3B"/><path d="M32 9L51 16.5V31C51 43.2 42.5 52 32 55C21.5 52 13 43.2 13 31V16.5L32 9Z" fill="none" stroke="#D4AF37" stroke-width="2.2"/><path d="M32 18L42 36H22L32 18Z" fill="#D4AF37"/><path d="M19 42.5C24 39 40 39 45 42.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>'
+    );
+
+    function makeAvatarSvg(name, bgHex) {
+      const init = String(name || 'DS').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="${bgHex || '#064E3B'}"/><circle cx="60" cy="44" r="22" fill="rgba(255,255,255,0.2)"/><path d="M22 110C22 82 40 72 60 72C80 72 98 82 98 110" fill="rgba(255,255,255,0.16)"/><text x="60" y="69" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#fff">${init}</text></svg>`
+      );
+    }
+
+    function makeSceneSvg(title, sub, c1, c2, acc) {
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="630" cy="115" r="72" fill="${acc}" opacity="0.85"/><path d="M0 360 Q180 250 380 340 T800 300 L800 500 L0 500 Z" fill="rgba(255,255,255,0.13)"/><path d="M0 400 Q240 320 470 390 T800 365 L800 500 L0 500 Z" fill="rgba(2,6,23,0.28)"/><rect x="40" y="388" width="720" height="72" rx="16" fill="rgba(2,6,23,0.44)"/><text x="66" y="421" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#fff">${title}</text><text x="66" y="446" font-family="Arial,sans-serif" font-size="15" fill="rgba(255,255,255,0.88)">${sub}</text></svg>`
+      );
+    }
+
+    const HERO_DEFAULT_SVG = makeSceneSvg('Desa Sukaraja • Lombok Tengah', 'Panorama Perbukitan & Persawahan Praya Timur', '#064E3B', '#0F766E', '#D4AF37');
+    const getLogoSrc = () => db.pengaturan.logoUrl || DEFAULT_LOGO_SVG;
+    const getHeroSrc = () => db.pengaturan.heroBannerUrl || HERO_DEFAULT_SVG;
+    const getKadesSrc = () => db.pengaturan.fotoKadesUrl || makeAvatarSvg(db.pengaturan.namaKades, '#064E3B');
+    const getSekdesSrc = () => db.pengaturan.fotoSekdesUrl || makeAvatarSvg(db.pengaturan.namaSekdes, '#1D4ED8');
+    const getPerangkatSrc = (p, i) => p.fotoUrl || makeAvatarSvg(p.nama, ['#064E3B','#1D4ED8','#7C2D12','#0D9488','#334155','#B45309'][i % 6]);
+
+    /* =====================================================================
+       3. GENERATOR QR CODE SVG MURNI VALID ISO/IEC 18004 (Byte Mode, EC L)
+       ===================================================================== */
+    const QR_GF_EXP = new Uint8Array(512), QR_GF_LOG = new Uint8Array(256);
+    (function initGF() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        QR_GF_EXP[i] = x; QR_GF_LOG[x] = i;
+        x <<= 1; if (x & 256) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+    })();
+    function qrMul(a, b) { return (a === 0 || b === 0) ? 0 : QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]]; }
+    function qrRsGen(deg) {
+      let g = [1];
+      for (let i = 0; i < deg; i++) {
+        const ng = new Array(g.length + 1).fill(0);
+        for (let j = 0; j < g.length; j++) {
+          ng[j] ^= g[j];
+          ng[j + 1] ^= qrMul(g[j], QR_GF_EXP[i]);
+        }
+        g = ng;
+      }
+      return g;
+    }
+    function qrRsEncode(data, ecLen) {
+      const gen = qrRsGen(ecLen);
+      const buf = data.concat(new Array(ecLen).fill(0));
+      for (let i = 0; i < data.length; i++) {
+        const coef = buf[i];
+        if (coef !== 0) {
+          for (let j = 0; j < gen.length; j++) buf[i + j] ^= qrMul(gen[j], coef);
+        }
+      }
+      return buf.slice(data.length);
+    }
+    const QR_VERSIONS = [
+      null,
+      { size: 21, dataCw: 19, ecCw: 7,  align: [] },
+      { size: 25, dataCw: 34, ecCw: 10, align: [6, 18] },
+      { size: 29, dataCw: 55, ecCw: 15, align: [6, 22] },
+      { size: 33, dataCw: 80, ecCw: 20, align: [6, 26] }
+    ];
+    function qrEncodeMatrix(text) {
+      const bytes = [];
+      for (let i = 0; i < text.length; i++) {
+        const c = text.charCodeAt(i);
+        if (c < 0x80) bytes.push(c);
+        else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+        else bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+      }
+      let ver = 1;
+      while (ver < 4 && (bytes.length + 2) > QR_VERSIONS[ver].dataCw) ver++;
+      const cfg = QR_VERSIONS[ver], data = bytes.slice(0, cfg.dataCw - 2);
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+      pushBits(0b0100, 4); // Byte mode
+      pushBits(data.length, 8);
+      data.forEach(b => pushBits(b, 8));
+      pushBits(0, Math.min(4, cfg.dataCw * 8 - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+      const cw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; cw.push(b);
+      }
+      let pad = 0xEC;
+      while (cw.length < cfg.dataCw) { cw.push(pad); pad = pad === 0xEC ? 0x11 : 0xEC; }
+      const ec = qrRsEncode(cw, cfg.ecCw);
+      const fullCw = cw.concat(ec);
+
+      const n = cfg.size;
+      const mat = Array.from({ length: n }, () => new Array(n).fill(false));
+      const func = Array.from({ length: n }, () => new Array(n).fill(false));
+      const setF = (r, c, v) => { if (r >= 0 && c >= 0 && r < n && c < n) { mat[r][c] = v; func[r][c] = true; } };
+      const finder = (or, oc) => {
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const v = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+          setF(or + r, oc + c, v);
+        }
+      };
+      finder(0, 0); finder(0, n - 7); finder(n - 7, 0);
+      if (cfg.align.length) {
+        const ar = cfg.align[1], ac = cfg.align[1];
+        for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) {
+          setF(ar + r, ac + c, Math.max(Math.abs(r), Math.abs(c)) !== 1);
+        }
+      }
+      for (let i = 8; i < n - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+      setF(n - 8, 8, true); // dark module
+      for (let i = 0; i < 9; i++) { if (!func[8][i]) func[8][i] = true; if (!func[i][8]) func[i][8] = true; }
+      for (let i = 0; i < 8; i++) { func[8][n - 1 - i] = true; func[n - 1 - i][8] = true; }
+
+      const allBits = [];
+      fullCw.forEach(b => { for (let i = 7; i >= 0; i--) allBits.push((b >>> i) & 1); });
+      let bi = 0, up = true;
+      for (let col = n - 1; col >= 1; col -= 2) {
+        if (col === 6) col--;
+        for (let i = 0; i < n; i++) {
+          const r = up ? (n - 1 - i) : i;
+          for (let d = 0; d < 2; d++) {
+            const c = col - d;
+            if (!func[r][c]) {
+              const bit = bi < allBits.length ? allBits[bi++] === 1 : false;
+              mat[r][c] = ((r + c) % 2 === 0) ? !bit : bit; // mask 0
+            }
+          }
+        }
+        up = !up;
+      }
+      // Format info EC L (01) + Mask 0 (000) -> BCH = 0x77C4
+      const fmt = 0x77C4;
+      const fb = (i) => ((fmt >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) mat[8][i] = fb(14 - i);
+      mat[8][7] = fb(8); mat[8][8] = fb(7); mat[7][8] = fb(6);
+      for (let i = 0; i <= 5; i++) mat[5 - i][8] = fb(5 - i);
+      for (let i = 0; i <= 7; i++) mat[8][n - 1 - i] = fb(i);
+      for (let i = 0; i <= 6; i++) mat[n - 1 - i][8] = fb(14 - i);
+      return mat;
+    }
+
+    function generateQrSvg(text, size) {
+      size = size || 96;
+      const mat = qrEncodeMatrix(String(text || 'SRJ'));
+      const n = mat.length, quiet = 2, total = n + quiet * 2;
+      const cell = size / total;
+      let rects = '';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (mat[r][c]) {
+            rects += `<rect x="${((c + quiet) * cell).toFixed(2)}" y="${((r + quiet) * cell).toFixed(2)}" width="${(cell + 0.08).toFixed(2)}" height="${(cell + 0.08).toFixed(2)}" fill="#000"/>`;
+          }
+        }
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="QR Code"><rect width="${size}" height="${size}" fill="#fff"/>${rects}</svg>`;
+    }
+
+    /* =====================================================================
+       4. DATA DEFAULT (Sesuai Exact Field Names Code.gs v2.0)
+       ===================================================================== */
+    function getDefaultDB() {
+      return {
+        pengaturan: {
+          namaDesa: 'Desa Sukaraja',
+          kecamatan: 'Praya Timur',
+          kabupaten: 'Lombok Tengah',
+          provinsi: 'Nusa Tenggara Barat',
+          kodePos: '83581',
+          alamatKantor: 'Jl. Utama Desa Sukaraja, Kec. Praya Timur, Kab. Lombok Tengah, NTB',
+          emailDesa: 'pemdes@sukaraja.desa.id',
+          waAdmin: '081900000000',
+          jamLayanan: 'Senin – Kamis 08.00–14.30 | Jumat 08.00–11.30 WITA',
+          namaKades: 'Amir Hamzah',
+          namaSekdes: 'Sekretaris Desa Sukaraja',
+          formatNomorSurat: '{SEQ}/DS-SRJ/{ROMAN}/{YEAR}',
+          urutanNomorSurat: '2',
+          tahunNomorSurat: '2026',
+          temaDefault: 'emerald',
+          darkModeDefault: 'false',
+          tagline: 'Pelayanan Cepat, Transparan & Modern dari Genggaman Anda',
+          sambutanKades: 'Assalamu’alaikum Warahmatullahi Wabarakatuh. Portal Digital Desa Sukaraja hadir sebagai wujud pelayanan publik yang cepat, terbuka, dan dekat dengan warga.',
+          visi: 'Terwujudnya Desa Sukaraja yang Maju, Mandiri, Sejahtera, dan Transparan Berbasis Pelayanan Digital.',
+          misi: '1. Meningkatkan kualitas pelayanan publik berbasis digital.\n2. Mendorong transparansi anggaran dan pembangunan desa.\n3. Menggerakkan ekonomi kerakyatan melalui UMKM & BUMDes.',
+          logoUrl: '', heroBannerUrl: '', fotoKadesUrl: '', fotoSekdesUrl: '', stempelUrl: '', ttdKadesUrl: ''
+        },
+        perangkat: [
+          { id: 'prk-01', nama: 'Amir Hamzah', jabatan: 'Kepala Desa', kategori: 'Pimpinan', nipInfo: 'Periode Aktif', noWa: '081900000000', fotoUrl: '', urutan: 1, aktif: true },
+          { id: 'prk-02', nama: 'Sekretaris Desa Sukaraja', jabatan: 'Sekretaris Desa', kategori: 'Sekretariat', nipInfo: 'NIP / SK', noWa: '', fotoUrl: '', urutan: 2, aktif: true },
+          { id: 'prk-03', nama: 'Kaur Keuangan', jabatan: 'Kaur Keuangan', kategori: 'Kaur', nipInfo: 'SK Kepala Desa', noWa: '', fotoUrl: '', urutan: 3, aktif: true },
+          { id: 'prk-04', nama: 'Kasi Pelayanan', jabatan: 'Kasi Pelayanan', kategori: 'Kasi', nipInfo: 'SK Kepala Desa', noWa: '', fotoUrl: '', urutan: 4, aktif: true }
+        ],
+        galeri: [
+          { id: 'gal-01', judul: 'Musyawarah Perencanaan Pembangunan 2027', kategori: 'Pemerintahan', tanggal: '2026-12-10', deskripsi: 'Musrenbangdes penyusunan prioritas program pembangunan bersama BPD dan tokoh masyarakat.', fotoUrl: makeSceneSvg('Musrenbangdes 2027', 'Aula Kantor Desa Sukaraja', '#064E3B', '#059669', '#D4AF37'), featured: true, urutan: 1 },
+          { id: 'gal-02', judul: 'Gotong Royong Pembersihan Saluran Irigasi', kategori: 'Pembangunan', tanggal: '2026-12-15', deskripsi: 'Partisipasi warga menjaga saluran pertanian tetap lancar menyambut musim tanam.', fotoUrl: makeSceneSvg('Gotong Royong Irigasi', 'Dusun Sukaraja Timur', '#0F172A', '#1D4ED8', '#C9A227'), featured: false, urutan: 2 },
+          { id: 'gal-03', judul: 'Pelayanan Kesehatan Posyandu & Lansia', kategori: 'Sosial', tanggal: '2026-12-18', deskripsi: 'Pemeriksaan rutin balita, ibu hamil, dan lansia bersama bidan desa & kader.', fotoUrl: makeSceneSvg('Posyandu Terpadu', 'Layanan Kesehatan 6 Dusun', '#7C2D12', '#C2410C', '#F59E0B'), featured: false, urutan: 3 },
+          { id: 'gal-04', judul: 'Bazar UMKM & Kerajinan Ketak Sasak', kategori: 'UMKM', tanggal: '2026-12-02', deskripsi: 'Pameran produk unggulan lokal: kopi, madu hutan, anyaman ketak, dan tenun Sasak.', fotoUrl: makeSceneSvg('Bazar UMKM Lokal', 'Halaman BUMDes Sukaraja', '#92400E', '#D97706', '#FEF3C7'), featured: false, urutan: 4 },
+          { id: 'gal-05', judul: 'Pavingisasi Jalan Usaha Tani Dusun Lendang', kategori: 'Pembangunan', tanggal: '2026-11-26', deskripsi: 'Peningkatan akses distribusi hasil panen warga sepanjang 650 meter.', fotoUrl: makeSceneSvg('Jalan Usaha Tani', 'Dusun Lendang • Progres 90%', '#115E59', '#0D9488', '#FBBF24'), featured: false, urutan: 5 },
+          { id: 'gal-06', judul: 'Festival Budaya & Tradisi Desa Sukaraja', kategori: 'Budaya', tanggal: '2026-11-19', deskripsi: 'Pelestarian seni tradisional Sasak sebagai daya tarik wisata dan kebersamaan warga.', fotoUrl: makeSceneSvg('Festival Budaya Sasak', 'Lapangan Desa Sukaraja', '#1E293B', '#475569', '#D4AF37'), featured: false, urutan: 6 }
+        ],
+        umkm: [
+          { id: 'umkm-01', namaUsaha: 'Kerajinan Tenun & Anyaman Sukaraja', pemilik: 'Kelompok UMKM Wanita', kategori: 'Kerajinan', hargaMulai: 75000, deskripsi: 'Produk anyaman tangan khas warga lokal untuk suvenir dan kebutuhan rumah.', noWa: '081900000000', fotoUrl: makeSceneSvg('Anyaman & Tenun', 'Karya UMKM Sukaraja', '#92400E', '#D97706', '#FEF3C7'), aktif: true },
+          { id: 'umkm-02', namaUsaha: 'Kopi Robusta Lokal Sukaraja', pemilik: 'Kelompok Tani Karya', kategori: 'Kuliner', hargaMulai: 55000, deskripsi: 'Sangrai medium-dark aroma kuat, diproses higienis kemasan 250gr.', noWa: '081900000000', fotoUrl: makeSceneSvg('Kopi Robusta', 'Mulai Rp 55.000', '#7C2D12', '#B45309', '#FDE68A'), aktif: true },
+          { id: 'umkm-03', namaUsaha: 'Madu Hutan Asli Lombok', pemilik: 'Kelompok Tani Hutan', kategori: 'Kuliner', hargaMulai: 75000, deskripsi: 'Madu murni tanpa campuran, siap kirim ke seluruh Indonesia.', noWa: '081900000000', fotoUrl: makeSceneSvg('Madu Hutan Asli', 'Botol 350ml Murni', '#064E3B', '#059669', '#D4AF37'), aktif: true }
+        ],
+        berita: [
+          { id: 'brt-01', judul: 'Peluncuran Layanan Surat Mandiri Online Desa Sukaraja', kategori: 'Pengumuman', tanggal: '2026-12-20', ringkasan: 'Warga kini dapat mengajukan surat keterangan langsung dari HP dan melacak statusnya secara real-time.', isi: 'Pemerintah Desa Sukaraja meluncurkan portal layanan mandiri guna memangkas waktu antre di kantor desa. Setiap surat yang terbit dilengkapi QR Code validasi resmi.', fotoUrl: makeSceneSvg('Portal Desa Digital', 'Layanan Surat Mandiri', '#064E3B', '#059669', '#D4AF37'), penulis: 'Admin Desa', published: true },
+          { id: 'brt-02', judul: 'Gotong Royong Pembersihan Saluran Irigasi', kategori: 'Pembangunan', tanggal: '2026-12-14', ringkasan: 'Kelompok tani dan perangkat desa membersihkan saluran irigasi sepanjang 1,2 km.', isi: 'Menjelang musim tanam, warga bergotong royong membersihkan saluran irigasi agar distribusi air persawahan berjalan lancar.', fotoUrl: makeSceneSvg('Gotong Royong', 'Irigasi 1,2 Km', '#0F172A', '#1D4ED8', '#C9A227'), penulis: 'Admin Desa', published: true },
+          { id: 'brt-03', judul: 'Jadwal Posyandu & Pemeriksaan Kesehatan Gratis', kategori: 'Sosial', tanggal: '2026-12-08', ringkasan: 'Layanan terpadu balita, ibu hamil, dan lansia di seluruh dusun.', isi: 'Bidan desa dan kader posyandu mengundang warga hadir pada pemeriksaan kesehatan rutin gratis bulan ini.', fotoUrl: makeSceneSvg('Posyandu Gratis', '6 Dusun Sukaraja', '#7C2D12', '#C2410C', '#F59E0B'), penulis: 'Kader Desa', published: true }
+        ],
+        apbdes: [
+          { id: 'apb-01', tahun: 2026, jenis: 'Pendapatan', bidang: 'Dana Desa (DD)', anggaran: 950000000, realisasi: 950000000, keterangan: 'APBN' },
+          { id: 'apb-02', tahun: 2026, jenis: 'Pendapatan', bidang: 'Alokasi Dana Desa (ADD)', anggaran: 480000000, realisasi: 440000000, keterangan: 'APBD Kabupaten' },
+          { id: 'apb-03', tahun: 2026, jenis: 'Belanja', bidang: 'Penyelenggaraan Pemerintahan', anggaran: 420000000, realisasi: 398000000, keterangan: 'Operasional & layanan' },
+          { id: 'apb-04', tahun: 2026, jenis: 'Belanja', bidang: 'Pelaksanaan Pembangunan Desa', anggaran: 610000000, realisasi: 575000000, keterangan: 'Infrastruktur & jalan' },
+          { id: 'apb-05', tahun: 2026, jenis: 'Belanja', bidang: 'Pembinaan & Pemberdayaan', anggaran: 400000000, realisasi: 365000000, keterangan: 'UMKM, pangan & sosial' }
+        ],
+        statistik: [
+          { id: 'st-01', kelompok: 'Jenis Kelamin', label: 'Laki-laki', jumlah: 1840, satuan: 'jiwa', urutan: 1 },
+          { id: 'st-02', kelompok: 'Jenis Kelamin', label: 'Perempuan', jumlah: 1910, satuan: 'jiwa', urutan: 2 },
+          { id: 'st-03', kelompok: 'Pekerjaan', label: 'Petani / Pekebun', jumlah: 820, satuan: 'jiwa', urutan: 1 },
+          { id: 'st-04', kelompok: 'Pekerjaan', label: 'Wiraswasta / UMKM', jumlah: 460, satuan: 'jiwa', urutan: 2 },
+          { id: 'st-05', kelompok: 'Pekerjaan', label: 'Pelajar / Mahasiswa', jumlah: 740, satuan: 'jiwa', urutan: 3 },
+          { id: 'st-06', kelompok: 'Pekerjaan', label: 'Karyawan / Lainnya', jumlah: 530, satuan: 'jiwa', urutan: 4 }
+        ],
+        suratMasuk: [
+          { id: 'srt-demo-01', kodeLacak: 'SRJ-202612-DEMO', nomorSurat: '001/DS-SRJ/XII/2026', tanggalPengajuan: '2026-12-18', jenisSurat: 'Surat Keterangan Domisili', namaPemohon: 'Ahmad Fauzi', nik: '5202000000000001', noWa: '081900000001', alamatDusun: 'Dusun Sukaraja I', keperluan: 'Persyaratan administrasi perbankan', dataTambahanJson: '{}', status: 'Selesai', catatanAdmin: 'Surat selesai diverifikasi dan siap diambil.', tanggalSelesai: '2026-12-19', verifikasiHash: 'DEMO-VALID-SRJ', updatedAt: '2026-12-19 09:00:00' }
+        ],
+        pengaduan: [
+          { id: 'adu-demo-01', kodeLaporan: 'ADU-202612-0101', tanggal: '2026-12-19', namaPelapor: 'Warga Sukaraja', noWa: '081900000002', kategori: 'Infrastruktur', lokasi: 'Jalan Poros Dusun Tengah', isiLaporan: 'Lampu penerangan jalan umum di dekat tikungan mushola mati sejak dua malam lalu.', fotoUrl: '', status: 'Diproses', tanggapanAdmin: 'Sudah dicatat tim teknis desa dan dijadwalkan pengecekan.', updatedAt: '2026-12-19 10:00:00' }
+        ],
+        auditLog: [],
+        ringkasan: { totalSuratSelesai: 1, totalSuratMasuk: 1, totalAduanDitangani: 1, totalUmkm: 3 }
+      };
+    }
+
+    function loadDB() {
+      const def = getDefaultDB();
+      try {
+        const raw = safeStorage.get(KEYS.CACHE);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return Object.assign({}, def, p, {
+            pengaturan: Object.assign({}, def.pengaturan, p.pengaturan || {}),
+            ringkasan: Object.assign({}, def.ringkasan, p.ringkasan || {})
+          });
+        }
+      } catch (e) {}
+      return def;
+    }
+
+    let db = loadDB();
+    function saveCache() { safeStorage.set(KEYS.CACHE, JSON.stringify(db)); }
+
+    const state = {
+      page: 'beranda',
+      connStatus: 'offline', // 'offline' | 'syncing' | 'online'
+      adminToken: safeStorage.get(KEYS.TOKEN) || '',
+      adminLoggedIn: false,
+      adminAuthChecking: false,
+      loginLoading: false,
+      loginError: '',
+      adminTab: 'surat',
+      adminSubKonten: 'umkm',
+      adminSubData: 'apbdes',
+      suratFilter: 'Semua',
+      suratSearch: '',
+      aduanFilter: 'Semua',
+      galeriFilter: 'Semua',
+      apbdesTahunFilter: 'Semua',
+      layananTab: 'ajukan',
+      laporTab: 'kirim',
+      potensiTab: 'umkm',
+      umkmFilter: 'Semua',
+      showPin: false,
+      trackCode: '',
+      trackResultHtml: '',
+      verifyCode: '',
+      verifyResultHtml: '',
+      trackAduCode: '',
+      trackAduHtml: '',
+      lightboxIdx: -1,
+      lightboxList: [],
+      pendingUpload: null
+    };
+
+    /* =====================================================================
+       5. HELPER API TERPUSAT (POST text/plain;charset=utf-8, Timeout 20s)
+       ===================================================================== */
+    async function apiCall(action, extraBody) {
+      const url = getActiveGasUrl();
+      if (!url) throw new Error('URL Google Apps Script belum diatur (Mode Offline Demo).');
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          redirect: 'follow',
+          signal: controller.signal,
+          body: JSON.stringify(Object.assign({ action, token: state.adminToken || '' }, extraBody || {}))
+        });
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error('Server mengembalikan HTML, bukan JSON. Pastikan Deployment Apps Script disetel "Siapa saja (Anyone)" dan fungsi setupSheets() sudah dijalankan.');
+        }
+        if (data && data.ok === false && data.code === 'UNAUTHORIZED') {
+          state.adminToken = '';
+          state.adminLoggedIn = false;
+          db.suratMasuk = [];
+          db.pengaduan = [];
+          db.auditLog = [];
+          safeStorage.remove(KEYS.TOKEN);
+          toast('Sesi admin berakhir, silakan login kembali.', 'warning');
+          render();
+        }
+        return data;
+      } catch (err) {
+        if (err && err.name === 'AbortError') throw new Error('Koneksi timeout (lebih dari 20 detik).');
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function syncPublicData() {
+      const url = getActiveGasUrl();
+      if (!url) { state.connStatus = 'offline'; updateConnBadge(); return; }
+      state.connStatus = 'syncing'; updateConnBadge();
+      try {
+        const res = await apiCall('getPublicData');
+        if (res && res.ok) {
+          db.pengaturan = Object.assign({}, db.pengaturan, res.pengaturan || {});
+          if (Array.isArray(res.perangkat) && res.perangkat.length) db.perangkat = res.perangkat;
+          if (Array.isArray(res.galeri) && res.galeri.length) db.galeri = res.galeri;
+          if (Array.isArray(res.umkm)) db.umkm = res.umkm;
+          if (Array.isArray(res.berita)) db.berita = res.berita;
+          if (Array.isArray(res.apbdes)) db.apbdes = res.apbdes;
+          if (Array.isArray(res.statistik)) db.statistik = res.statistik;
+          if (res.ringkasan) db.ringkasan = res.ringkasan;
+          state.connStatus = 'online';
+          saveCache();
+          render();
+        } else {
+          state.connStatus = 'offline';
+          updateConnBadge();
+        }
+      } catch (e) {
+        state.connStatus = 'offline';
+        updateConnBadge();
+      }
+    }
+
+    async function syncAdminData() {
+      if (!getActiveGasUrl() || !state.adminToken) {
+        state.adminLoggedIn = false;
+        state.adminToken = '';
+        safeStorage.remove(KEYS.TOKEN);
+        return false;
+      }
+      state.connStatus = 'syncing'; updateConnBadge();
+      try {
+        const res = await apiCall('getAdminData');
+        if (res && res.ok) {
+          db.pengaturan = Object.assign({}, db.pengaturan, res.pengaturan || {});
+          db.suratMasuk = res.suratMasuk || [];
+          db.pengaduan = res.pengaduan || [];
+          db.perangkat = res.perangkat || [];
+          db.galeri = res.galeri || [];
+          db.umkm = res.umkm || [];
+          db.berita = res.berita || [];
+          db.apbdes = res.apbdes || [];
+          db.statistik = res.statistik || [];
+          db.auditLog = res.auditLog || [];
+          state.adminLoggedIn = true;
+          state.connStatus = 'online';
+          saveCache();
+          render();
+          return true;
+        }
+        state.adminToken = '';
+        state.adminLoggedIn = false;
+        db.suratMasuk = [];
+        db.pengaduan = [];
+        db.auditLog = [];
+        safeStorage.remove(KEYS.TOKEN);
+        render();
+        return false;
+      } catch (e) {
+        state.adminToken = '';
+        state.adminLoggedIn = false;
+        db.suratMasuk = [];
+        db.pengaduan = [];
+        db.auditLog = [];
+        safeStorage.remove(KEYS.TOKEN);
+        toast(e.message, 'warning');
+        render();
+        return false;
+      } finally {
+        updateConnBadge();
+      }
+    }
+
+    /* =====================================================================
+       6. UTILITAS UMUM & KOMPRESOR GAMBAR CANVAS
+       ===================================================================== */
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const formatRp = n => 'Rp ' + (Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const formatNum = n => (Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const toBool = (v, def) => v === '' || v == null ? def : (typeof v === 'boolean' ? v : String(v).toLowerCase() !== 'false' && String(v) !== '0');
+    const normWa = wa => { const d = String(wa || '').replace(/\D/g, ''); return d.startsWith('0') ? '62' + d.slice(1) : d; };
+    const statusBadge = st => st === 'Selesai' ? 'badge-success' : (st === 'Diproses' ? 'badge-info' : (st === 'Ditolak' ? 'badge-danger' : 'badge-warning'));
+    const maskName = n => String(n || '-').split(/\s+/).map(p => p.length <= 2 ? p[0] + '*' : p[0] + '*'.repeat(Math.min(p.length - 1, 4))).join(' ');
+
+    function compressImageFile(file, opts) {
+      opts = opts || {};
+      const keepPng = Boolean(opts.keepPng);
+      const maxW = opts.maxW || (keepPng ? 600 : 1200);
+      const quality = opts.quality !== undefined ? opts.quality : 0.82;
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) return reject(new Error('File harus berupa gambar (PNG/JPG/WebP).'));
+        const r = new FileReader();
+        r.onerror = () => reject(new Error('Gagal membaca file.'));
+        r.onload = ev => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Format gambar tidak valid.'));
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxW || h > maxW) {
+              if (w >= h) { h = Math.round((h * maxW) / w); w = maxW; }
+              else { w = Math.round((w * maxW) / h); h = maxW; }
+            }
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
+            const ctx = c.getContext('2d');
+            if (!keepPng) { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); }
+            ctx.drawImage(img, 0, 0, w, h);
+            const mimeType = keepPng ? 'image/png' : 'image/jpeg';
+            const dataUrl = keepPng ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', quality);
+            resolve({
+              dataUrl,
+              base64: dataUrl,
+              mimeType,
+              fileName: (file.name || 'media').replace(/[^\w.\-]/g, '_'),
+              kb: Math.round((dataUrl.length * 0.75) / 1024)
+            });
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function uploadOrInlineMedia(file, subFolder, keepPng) {
+      const comp = await compressImageFile(file, { keepPng, maxW: keepPng ? 600 : 1200, quality: 0.82 });
+      if (getActiveGasUrl() && state.adminToken) {
+        toast('Mengunggah ke Google Drive...', 'success');
+        const up = await apiCall('uploadMedia', {
+          payload: { base64: comp.base64, fileName: comp.fileName, mimeType: comp.mimeType, subFolder }
+        });
+        if (!up || !up.ok) throw new Error((up && up.error) || 'Upload Google Drive gagal.');
+        return { url: up.url, isDrive: true, kb: comp.kb };
+      }
+      return { url: comp.dataUrl, isDrive: false, kb: comp.kb };
+    }
+
+    function toast(msg, type) {
+      const el = document.createElement('div');
+      el.className = 'toast toast-' + (type || 'success');
+      el.textContent = msg;
+      document.getElementById('toast-container').appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3600);
+    }
+
+    function copyText(text, label) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast((label || 'Teks') + ' disalin!'); } catch (e) { toast('Salin manual.', 'warning'); }
+      document.body.removeChild(ta);
+    }
+
+    function openModal(title, bodyHtml, footerHtml, isLg) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-footer').innerHTML = footerHtml || '<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Tutup</button>';
+      document.getElementById('modal-box').classList.toggle('modal-lg', Boolean(isLg));
+      document.getElementById('modal-root').classList.remove('hidden');
+    }
+    function closeModal() { state.lightboxIdx = -1; document.getElementById('modal-root').classList.add('hidden'); }
+    let pendingConfirm = null;
+    function confirmModal(msg, fn) {
+      pendingConfirm = fn;
+      openModal('Konfirmasi', `<p style="margin:0;color:var(--muted);">${esc(msg)}</p>`,
+        `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="button" class="btn btn-danger-solid btn-sm" data-action="confirm-yes">Ya, Lanjutkan</button>`);
+    }
+
+    function updateConnBadge() {
+      const b = document.getElementById('conn-badge'); if (!b) return;
+      b.classList.remove('hidden', 'badge-success', 'badge-warning', 'badge-info');
+      if (state.connStatus === 'online') {
+        b.classList.add('badge-success'); b.innerHTML = '<span class="live-dot"></span> Sheets';
+      } else if (state.connStatus === 'syncing') {
+        b.classList.add('badge-info'); b.innerHTML = '<span class="spinner"></span> Sync';
+      } else {
+        b.classList.add('badge-warning'); b.innerHTML = '<span class="offline-dot"></span> Demo';
+      }
+    }
+
+    function applyBranding() {
+      const p = db.pengaturan;
+      document.documentElement.setAttribute('data-theme', p.temaDefault || 'emerald');
+      document.documentElement.setAttribute('data-mode', toBool(p.darkModeDefault, false) ? 'dark' : 'light');
+      document.title = (p.namaDesa || 'Desa Sukaraja') + ' — Portal Desa Digital';
+      document.getElementById('header-logo').innerHTML = `<img src="${esc(getLogoSrc())}" alt="Logo" referrerpolicy="no-referrer" onerror="this.src='${DEFAULT_LOGO_SVG}'" />`;
+      document.getElementById('footer-logo').innerHTML = `<img src="${esc(getLogoSrc())}" alt="Logo" style="width:100%;height:100%;object-fit:contain;" referrerpolicy="no-referrer" onerror="this.src='${DEFAULT_LOGO_SVG}'" />`;
+      document.getElementById('mode-toggle-btn').innerHTML = toBool(p.darkModeDefault, false) ? ICONS.sun : ICONS.moon;
+      document.getElementById('top-admin-icon').innerHTML = ICONS.lock;
+      const pending = db.suratMasuk.filter(s => s.status === 'Menunggu').length;
+      const bd = document.getElementById('top-admin-badge'); bd.textContent = pending; bd.classList.toggle('hidden', pending === 0);
+      document.getElementById('nav-nama-desa').textContent = p.namaDesa || 'Desa Sukaraja';
+      document.getElementById('nav-sub-desa').textContent = (p.kecamatan || '') + ' • ' + (p.kabupaten || '');
+      document.getElementById('footer-nama-desa').textContent = p.namaDesa || 'Desa Sukaraja';
+      document.getElementById('footer-alamat').textContent = (p.alamatKantor || '') + (p.kodePos ? ' ' + p.kodePos : '');
+      document.getElementById('footer-jam').textContent = 'Layanan: ' + (p.jamLayanan || '-');
+      document.getElementById('footer-copyright').textContent = '© 2026 Pemerintah ' + (p.namaDesa || 'Desa Sukaraja');
+      document.getElementById('footer-wa-link').href = 'https://wa.me/' + normWa(p.waAdmin);
+      document.querySelectorAll('#mobile-nav [data-icon]').forEach(el => { el.innerHTML = ICONS[el.getAttribute('data-icon')] || ''; });
+      updateConnBadge();
+    }
+
+    function navigateTo(page, opts) {
+      opts = opts || {};
+      state.page = ['beranda','profil','transparansi','layanan','potensi','pengaduan','admin'].indexOf(page) >= 0 ? page : 'beranda';
+      if (opts.layananTab) state.layananTab = opts.layananTab;
+      if (opts.adminTab) state.adminTab = opts.adminTab;
+      render();
+      window.scrollTo(0, 0);
+      if (state.page === 'admin' && state.adminToken && !state.adminLoggedIn && !state.adminAuthChecking) {
+        state.adminAuthChecking = true;
+        render();
+        syncAdminData().finally(() => {
+          state.adminAuthChecking = false;
+          render();
+        });
+      }
+    }
+
+    function render() {
+      applyBranding();
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        if (el.classList.contains('nav-btn') || el.classList.contains('mnav-btn')) {
+          el.classList.toggle('active', el.getAttribute('data-nav') === state.page);
+        }
+      });
+      const main = document.getElementById('app-main');
+      main.innerHTML = state.page === 'beranda' ? viewBeranda()
+        : state.page === 'profil' ? viewProfil()
+        : state.page === 'transparansi' ? viewTransparansi()
+        : state.page === 'layanan' ? viewLayanan()
+        : state.page === 'potensi' ? viewPotensi()
+        : state.page === 'pengaduan' ? viewPengaduan()
+        : viewAdmin();
+    }
+
+    /* =====================================================================
+       7. GRAFIK SVG NATIVE
+       ===================================================================== */
+    function renderDonutSvg(aVal, bVal, aLabel, bLabel, aColor, bColor) {
+      const total = (Number(aVal) || 0) + (Number(bVal) || 0) || 1;
+      const r = 54, cx = 80, cy = 80, circ = 2 * Math.PI * r, aDash = ((Number(aVal) || 0) / total) * circ;
+      const aPct = Math.round(((Number(aVal) || 0) / total) * 100);
+      return `<div class="flex flex-wrap items-center justify-center gap-5">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${bColor}" stroke-width="20"/>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${aColor}" stroke-width="20" stroke-dasharray="${aDash.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})"/>
+          <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${formatNum(total)}</text>
+          <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" fill="#94A3B8">Total Jiwa</text>
+        </svg>
+        <div class="flex flex-col gap-2 text-xs">
+          <div><strong style="color:${aColor};">●</strong> ${esc(aLabel)}: <strong class="num">${formatNum(aVal)}</strong> (${aPct}%)</div>
+          <div><strong style="color:${bColor};">●</strong> ${esc(bLabel)}: <strong class="num">${formatNum(bVal)}</strong> (${100 - aPct}%)</div>
+        </div>
+      </div>`;
+    }
+
+    function renderBarList(items, color) {
+      const max = Math.max.apply(null, items.map(i => Number(i.jumlah) || 0).concat([1]));
+      return `<div class="flex flex-col gap-3">` + items.map(i => {
+        const val = Number(i.jumlah) || 0, pct = Math.round((val / max) * 100);
+        return `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${esc(i.label)}</span><span class="font-bold num">${formatNum(val)} ${esc(i.satuan || '')}</span></div><div class="progress" style="height:9px;"><div class="progress-bar" style="width:${pct}%;${color ? 'background:' + color + ';' : ''}"></div></div></div>`;
+      }).join('') + `</div>`;
+    }
+
+    /* =====================================================================
+       8. VIEW PUBLIK
+       ===================================================================== */
+    function viewBeranda() {
+      const p = db.pengaturan, r = db.ringkasan || {};
+      const kats = ['Semua', 'Pemerintahan', 'Pembangunan', 'Sosial', 'UMKM', 'Budaya'];
+      const filGaleri = db.galeri.filter(g => state.galeriFilter === 'Semua' || g.kategori === state.galeriFilter);
+      const totalJiwa = db.statistik.filter(s => s.kelompok === 'Jenis Kelamin').reduce((t, s) => t + (Number(s.jumlah) || 0), 0);
+      const pubBerita = db.berita.filter(b => toBool(b.published, true)).slice(0, 3);
+      const aktUmkm = db.umkm.filter(u => toBool(u.aktif, true)).slice(0, 3);
+
+      return `
+        <section class="hero-split mb-8">
+          <div>
+            <span class="badge badge-primary"><span class="live-dot"></span> Portal GovTech Resmi</span>
+            <h1 class="hero-title">Masa Depan <span class="text-gradient">${esc(p.namaDesa)}</span> dalam Satu Portal.</h1>
+            <p class="text-muted text-base" style="margin:0 0 20px 0;max-width:540px;">${esc(p.tagline)}</p>
+            <div class="flex flex-wrap gap-3 mb-5">
+              <button type="button" class="btn btn-primary" data-action="go-layanan" data-tab="ajukan">Ajukan Surat ${ICONS.arrow}</button>
+              <button type="button" class="btn btn-outline" data-nav="transparansi">Transparansi APBDes</button>
+            </div>
+            <form id="form-hero-track" class="quick-track">
+              <input id="hero-track-input" placeholder="Lacak surat cepat (cth: SRJ-202612-DEMO)" />
+              <button type="submit" class="btn btn-primary btn-sm">Lacak</button>
+            </form>
+            <div class="text-xs text-light mt-2">Coba: <button type="button" class="font-bold text-primary" data-action="hero-demo" data-code="SRJ-202612-DEMO">SRJ-202612-DEMO</button> • <button type="button" class="font-bold text-primary" data-action="hero-demo-adu" data-code="ADU-202612-0101">ADU-202612-0101</button></div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-frame"><img src="${esc(getHeroSrc())}" alt="${esc(p.namaDesa)}" referrerpolicy="no-referrer" onerror="this.src='${HERO_DEFAULT_SVG}'" /></div>
+            <div class="card-glass float-badge-top anim-float-slow"><span class="live-dot"></span> Layanan 24/7</div>
+            <div class="card-glass float-kades anim-float">
+              <div class="avatar-ring" style="width:46px;height:46px;"><img src="${esc(getKadesSrc())}" alt="${esc(p.namaKades)}" referrerpolicy="no-referrer" onerror="this.src='${makeAvatarSvg(p.namaKades)}'" /></div>
+              <div style="min-width:0;"><div class="font-extrabold text-sm truncate">${esc(p.namaKades)}</div><div class="text-xs text-primary font-semibold">Kepala ${esc(p.namaDesa)}</div></div>
+            </div>
+            <div class="card-glass float-qr anim-float-slow">
+              <div style="background:#fff;padding:3px;border-radius:6px;">${generateQrSvg('#verifikasi=SRJ-202612-DEMO', 50)}</div>
+              <div style="font-size:9px;font-weight:800;margin-top:2px;color:var(--primary-2);">QR VALID</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid grid-4 mb-8">
+          <div class="card card-sm"><div class="text-xs text-light">Penduduk Terdata</div><div class="text-2xl font-extrabold num text-primary">${formatNum(totalJiwa || 3750)}</div></div>
+          <div class="card card-sm"><div class="text-xs text-light">Surat Selesai</div><div class="text-2xl font-extrabold num">${formatNum(r.totalSuratSelesai || 0)}</div></div>
+          <div class="card card-sm"><div class="text-xs text-light">Aduan Ditangani</div><div class="text-2xl font-extrabold num">${formatNum(r.totalAduanDitangani || 0)}</div></div>
+          <div class="card card-sm"><div class="text-xs text-light">UMKM Terdaftar</div><div class="text-2xl font-extrabold num text-gold">${formatNum(r.totalUmkm || db.umkm.length)}</div></div>
+        </section>
+
+        <section id="section-galeri" class="mb-8">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+            <div><span class="badge badge-primary mb-1">Dokumentasi</span><h2 class="text-2xl font-extrabold" style="margin:0;">Galeri ${esc(p.namaDesa)}</h2></div>
+            <div class="flex flex-wrap gap-1">${kats.map(k => `<button type="button" class="btn btn-sm ${state.galeriFilter === k ? 'btn-primary' : 'btn-outline'}" data-action="filter-galeri" data-kat="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+          </div>
+          <div class="gallery-bento">
+            ${filGaleri.map((g, i) => `
+              <button type="button" class="g-card ${((toBool(g.featured, false) || i === 0) && state.galeriFilter === 'Semua') ? 'g-featured' : ''}" data-action="open-lightbox" data-id="${esc(g.id)}">
+                <img src="${esc(g.fotoUrl || makeSceneSvg(g.judul, g.kategori, '#064E3B', '#059669', '#D4AF37'))}" alt="${esc(g.judul)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.src='${HERO_DEFAULT_SVG}'" />
+                <div class="g-overlay">
+                  <div class="flex items-center gap-2 mb-1"><span class="badge badge-gold" style="background:rgba(15,23,42,0.68);">${esc(g.kategori)}</span><span class="text-xs" style="opacity:0.85;">${esc(g.tanggal)}</span></div>
+                  <div class="font-extrabold text-base">${esc(g.judul)}</div>
+                </div>
+              </button>`).join('') || '<div class="card text-center text-muted" style="grid-column:1/-1;">Belum ada foto untuk kategori ini.</div>'}
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <div class="flex justify-between items-center mb-4"><h2 class="text-xl font-extrabold" style="margin:0;">Berita Desa Terbaru</h2><button type="button" class="btn btn-soft btn-sm" data-nav="potensi">Semua Berita</button></div>
+          <div class="grid grid-3">
+            ${pubBerita.map(b => `
+              <div class="card card-hover" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+                <img src="${esc(b.fotoUrl || makeSceneSvg(b.kategori, b.judul.slice(0,22), '#0F172A', '#1D4ED8', '#C9A227'))}" alt="${esc(b.judul)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" />
+                <div style="padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+                  <div><div class="flex justify-between mb-1"><span class="badge badge-primary">${esc(b.kategori)}</span><span class="text-xs text-light">${esc(b.tanggal)}</span></div><div class="font-extrabold text-sm">${esc(b.judul)}</div><p class="text-xs text-muted mt-1">${esc(b.ringkasan)}</p></div>
+                  <button type="button" class="btn btn-soft btn-sm w-full mt-2" data-action="read-berita" data-id="${esc(b.id)}">Baca Artikel</button>
+                </div>
+              </div>`).join('')}
+          </div>
+        </section>
+
+        <section>
+          <div class="flex justify-between items-center mb-4"><h2 class="text-xl font-extrabold" style="margin:0;">UMKM Pilihan Warga</h2><button type="button" class="btn btn-soft btn-sm" data-nav="potensi">Lihat Etalase</button></div>
+          <div class="grid grid-3">
+            ${aktUmkm.map(u => `
+              <div class="card card-hover" style="padding:0;overflow:hidden;">
+                <img src="${esc(u.fotoUrl || makeSceneSvg(u.namaUsaha, u.kategori, '#92400E', '#D97706', '#FEF3C7'))}" alt="${esc(u.namaUsaha)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" />
+                <div style="padding:14px;">
+                  <span class="badge badge-gold mb-1">${esc(u.kategori)}</span>
+                  <div class="font-extrabold text-sm">${esc(u.namaUsaha)}</div>
+                  <div class="font-extrabold text-primary num mt-1">Mulai ${formatRp(u.hargaMulai)}</div>
+                  <a class="btn btn-primary btn-sm w-full mt-3" target="_blank" rel="noopener" href="https://wa.me/${normWa(u.noWa || p.waAdmin)}?text=${encodeURIComponent('Halo, saya tertarik dengan ' + u.namaUsaha)}">Pesan WhatsApp</a>
+                </div>
+              </div>`).join('')}
+          </div>
+        </section>`;
+    }
+
+    function viewProfil() {
+      const p = db.pengaturan;
+      const list = db.perangkat.filter(x => toBool(x.aktif, true));
+      return `
+        <div class="mb-6"><span class="badge badge-primary mb-1">Profil Desa</span><h1 class="text-2xl font-extrabold" style="margin:0;">${esc(p.namaDesa)}</h1><p class="text-sm text-muted mt-1">${esc(p.alamatKantor)}</p></div>
+        <div class="card mb-6"><div class="flex flex-wrap items-center gap-5"><div class="avatar-ring" style="width:96px;height:96px;"><img src="${esc(getKadesSrc())}" alt="${esc(p.namaKades)}" referrerpolicy="no-referrer" /></div><div class="flex-1"><span class="badge badge-gold mb-1">Sambutan Kepala Desa</span><p class="text-sm text-muted" style="margin:6px 0;font-style:italic;">“${esc(p.sambutanKades)}”</p><div class="font-extrabold">${esc(p.namaKades)}</div></div></div></div>
+        <div class="grid grid-2 mb-6">
+          <div class="card"><h3 class="font-extrabold text-base mb-2" style="margin-top:0;">Visi</h3><div style="background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:12px;padding:14px;" class="font-bold text-sm">“${esc(p.visi)}”</div></div>
+          <div class="card"><h3 class="font-extrabold text-base mb-2" style="margin-top:0;">Misi</h3><div class="text-sm text-muted" style="white-space:pre-line;">${esc(p.misi)}</div></div>
+        </div>
+        <h2 class="text-xl font-extrabold mb-3">Perangkat Desa</h2>
+        <div class="grid grid-3">
+          ${list.map((pr, i) => `
+            <div class="card card-hover text-center">
+              <div class="avatar-ring" style="width:74px;height:74px;margin:0 auto 10px auto;"><img src="${esc(getPerangkatSrc(pr, i))}" alt="${esc(pr.nama)}" referrerpolicy="no-referrer" /></div>
+              <span class="badge badge-primary mb-1">${esc(pr.kategori)}</span>
+              <div class="font-extrabold text-base">${esc(pr.nama)}</div>
+              <div class="text-xs font-bold text-primary">${esc(pr.jabatan)}</div>
+              <div class="text-xs text-light mt-1">${esc(pr.nipInfo || '-')}</div>
+              ${pr.noWa ? `<a href="https://wa.me/${normWa(pr.noWa)}" target="_blank" rel="noopener" class="btn btn-soft btn-sm mt-3">WhatsApp</a>` : ''}
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function viewTransparansi() {
+      const years = ['Semua'].concat(Array.from(new Set(db.apbdes.map(a => String(a.tahun)))));
+      const filApb = db.apbdes.filter(a => state.apbdesTahunFilter === 'Semua' || String(a.tahun) === state.apbdesTahunFilter);
+      const pend = filApb.filter(a => a.jenis === 'Pendapatan').reduce((t, a) => t + (Number(a.anggaran) || 0), 0);
+      const belA = filApb.filter(a => a.jenis === 'Belanja').reduce((t, a) => t + (Number(a.anggaran) || 0), 0);
+      const belR = filApb.filter(a => a.jenis === 'Belanja').reduce((t, a) => t + (Number(a.realisasi) || 0), 0);
+      const jk = db.statistik.filter(s => s.kelompok === 'Jenis Kelamin');
+      const pk = db.statistik.filter(s => s.kelompok !== 'Jenis Kelamin');
+      return `
+        <div class="mb-4"><h1 class="text-2xl font-extrabold" style="margin:0;">Transparansi APBDes & Statistik</h1><p class="text-sm text-muted mt-1">Data terbuka anggaran dan agregat kependudukan.</p></div>
+        <div class="grid grid-2 mb-6">
+          <div class="card"><h3 class="font-bold text-sm mb-3" style="margin-top:0;">Jenis Kelamin</h3>${renderDonutSvg((jk[0] && jk[0].jumlah) || 0, (jk[1] && jk[1].jumlah) || 0, (jk[0] && jk[0].label) || 'Laki-laki', (jk[1] && jk[1].label) || 'Perempuan', '#059669', '#D4AF37')}</div>
+          <div class="card"><h3 class="font-bold text-sm mb-3" style="margin-top:0;">Statistik Lainnya</h3>${renderBarList(pk, '#0284C7')}</div>
+        </div>
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <h2 class="text-xl font-extrabold" style="margin:0;">Rincian APBDes</h2>
+          <div class="flex gap-1">${years.map(y => `<button type="button" class="btn btn-sm ${state.apbdesTahunFilter === y ? 'btn-primary' : 'btn-outline'}" data-action="filter-apb-year" data-year="${y}">${y}</button>`).join('')}</div>
+        </div>
+        <div class="grid grid-3 mb-4">
+          <div class="card card-sm"><div class="text-xs text-light">Pendapatan</div><div class="text-xl font-extrabold text-primary num">${formatRp(pend)}</div></div>
+          <div class="card card-sm"><div class="text-xs text-light">Anggaran Belanja</div><div class="text-xl font-extrabold num">${formatRp(belA)}</div></div>
+          <div class="card card-sm"><div class="text-xs text-light">Realisasi Belanja</div><div class="text-xl font-extrabold text-gold num">${formatRp(belR)}</div></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Tahun</th><th>Jenis</th><th>Bidang</th><th>Anggaran</th><th>Realisasi</th><th>Capaian</th></tr></thead><tbody>
+          ${filApb.map(a => { const pct = a.anggaran > 0 ? Math.round((a.realisasi / a.anggaran) * 100) : 0; return `<tr><td>${esc(a.tahun)}</td><td><span class="badge ${a.jenis === 'Pendapatan' ? 'badge-success' : 'badge-info'}">${esc(a.jenis)}</span></td><td class="font-bold">${esc(a.bidang)}</td><td class="num">${formatRp(a.anggaran)}</td><td class="num">${formatRp(a.realisasi)}</td><td style="min-width:100px;"><div class="text-xs font-bold num mb-1">${pct}%</div><div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div></td></tr>`; }).join('')}
+        </tbody></table></div>`;
+    }
+
+    function viewLayanan() {
+      return `
+        <div class="mb-4"><h1 class="text-2xl font-extrabold" style="margin:0;">Layanan Surat Mandiri</h1><p class="text-sm text-muted mt-1">Ajukan surat online, lacak progres, dan verifikasi keaslian QR Code.</p></div>
+        <div class="tabs">
+          <button type="button" class="tab-btn ${state.layananTab === 'ajukan' ? 'active' : ''}" data-action="set-layanan-tab" data-tab="ajukan">Ajukan Surat</button>
+          <button type="button" class="tab-btn ${state.layananTab === 'lacak' ? 'active' : ''}" data-action="set-layanan-tab" data-tab="lacak">Lacak Status</button>
+          <button type="button" class="tab-btn ${state.layananTab === 'verifikasi' ? 'active' : ''}" data-action="set-layanan-tab" data-tab="verifikasi">Verifikasi QR</button>
+        </div>
+        ${state.layananTab === 'ajukan' ? `
+          <div class="card" style="max-width:740px;">
+            <form id="form-submit-surat" class="flex flex-col gap-3">
+              <div class="form-group"><label class="form-label">Jenis Surat *</label><select name="jenisSurat" class="select"><option>Surat Keterangan Domisili</option><option>Surat Keterangan Tidak Mampu (SKTM)</option><option>Surat Keterangan Usaha (SKU)</option><option>Pengantar KTP / KK</option><option>Pengantar SKCK</option><option>Pengantar Nikah</option></select></div>
+              <div class="grid grid-2">
+                <div class="form-group"><label class="form-label">Nama Lengkap *</label><input name="namaPemohon" class="input" required /></div>
+                <div class="form-group"><label class="form-label">NIK (16 Digit) *</label><input name="nik" class="input mono" required maxlength="16" placeholder="5202..." /></div>
+                <div class="form-group"><label class="form-label">No. WhatsApp *</label><input name="noWa" class="input" required placeholder="08..." /></div>
+                <div class="form-group"><label class="form-label">Alamat / Dusun *</label><input name="alamatDusun" class="input" required placeholder="Dusun Sukaraja I" /></div>
+              </div>
+              <div class="form-group"><label class="form-label">Keperluan *</label><textarea name="keperluan" class="textarea" required></textarea></div>
+              <button type="submit" class="btn btn-primary">Kirim Permohonan Surat</button>
+            </form>
+          </div>
+        ` : state.layananTab === 'lacak' ? `
+          <div class="card" style="max-width:680px;">
+            <p class="text-xs text-muted mb-3" style="margin-top:0;">Kode demo: <button type="button" class="btn btn-soft btn-xs" data-action="fill-track-demo">SRJ-202612-DEMO</button></p>
+            <form id="form-lacak-surat" class="flex gap-2"><input id="input-lacak-surat" class="input flex-1 mono" value="${esc(state.trackCode)}" placeholder="SRJ-202612-DEMO" /><button type="submit" class="btn btn-primary">Lacak</button></form>
+            <div id="lacak-surat-out" class="mt-4">${state.trackResultHtml}</div>
+          </div>
+        ` : `
+          <div class="card" style="max-width:680px;">
+            <p class="text-xs text-muted mb-3" style="margin-top:0;">Kode demo: <button type="button" class="btn btn-soft btn-xs" data-action="fill-verify-demo">SRJ-202612-DEMO</button></p>
+            <form id="form-verify-surat" class="flex gap-2"><input id="input-verify-surat" class="input flex-1 mono" value="${esc(state.verifyCode)}" placeholder="SRJ-202612-DEMO" /><button type="submit" class="btn btn-primary">Verifikasi</button></form>
+            <div id="verify-surat-out" class="mt-4">${state.verifyResultHtml}</div>
+          </div>
+        `}`;
+    }
+
+    function viewPotensi() {
+      const umkmKats = ['Semua'].concat(Array.from(new Set(db.umkm.map(u => u.kategori))));
+      const filUmkm = db.umkm.filter(u => toBool(u.aktif, true) && (state.umkmFilter === 'Semua' || u.kategori === state.umkmFilter));
+      const pubBerita = db.berita.filter(b => toBool(b.published, true));
+      return `
+        <div class="mb-4"><h1 class="text-2xl font-extrabold" style="margin:0;">UMKM & Berita Desa</h1></div>
+        <div class="tabs">
+          <button type="button" class="tab-btn ${state.potensiTab === 'umkm' ? 'active' : ''}" data-action="set-potensi-tab" data-tab="umkm">Etalase UMKM (${filUmkm.length})</button>
+          <button type="button" class="tab-btn ${state.potensiTab === 'berita' ? 'active' : ''}" data-action="set-potensi-tab" data-tab="berita">Berita Desa (${pubBerita.length})</button>
+        </div>
+        ${state.potensiTab === 'umkm' ? `
+          <div class="flex flex-wrap gap-1 mb-4">${umkmKats.map(k => `<button type="button" class="btn btn-sm ${state.umkmFilter === k ? 'btn-primary' : 'btn-outline'}" data-action="filter-umkm" data-kat="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+          <div class="grid grid-3">${filUmkm.map(u => `
+            <div class="card card-hover" style="padding:0;overflow:hidden;">
+              <img src="${esc(u.fotoUrl || makeSceneSvg(u.namaUsaha, u.kategori, '#92400E', '#D97706', '#FEF3C7'))}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" />
+              <div style="padding:14px;"><span class="badge badge-gold mb-1">${esc(u.kategori)}</span><div class="font-extrabold text-sm">${esc(u.namaUsaha)}</div><div class="text-xs text-light">${esc(u.pemilik)}</div><div class="font-extrabold text-primary num mt-1">Mulai ${formatRp(u.hargaMulai)}</div><p class="text-xs text-muted mt-1">${esc(u.deskripsi)}</p><a class="btn btn-primary btn-sm w-full mt-2" target="_blank" rel="noopener" href="https://wa.me/${normWa(u.noWa || db.pengaturan.waAdmin)}?text=${encodeURIComponent('Halo, saya tertarik dengan ' + u.namaUsaha)}">Pesan WhatsApp</a></div>
+            </div>`).join('')}</div>
+        ` : `
+          <div class="grid grid-3">${pubBerita.map(b => `
+            <div class="card card-hover" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+              <img src="${esc(b.fotoUrl || makeSceneSvg(b.kategori, b.judul.slice(0,22), '#0F172A', '#1D4ED8', '#C9A227'))}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" />
+              <div style="padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+                <div><div class="flex justify-between mb-1"><span class="badge badge-primary">${esc(b.kategori)}</span><span class="text-xs text-light">${esc(b.tanggal)}</span></div><div class="font-extrabold text-sm">${esc(b.judul)}</div><p class="text-xs text-muted mt-1">${esc(b.ringkasan)}</p></div>
+                <button type="button" class="btn btn-soft btn-sm w-full mt-2" data-action="read-berita" data-id="${esc(b.id)}">Baca Lengkap</button>
+              </div>
+            </div>`).join('')}</div>
+        `}`;
+    }
+
+    function viewPengaduan() {
+      return `
+        <div class="mb-4"><h1 class="text-2xl font-extrabold" style="margin:0;">Lapor Warga & Aspirasi</h1></div>
+        <div class="tabs">
+          <button type="button" class="tab-btn ${state.laporTab === 'kirim' ? 'active' : ''}" data-action="set-lapor-tab" data-tab="kirim">Kirim Laporan</button>
+          <button type="button" class="tab-btn ${state.laporTab === 'lacak' ? 'active' : ''}" data-action="set-lapor-tab" data-tab="lacak">Lacak Laporan</button>
+        </div>
+        ${state.laporTab === 'kirim' ? `
+          <div class="card" style="max-width:680px;">
+            <form id="form-submit-aduan" class="flex flex-col gap-3">
+              <div class="grid grid-2">
+                <div class="form-group"><label class="form-label">Kategori</label><select name="kategori" class="select"><option>Infrastruktur</option><option>Pelayanan</option><option>Kebersihan</option><option>Sosial</option><option>Umum</option></select></div>
+                <div class="form-group"><label class="form-label">Lokasi *</label><input name="lokasi" class="input" required placeholder="Contoh: Dusun Tengah" /></div>
+                <div class="form-group"><label class="form-label">Nama Pelapor (opsional)</label><input name="namaPelapor" class="input" placeholder="Anonim" /></div>
+                <div class="form-group"><label class="form-label">No. WA (opsional)</label><input name="noWa" class="input" placeholder="08..." /></div>
+              </div>
+              <div class="form-group"><label class="form-label">Isi Laporan *</label><textarea name="isiLaporan" class="textarea" required></textarea></div>
+              <div class="form-group"><label class="form-label">Foto Bukti (opsional, dikompres otomatis)</label><input id="aduan-foto-input" type="file" accept="image/*" class="input" /></div>
+              <button type="submit" class="btn btn-primary">Kirim Laporan Warga</button>
+            </form>
+          </div>
+        ` : `
+          <div class="card" style="max-width:680px;">
+            <p class="text-xs text-muted mb-3" style="margin-top:0;">Kode demo: <button type="button" class="btn btn-soft btn-xs" data-action="fill-adu-demo">ADU-202612-0101</button></p>
+            <form id="form-lacak-adu" class="flex gap-2"><input id="input-lacak-adu" class="input flex-1 mono" value="${esc(state.trackAduCode)}" placeholder="ADU-202612-0101" /><button type="submit" class="btn btn-primary">Lacak</button></form>
+            <div id="lacak-adu-out" class="mt-4">${state.trackAduHtml}</div>
+          </div>
+        `}`;
+    }
+
+    /* =====================================================================
+       9. PANEL ADMIN (9 TAB LENGKAP — EXECUTIVE SAAS CONTROL TOWER)
+       ===================================================================== */
+    function viewAdmin() {
+      if (!state.adminLoggedIn) {
+        const hasUrl = Boolean(getActiveGasUrl());
+        const statusBadgeHtml = !hasUrl
+          ? '<span class="badge badge-danger"><span class="offline-dot"></span> Server Belum Dikonfigurasi</span>'
+          : state.connStatus === 'online'
+            ? '<span class="badge badge-success"><span class="live-dot"></span> Server Terhubung</span>'
+            : '<span class="badge badge-warning"><span class="offline-dot"></span> Tidak Terhubung</span>';
+
+        return `
+          <div class="card-glass" style="max-width:460px;margin:26px auto;padding:28px;">
+            <div class="text-center mb-5">
+              <div class="brand-logo" style="width:62px;height:62px;margin:0 auto 12px auto;"><img src="${esc(getLogoSrc())}" alt="Logo" /></div>
+              <h1 class="text-xl font-extrabold" style="margin:0;">Portal Admin Desa</h1>
+              <div class="mt-2">${statusBadgeHtml}</div>
+            </div>
+            ${state.adminAuthChecking ? `
+              <div class="text-center text-sm text-muted" style="padding:18px 0;">
+                <span class="spinner" style="margin-right:8px;"></span> Memverifikasi sesi admin ke server...
+              </div>
+            ` : `
+              ${state.loginError ? `<div class="alert alert-danger mb-3">${esc(state.loginError)}</div>` : ''}
+              <form id="form-admin-login" class="flex flex-col gap-3">
+                <div class="form-group">
+                  <label class="form-label" for="admin-pin-input">PIN Admin</label>
+                  <div class="flex gap-2">
+                    <input id="admin-pin-input" type="${state.showPin ? 'text' : 'password'}" class="input flex-1" autocomplete="current-password" placeholder="Masukkan PIN Admin" required ${state.loginLoading ? 'disabled' : ''} />
+                    <button type="button" class="btn btn-outline btn-sm" data-action="toggle-pin-eye" title="Tampilkan atau sembunyikan PIN">${ICONS.eye}</button>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-full" ${state.loginLoading || !hasUrl ? 'disabled' : ''}>
+                  ${state.loginLoading ? '<span class="spinner"></span> Memverifikasi...' : 'Masuk ke Panel Admin'}
+                </button>
+              </form>
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:14px;" class="text-xs text-muted text-center">
+                Akses khusus perangkat desa terverifikasi. Sesi diverifikasi langsung oleh server.
+              </div>
+              ${!hasUrl ? `
+                <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:14px;">
+                  <div class="form-label mb-2">Konfigurasi URL Server</div>
+                  <input id="login-gas-url" class="input mono mb-2" placeholder="https://script.google.com/macros/s/.../exec" />
+                  <div class="flex gap-2">
+                    <button type="button" class="btn btn-primary btn-sm flex-1" data-action="save-login-gas">Simpan &amp; Uji Koneksi</button>
+                  </div>
+                </div>
+              ` : ''}
+            `}
+          </div>`;
+      }
+
+      const pendingSurat = db.suratMasuk.filter(s => s.status === 'Menunggu').length;
+      const pendingAdu = db.pengaduan.filter(p => p.status !== 'Selesai' && p.status !== 'Ditolak').length;
+      const tabs = [
+        { id: 'surat', label: '1. Surat Masuk', badge: pendingSurat },
+        { id: 'pengaduan', label: '2. Pengaduan', badge: pendingAdu },
+        { id: 'media', label: '3. Logo & Media', badge: 0 },
+        { id: 'perangkat', label: '4. Perangkat Desa', badge: 0 },
+        { id: 'galeri', label: '5. Galeri Beranda', badge: 0 },
+        { id: 'konten', label: '6. UMKM & Berita', badge: 0 },
+        { id: 'data', label: '7. APBDes & Data', badge: 0 },
+        { id: 'pengaturan', label: '8. Pengaturan & Cloud', badge: 0 },
+        { id: 'audit', label: '9. Audit Log', badge: 0 }
+      ];
+
+      return `
+        <div class="admin-shell">
+          <aside class="admin-sidebar">
+            <div class="flex items-center gap-3 mb-4" style="border-bottom:1px solid rgba(255,255,255,0.09);padding-bottom:12px;">
+              <div class="brand-logo" style="width:38px;height:38px;"><img src="${esc(getLogoSrc())}" alt="Logo" /></div>
+              <div style="min-width:0;"><div class="font-extrabold text-sm truncate" style="color:#fff;">${esc(db.pengaturan.namaDesa)}</div><div class="text-xs" style="color:var(--gold);">${state.connStatus === 'online' ? 'Online: Sheets' : 'Mode Demo Lokal'}</div></div>
+            </div>
+            ${tabs.map(t => `<button type="button" class="admin-nav-btn ${state.adminTab === t.id ? 'active' : ''}" data-action="set-admin-tab" data-tab="${t.id}"><span>${t.label}</span>${t.badge ? `<span class="count-dot">${t.badge}</span>` : ''}</button>`).join('')}
+            <div style="border-top:1px solid rgba(255,255,255,0.09);margin-top:12px;padding-top:12px;" class="flex flex-col gap-2">
+              <button type="button" class="btn btn-sm w-full" style="background:rgba(255,255,255,0.1);color:#fff;" data-action="admin-sync">Sinkronkan Data</button>
+              <button type="button" class="btn btn-danger btn-sm w-full" data-action="admin-logout">Keluar</button>
+            </div>
+          </aside>
+          <div>
+            ${state.adminTab === 'surat' ? adminTabSurat()
+              : state.adminTab === 'pengaduan' ? adminTabPengaduan()
+              : state.adminTab === 'media' ? adminTabMedia()
+              : state.adminTab === 'perangkat' ? adminTabPerangkat()
+              : state.adminTab === 'galeri' ? adminTabGaleri()
+              : state.adminTab === 'konten' ? adminTabKonten()
+              : state.adminTab === 'data' ? adminTabData()
+              : state.adminTab === 'pengaturan' ? adminTabPengaturan()
+              : adminTabAudit()}
+          </div>
+        </div>`;
+    }
+
+    function adminTabSurat() {
+      const q = state.suratSearch.toLowerCase();
+      const rows = db.suratMasuk.filter(s => (state.suratFilter === 'Semua' || s.status === state.suratFilter) && (!q || String(s.namaPemohon).toLowerCase().includes(q) || String(s.kodeLacak).toLowerCase().includes(q)));
+      return `<div class="card">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <h3 class="font-bold text-base" style="margin:0;">Surat Masuk (${rows.length})</h3>
+          <div class="flex flex-wrap gap-2">
+            <select id="admin-surat-filter" class="select" style="width:130px;padding:7px 10px;font-size:12px;">${['Semua','Menunggu','Diproses','Selesai','Ditolak'].map(st => `<option ${state.suratFilter === st ? 'selected' : ''}>${st}</option>`).join('')}</select>
+            <input id="admin-surat-search" class="input" style="width:180px;padding:7px 10px;font-size:12px;" placeholder="Cari nama/kode..." value="${esc(state.suratSearch)}" />
+          </div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Kode</th><th>Pemohon</th><th>Jenis Surat</th><th>Status / Nomor</th><th>Aksi</th></tr></thead><tbody>
+          ${rows.map(s => `<tr>
+            <td><strong class="mono">${esc(s.kodeLacak)}</strong><div class="text-xs text-light">${esc(s.tanggalPengajuan)}</div></td>
+            <td><strong>${esc(s.namaPemohon)}</strong><div class="text-xs text-light">${esc(s.alamatDusun)}</div></td>
+            <td>${esc(s.jenisSurat)}</td>
+            <td><span class="badge ${statusBadge(s.status)}">${esc(s.status)}</span><div class="text-xs mono mt-1">${esc(s.nomorSurat || '-')}</div></td>
+            <td style="white-space:nowrap;"><div class="flex flex-wrap gap-1">
+              <button type="button" class="btn btn-primary btn-xs" data-action="edit-surat" data-id="${esc(s.id)}">Proses</button>
+              <button type="button" class="btn btn-outline btn-xs" data-action="preview-surat" data-id="${esc(s.id)}">Cetak A4</button>
+              ${s.noWa ? `<a class="btn btn-soft btn-xs" target="_blank" rel="noopener" href="https://wa.me/${normWa(s.noWa)}?text=${encodeURIComponent('Halo ' + s.namaPemohon + ', status surat ' + s.kodeLacak + ' saat ini: ' + s.status)}">WA</a>` : ''}
+              <button type="button" class="btn btn-danger btn-xs" data-action="delete-surat" data-id="${esc(s.id)}">✕</button>
+            </div></td>
+          </tr>`).join('') || '<tr><td colspan="5" class="text-center text-muted">Tidak ada data surat.</td></tr>'}
+        </tbody></table></div>
+      </div>`;
+    }
+
+    function adminTabPengaduan() {
+      const rows = db.pengaduan.filter(p => state.aduanFilter === 'Semua' || p.status === state.aduanFilter);
+      return `<div class="card">
+        <div class="flex justify-between items-center mb-3"><h3 class="font-bold text-base" style="margin:0;">Pengaduan Warga (${rows.length})</h3>
+          <select id="admin-adu-filter" class="select" style="width:130px;padding:7px 10px;font-size:12px;">${['Semua','Baru','Diproses','Selesai','Ditolak'].map(st => `<option ${state.aduanFilter === st ? 'selected' : ''}>${st}</option>`).join('')}</select>
+        </div>
+        <div class="flex flex-col gap-3">${rows.map(p => `
+          <div class="card card-sm flex flex-wrap justify-between gap-3 text-xs">
+            <div class="flex-1"><div class="flex items-center gap-2 mb-1"><strong class="mono">${esc(p.kodeLaporan)}</strong><span class="badge ${statusBadge(p.status)}">${esc(p.status)}</span><span>${esc(p.kategori)} • ${esc(p.lokasi)}</span></div><p style="margin:0 0 6px 0;color:var(--muted);">${esc(p.isiLaporan)}</p>${p.tanggapanAdmin ? `<div style="background:var(--primary-soft);padding:7px 10px;border-radius:9px;"><strong>Tanggapan:</strong> ${esc(p.tanggapanAdmin)}</div>` : ''}</div>
+            <div class="flex flex-col gap-1"><button type="button" class="btn btn-primary btn-xs" data-action="edit-aduan" data-id="${esc(p.id)}">Tanggapi</button>${p.fotoUrl ? `<button type="button" class="btn btn-outline btn-xs" data-action="view-foto" data-url="${esc(p.fotoUrl)}">Foto</button>` : ''}<button type="button" class="btn btn-danger btn-xs" data-action="delete-aduan" data-id="${esc(p.id)}">Hapus</button></div>
+          </div>`).join('') || '<div class="text-center text-muted text-sm">Belum ada pengaduan.</div>'}</div>
+      </div>`;
+    }
+
+    function adminTabMedia() {
+      const p = db.pengaturan, st = getStorageInfo();
+      const slot = (key, title, subFolder, isPng) => `
+        <div class="card card-sm flex flex-col gap-2">
+          <div class="font-bold text-sm">${esc(title)}</div>
+          <div class="checkerboard">${p[key] ? `<img src="${esc(p[key])}" alt="${esc(title)}" referrerpolicy="no-referrer" />` : `<span class="text-xs text-light">Default Bawaan</span>`}</div>
+          <div class="flex flex-wrap gap-1">
+            <label class="btn btn-primary btn-xs" style="cursor:pointer;">Unggah<input type="file" accept="image/*" style="display:none;" data-media-key="${key}" data-sub="${subFolder}" data-png="${isPng ? '1' : '0'}" /></label>
+            <button type="button" class="btn btn-outline btn-xs" data-action="media-url" data-key="${key}">URL</button>
+            <button type="button" class="btn btn-danger btn-xs" data-action="media-reset" data-key="${key}">Reset</button>
+          </div>
+        </div>`;
+      return `
+        <div class="card card-sm mb-4"><div class="flex justify-between text-xs font-bold mb-1"><span>Kapasitas Penyimpanan Lokal</span><span class="num">${st.label} (${st.pct}%)</span></div><div class="progress"><div class="progress-bar" style="width:${st.pct}%"></div></div></div>
+        <div class="grid grid-3">
+          ${slot('logoUrl', 'Logo Desa (PNG)', 'logo', true)}
+          ${slot('heroBannerUrl', 'Banner Hero', 'hero', false)}
+          ${slot('fotoKadesUrl', 'Foto Kepala Desa', 'perangkat', false)}
+          ${slot('fotoSekdesUrl', 'Foto Sekdes', 'perangkat', false)}
+          ${slot('stempelUrl', 'Stempel Resmi (PNG)', 'logo', true)}
+          ${slot('ttdKadesUrl', 'TTD Digital Kades (PNG)', 'logo', true)}
+        </div>`;
+    }
+
+    function adminTabPerangkat() {
+      return `<div class="card">
+        <div class="flex justify-between items-center mb-3"><h3 class="font-bold text-base" style="margin:0;">Perangkat Desa</h3><button type="button" class="btn btn-primary btn-sm" data-action="add-perangkat">+ Tambah</button></div>
+        <div class="flex flex-col gap-2">${db.perangkat.map((pr, i) => `
+          <div class="card card-sm flex items-center gap-3">
+            <div class="avatar-ring" style="width:48px;height:48px;"><img src="${esc(getPerangkatSrc(pr, i))}" referrerpolicy="no-referrer" /></div>
+            <div class="flex-1" style="min-width:0;"><div class="font-bold text-sm truncate">${esc(pr.nama)}</div><div class="text-xs text-primary">${esc(pr.jabatan)} • ${esc(pr.kategori)}</div></div>
+            <div class="flex gap-1">
+              <button type="button" class="btn btn-outline btn-xs" data-action="reorder" data-sheet="Perangkat" data-id="${esc(pr.id)}" data-dir="-1">↑</button>
+              <button type="button" class="btn btn-outline btn-xs" data-action="reorder" data-sheet="Perangkat" data-id="${esc(pr.id)}" data-dir="1">↓</button>
+              <button type="button" class="btn btn-soft btn-xs" data-action="edit-perangkat" data-id="${esc(pr.id)}">Edit</button>
+              <button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="Perangkat" data-id="${esc(pr.id)}">✕</button>
+            </div>
+          </div>`).join('')}</div>
+      </div>`;
+    }
+
+    function adminTabGaleri() {
+      return `<div class="card">
+        <div class="flex justify-between items-center mb-3"><h3 class="font-bold text-base" style="margin:0;">Galeri Beranda</h3><button type="button" class="btn btn-primary btn-sm" data-action="add-galeri">+ Tambah Foto</button></div>
+        <div class="grid grid-3">${db.galeri.map(g => `
+          <div class="card" style="padding:0;overflow:hidden;">
+            <img src="${esc(g.fotoUrl || HERO_DEFAULT_SVG)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" />
+            <div style="padding:10px;">
+              <div class="font-bold text-xs truncate mb-1">${esc(g.judul)}</div>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" class="btn btn-outline btn-xs" data-action="reorder" data-sheet="Galeri" data-id="${esc(g.id)}" data-dir="-1">↑</button>
+                <button type="button" class="btn btn-outline btn-xs" data-action="reorder" data-sheet="Galeri" data-id="${esc(g.id)}" data-dir="1">↓</button>
+                <button type="button" class="btn btn-soft btn-xs" data-action="edit-galeri" data-id="${esc(g.id)}">Edit</button>
+                <button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="Galeri" data-id="${esc(g.id)}">✕</button>
+              </div>
+            </div>
+          </div>`).join('')}</div>
+      </div>`;
+    }
+
+    function adminTabKonten() {
+      return `<div class="card">
+        <div class="tabs"><button type="button" class="tab-btn ${state.adminSubKonten === 'umkm' ? 'active' : ''}" data-action="sub-konten" data-tab="umkm">UMKM</button><button type="button" class="tab-btn ${state.adminSubKonten === 'berita' ? 'active' : ''}" data-action="sub-konten" data-tab="berita">Berita</button></div>
+        ${state.adminSubKonten === 'umkm' ? `
+          <div class="mb-3"><button type="button" class="btn btn-primary btn-sm" data-action="add-umkm">+ Tambah UMKM</button></div>
+          <div class="flex flex-col gap-2">${db.umkm.map(u => `<div class="flex justify-between items-center text-xs" style="border:1px solid var(--border);padding:8px 10px;border-radius:10px;"><span><strong>${esc(u.namaUsaha)}</strong> • ${formatRp(u.hargaMulai)}</span><div class="flex gap-1"><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="UMKM" data-id="${esc(u.id)}">✕</button></div></div>`).join('')}</div>
+        ` : `
+          <div class="mb-3"><button type="button" class="btn btn-primary btn-sm" data-action="add-berita">+ Tambah Berita</button></div>
+          <div class="flex flex-col gap-2">${db.berita.map(b => `<div class="flex justify-between items-center text-xs" style="border:1px solid var(--border);padding:8px 10px;border-radius:10px;"><span><strong>${esc(b.judul)}</strong> (${esc(b.tanggal)})</span><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="Berita" data-id="${esc(b.id)}">✕</button></div>`).join('')}</div>
+        `}
+      </div>`;
+    }
+
+    function adminTabData() {
+      return `<div class="card">
+        <div class="tabs"><button type="button" class="tab-btn ${state.adminSubData === 'apbdes' ? 'active' : ''}" data-action="sub-data" data-tab="apbdes">APBDes</button><button type="button" class="tab-btn ${state.adminSubData === 'statistik' ? 'active' : ''}" data-action="sub-data" data-tab="statistik">Statistik</button></div>
+        ${state.adminSubData === 'apbdes' ? `
+          <div class="mb-3"><button type="button" class="btn btn-primary btn-sm" data-action="add-apbdes">+ Tambah Pos APBDes</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Tahun</th><th>Jenis</th><th>Bidang</th><th>Anggaran</th><th>Realisasi</th><th></th></tr></thead><tbody>
+            ${db.apbdes.map(a => `<tr><td>${esc(a.tahun)}</td><td>${esc(a.jenis)}</td><td>${esc(a.bidang)}</td><td class="num">${formatRp(a.anggaran)}</td><td class="num">${formatRp(a.realisasi)}</td><td><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="APBDes" data-id="${esc(a.id)}">✕</button></td></tr>`).join('')}
+          </tbody></table></div>
+        ` : `
+          <div class="mb-3"><button type="button" class="btn btn-primary btn-sm" data-action="add-stat">+ Tambah Statistik</button></div>
+          <div class="flex flex-col gap-2">${db.statistik.map(s => `<div class="flex justify-between items-center text-xs" style="border:1px solid var(--border);padding:8px 10px;border-radius:10px;"><span><strong>${esc(s.kelompok)}</strong> — ${esc(s.label)}: <strong class="num">${formatNum(s.jumlah)}</strong></span><div class="flex gap-1"><button type="button" class="btn btn-outline btn-xs" data-action="reorder" data-sheet="Statistik" data-id="${esc(s.id)}" data-dir="-1">↑</button><button type="button" class="btn btn-outline btn-xs" data-action="reorder" data-sheet="Statistik" data-id="${esc(s.id)}" data-dir="1">↓</button><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="Statistik" data-id="${esc(s.id)}">✕</button></div></div>`).join('')}</div>
+        `}
+      </div>`;
+    }
+
+    function adminTabPengaturan() {
+      const p = db.pengaturan;
+      const themes = [
+        { id: 'emerald', label: 'Emerald Nusantara' }, { id: 'royal', label: 'Royal Navy Gold' },
+        { id: 'terracotta', label: 'Terracotta Lombok' }, { id: 'obsidian', label: 'Teal Obsidian' }
+      ];
+      return `<div class="flex flex-col gap-4">
+        <div class="card">
+          <h3 class="font-bold text-base mb-3" style="margin-top:0;">Koneksi Google Apps Script (Code.gs v2.0)</h3>
+          <input id="cfg-gas-url" class="input mb-2 mono" value="${esc(getActiveGasUrl())}" placeholder="https://script.google.com/macros/s/.../exec" />
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary btn-sm" data-action="save-gas">Simpan & Hubungkan</button>
+            <button type="button" class="btn btn-soft btn-sm" data-action="ping-gas">Test Koneksi / Ping</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="clear-gas">Kosongkan (Demo)</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="font-bold text-base mb-3" style="margin-top:0;">Identitas Desa & White-Label</h3>
+          <form id="form-save-settings" class="flex flex-col gap-3">
+            <div class="grid grid-2">
+              <div class="form-group"><label class="form-label">Nama Desa</label><input name="namaDesa" class="input" value="${esc(p.namaDesa)}" /></div>
+              <div class="form-group"><label class="form-label">Nama Kepala Desa</label><input name="namaKades" class="input" value="${esc(p.namaKades)}" /></div>
+              <div class="form-group"><label class="form-label">Nama Sekdes</label><input name="namaSekdes" class="input" value="${esc(p.namaSekdes)}" /></div>
+              <div class="form-group"><label class="form-label">WA Admin</label><input name="waAdmin" class="input" value="${esc(p.waAdmin)}" /></div>
+              <div class="form-group"><label class="form-label">Format Nomor Surat</label><input name="formatNomorSurat" class="input mono" value="${esc(p.formatNomorSurat)}" /></div>
+              <div class="form-group"><label class="form-label">Tema Default</label><select name="temaDefault" class="select">${themes.map(t => `<option value="${t.id}" ${p.temaDefault === t.id ? 'selected' : ''}>${t.label}</option>`).join('')}</select></div>
+            </div>
+            <div class="form-group"><label class="form-label">Tagline Hero</label><input name="tagline" class="input" value="${esc(p.tagline)}" /></div>
+            <div class="form-group"><label class="form-label">Sambutan Kepala Desa</label><textarea name="sambutanKades" class="textarea">${esc(p.sambutanKades)}</textarea></div>
+            <div class="flex flex-wrap gap-2">
+              <button type="submit" class="btn btn-primary btn-sm">Simpan Semua Pengaturan</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="reset-counter">Reset Counter Surat</button>
+            </div>
+          </form>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 class="font-bold text-base mb-2" style="margin-top:0;">Keamanan & Ganti PIN Admin</h3>
+            <form id="form-change-pin" class="flex flex-col gap-2">
+              <input name="oldPin" type="password" class="input" placeholder="PIN Lama" required />
+              <input name="newPin" type="password" class="input" placeholder="PIN Baru (min 6 karakter)" required />
+              <button type="submit" class="btn btn-primary btn-sm">Ganti PIN</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3 class="font-bold text-base mb-2" style="margin-top:0;">Backup JSON</h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline btn-sm" data-action="export-json">Ekspor JSON</button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">Impor JSON<input id="import-json-input" type="file" accept=".json" style="display:none;" /></label>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function adminTabAudit() {
+      return `<div class="card"><h3 class="font-bold text-base mb-3" style="margin-top:0;">Audit Log (100 Aktivitas Terakhir)</h3>
+        <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Aktor</th><th>Aksi</th><th>Target</th><th>Detail</th></tr></thead><tbody>
+          ${db.auditLog.map(l => `<tr><td class="mono text-xs">${esc(l.timestamp)}</td><td>${esc(l.aktor)}</td><td><strong>${esc(l.aksi)}</strong></td><td class="mono">${esc(l.targetId)}</td><td>${esc(l.detail)}</td></tr>`).join('') || '<tr><td colspan="5" class="text-center text-muted">Belum ada log audit.</td></tr>'}
+        </tbody></table></div>
+      </div>`;
+    }
+
+    /* =====================================================================
+       10. SURAT A4 RESMI & LIGHTBOX
+       ===================================================================== */
+    function buildSuratA4Html(s) {
+      const p = db.pengaturan;
+      const qrTarget = (window.location.href.split('#')[0]) + '#verifikasi=' + encodeURIComponent(s.kodeLacak);
+      return `<div class="a4-preview">
+        <div style="display:flex;align-items:center;gap:14px;text-align:center;">
+          <img src="${esc(getLogoSrc())}" alt="Logo" style="width:66px;height:66px;object-fit:contain;" referrerpolicy="no-referrer" />
+          <div style="flex:1;">
+            <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;">PEMERINTAH KABUPATEN ${esc(p.kabupaten)}</div>
+            <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;">KECAMATAN ${esc(p.kecamatan)}</div>
+            <div style="font-size:15.5pt;font-weight:bold;text-transform:uppercase;">${esc(p.namaDesa)}</div>
+            <div style="font-size:9pt;">${esc(p.alamatKantor)} • Kode Pos ${esc(p.kodePos)}</div>
+          </div>
+        </div>
+        <div class="kop-double-line"></div>
+        <div style="text-align:center;margin-bottom:18px;"><div style="font-size:13pt;font-weight:bold;text-decoration:underline;text-transform:uppercase;">${esc(s.jenisSurat)}</div><div style="font-size:11pt;">Nomor: ${esc(s.nomorSurat || '.......')}</div></div>
+        <p style="text-indent:32px;text-align:justify;">Yang bertanda tangan di bawah ini Kepala ${esc(p.namaDesa)}, menerangkan dengan sebenarnya bahwa:</p>
+        <table style="width:100%;border:none;margin:0 0 14px 20px;font-size:11.5pt;">
+          <tr><td style="width:150px;border:none;padding:2px 0;">Nama Lengkap</td><td style="width:12px;border:none;">:</td><td style="border:none;"><strong>${esc(s.namaPemohon)}</strong></td></tr>
+          <tr><td style="border:none;padding:2px 0;">NIK</td><td style="border:none;">:</td><td style="border:none;">${esc(s.nik || '-')}</td></tr>
+          <tr><td style="border:none;padding:2px 0;">Alamat / Dusun</td><td style="border:none;">:</td><td style="border:none;">${esc(s.alamatDusun)}, ${esc(p.namaDesa)}</td></tr>
+        </table>
+        <p style="text-indent:32px;text-align:justify;">Surat ini diterbitkan untuk keperluan: <strong>${esc(s.keperluan)}</strong>.</p>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px;">
+          <div style="text-align:center;"><div style="display:inline-block;padding:4px;border:1px solid #999;">${generateQrSvg(qrTarget, 92)}</div><div style="font-size:8pt;margin-top:2px;">Kode: ${esc(s.kodeLacak)}</div></div>
+          <div style="text-align:center;width:240px;">
+            <div>${esc(p.namaDesa)}, ${esc(s.tanggalSelesai || s.tanggalPengajuan)}</div>
+            <div style="font-weight:bold;">Kepala ${esc(p.namaDesa)}</div>
+            <div style="height:68px;position:relative;display:flex;align-items:center;justify-content:center;">
+              ${p.stempelUrl ? `<img src="${esc(p.stempelUrl)}" style="position:absolute;left:22px;top:-4px;height:72px;opacity:0.86;" referrerpolicy="no-referrer" />` : ''}
+              ${p.ttdKadesUrl ? `<img src="${esc(p.ttdKadesUrl)}" style="max-height:62px;position:relative;z-index:1;" referrerpolicy="no-referrer" />` : ''}
+            </div>
+            <div style="font-weight:bold;text-decoration:underline;">${esc(p.namaKades)}</div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function showLightbox(idx) {
+      const list = state.lightboxList; if (!list.length) return;
+      state.lightboxIdx = ((idx % list.length) + list.length) % list.length;
+      const g = list[state.lightboxIdx];
+      openModal(g.judul, `
+        <div style="border-radius:14px;overflow:hidden;background:#020617;margin-bottom:10px;"><img src="${esc(g.fotoUrl || HERO_DEFAULT_SVG)}" style="width:100%;max-height:56vh;object-fit:contain;margin:0 auto;" referrerpolicy="no-referrer" /></div>
+        <div class="flex items-center gap-2 mb-2"><span class="badge badge-gold">${esc(g.kategori)}</span><span class="text-xs text-light">${esc(g.tanggal)}</span><span class="text-xs num" style="margin-left:auto;">${state.lightboxIdx + 1} / ${list.length}</span></div>
+        <p style="margin:0;color:var(--muted);">${esc(g.deskripsi || '')}</p>
+        <div class="lb-thumbs">${list.map((it, i) => `<button type="button" class="lb-thumb ${i === state.lightboxIdx ? 'active' : ''}" data-action="lb-jump" data-idx="${i}"><img src="${esc(it.fotoUrl || HERO_DEFAULT_SVG)}" /></button>`).join('')}</div>
+      `, `<button type="button" class="btn btn-outline btn-sm" data-action="lb-prev">← Prev</button><button type="button" class="btn btn-outline btn-sm" data-action="lb-next">Next →</button><button type="button" class="btn btn-primary btn-sm" data-action="close-modal">Tutup</button>`, true);
+    }
+
+    /* =====================================================================
+       11. LACAK & VERIFIKASI HANDLERS
+       ===================================================================== */
+    async function runTrackSurat(kode) {
+      kode = String(kode || '').trim().toUpperCase();
+      state.trackCode = kode;
+      if (!kode) return;
+      let d = null;
+      if (getActiveGasUrl()) {
+        try { const r = await apiCall('trackSurat', { kode }); if (r && r.ok) d = r.data; } catch (e) {}
+      }
+      if (!d) {
+        const hit = db.suratMasuk.find(s => String(s.kodeLacak).toUpperCase() === kode);
+        if (hit) d = { kodeLacak: hit.kodeLacak, nomorSurat: hit.nomorSurat || '-', jenisSurat: hit.jenisSurat, namaPemohonMasked: maskName(hit.namaPemohon), tanggalPengajuan: hit.tanggalPengajuan, tanggalSelesai: hit.tanggalSelesai || '-', status: hit.status, catatanAdmin: hit.catatanAdmin || '' };
+      }
+      if (!d) state.trackResultHtml = `<div class="alert alert-danger">Kode <strong>${esc(kode)}</strong> tidak ditemukan.</div>`;
+      else {
+        const step = d.status === 'Selesai' ? 3 : (d.status === 'Diproses' ? 2 : 1);
+        state.trackResultHtml = `<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:16px;" class="text-xs">
+          <div class="flex justify-between mb-3"><strong class="mono text-sm">${esc(d.kodeLacak)}</strong><span class="badge ${statusBadge(d.status)}">${esc(d.status)}</span></div>
+          <div class="timeline mb-3"><div class="tl-item ${step >= 1 ? 'done' : ''}"><div class="tl-dot"></div><strong>Diajukan</strong> • ${esc(d.tanggalPengajuan)}</div><div class="tl-item ${step >= 2 ? 'done' : ''}"><div class="tl-dot"></div><strong>Diproses Staf</strong></div><div class="tl-item ${step >= 3 ? 'done' : ''}"><div class="tl-dot"></div><strong>Selesai</strong> • <span class="mono">${esc(d.nomorSurat)}</span></div></div>
+          <div>Pemohon: <strong>${esc(d.namaPemohonMasked)}</strong> • ${esc(d.jenisSurat)}</div>
+          ${d.catatanAdmin ? `<div class="mt-2" style="background:var(--primary-soft);padding:8px 10px;border-radius:9px;">${esc(d.catatanAdmin)}</div>` : ''}
+        </div>`;
+      }
+      const out = document.getElementById('lacak-surat-out');
+      if (out) out.innerHTML = state.trackResultHtml;
+    }
+
+    async function runVerifySurat(kode) {
+      kode = String(kode || '').trim().toUpperCase();
+      state.verifyCode = kode;
+      if (!kode) return;
+      let valid = false, dok = null;
+      if (getActiveGasUrl()) {
+        try { const r = await apiCall('verifySurat', { kode }); if (r && r.ok && r.valid) { valid = true; dok = r.dokumen; } } catch (e) {}
+      }
+      if (!dok) {
+        const hit = db.suratMasuk.find(s => String(s.kodeLacak).toUpperCase() === kode && (s.status === 'Selesai' || s.nomorSurat));
+        if (hit) { valid = true; dok = { kodeLacak: hit.kodeLacak, nomorSurat: hit.nomorSurat, jenisSurat: hit.jenisSurat, namaPemohonMasked: maskName(hit.namaPemohon), tanggalSelesai: hit.tanggalSelesai || hit.tanggalPengajuan, namaDesa: db.pengaturan.namaDesa, namaKades: db.pengaturan.namaKades }; }
+      }
+      if (!valid) state.verifyResultHtml = `<div class="alert alert-danger"><strong>TIDAK VALID.</strong> Kode QR tidak terdaftar atau dokumen belum terbit.</div>`;
+      else state.verifyResultHtml = `<div style="background:var(--success-soft);border:1.5px solid var(--primary-2);border-radius:16px;padding:16px;" class="flex flex-wrap items-center gap-4">
+        <div style="background:#fff;padding:5px;border-radius:10px;">${generateQrSvg('#verifikasi=' + dok.kodeLacak, 84)}</div>
+        <div class="flex-1 text-xs"><div class="badge badge-success mb-1">✓ DOKUMEN RESMI VALID</div><div class="font-extrabold text-sm">${esc(dok.jenisSurat)}</div><div class="mono mt-1">No: ${esc(dok.nomorSurat)}</div><div class="text-muted mt-1">Pemohon: ${esc(dok.namaPemohonMasked)} • ${esc(dok.namaKades)}</div></div>
+      </div>`;
+      const out = document.getElementById('verify-surat-out');
+      if (out) out.innerHTML = state.verifyResultHtml;
+    }
+
+    async function runTrackAduan(kode) {
+      kode = String(kode || '').trim().toUpperCase();
+      state.trackAduCode = kode;
+      let d = null;
+      if (getActiveGasUrl()) {
+        try { const r = await apiCall('trackPengaduan', { kode }); if (r && r.ok) d = r.data; } catch (e) {}
+      }
+      if (!d) d = db.pengaduan.find(p => String(p.kodeLaporan).toUpperCase() === kode);
+      state.trackAduHtml = !d ? `<div class="alert alert-danger">Laporan <strong>${esc(kode)}</strong> tidak ditemukan.</div>`
+        : `<div style="background:var(--surface-2);padding:14px;border-radius:14px;" class="text-xs"><div class="flex justify-between mb-2"><strong class="mono">${esc(d.kodeLaporan)}</strong><span class="badge ${statusBadge(d.status)}">${esc(d.status)}</span></div><div><strong>${esc(d.kategori)}</strong> • ${esc(d.lokasi)}</div><div class="mt-2" style="background:var(--primary-soft);padding:8px 10px;border-radius:9px;"><strong>Tanggapan:</strong> ${esc(d.tanggapanAdmin || 'Menunggu tindak lanjut.')}</div></div>`;
+      const out = document.getElementById('lacak-adu-out');
+      if (out) out.innerHTML = state.trackAduHtml;
+    }
+
+    /* =====================================================================
+       12. EVENT DELEGATION GLOBAL
+       ===================================================================== */
+    document.addEventListener('keydown', e => {
+      if (state.lightboxIdx >= 0 && !document.getElementById('modal-root').classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') showLightbox(state.lightboxIdx - 1);
+        else if (e.key === 'ArrowRight') showLightbox(state.lightboxIdx + 1);
+        else if (e.key === 'Escape') closeModal();
+      } else if (e.key === 'Escape') closeModal();
+    });
+
+    document.addEventListener('click', async e => {
+      const nav = e.target.closest('[data-nav]');
+      if (nav) { e.preventDefault(); navigateTo(nav.getAttribute('data-nav')); return; }
+      const act = e.target.closest('[data-action]');
+      if (!act) return;
+      const a = act.getAttribute('data-action'), id = act.getAttribute('data-id');
+
+      if (a === 'close-modal') closeModal();
+      else if (a === 'confirm-yes') { closeModal(); if (pendingConfirm) { const fn = pendingConfirm; pendingConfirm = null; fn(); } }
+      else if (a === 'toggle-mode') {
+        const next = toBool(db.pengaturan.darkModeDefault, false) ? 'false' : 'true';
+        db.pengaturan.darkModeDefault = next; saveCache(); applyBranding();
+        if (state.adminToken && getActiveGasUrl()) apiCall('saveSetting', { key: 'darkModeDefault', value: next }).catch(() => {});
+      }
+      else if (a === 'go-layanan') navigateTo('layanan', { layananTab: act.getAttribute('data-tab') });
+      else if (a === 'hero-demo') { navigateTo('layanan', { layananTab: 'lacak' }); runTrackSurat(act.getAttribute('data-code')); }
+      else if (a === 'hero-demo-adu') { navigateTo('pengaduan'); state.laporTab = 'lacak'; render(); runTrackAduan(act.getAttribute('data-code')); }
+      else if (a === 'filter-galeri') { state.galeriFilter = act.getAttribute('data-kat'); render(); }
+      else if (a === 'filter-apb-year') { state.apbdesTahunFilter = act.getAttribute('data-year'); render(); }
+      else if (a === 'filter-umkm') { state.umkmFilter = act.getAttribute('data-kat'); render(); }
+      else if (a === 'set-layanan-tab') { state.layananTab = act.getAttribute('data-tab'); render(); }
+      else if (a === 'set-potensi-tab') { state.potensiTab = act.getAttribute('data-tab'); render(); }
+      else if (a === 'set-lapor-tab') { state.laporTab = act.getAttribute('data-tab'); render(); }
+      else if (a === 'set-admin-tab') { state.adminTab = act.getAttribute('data-tab'); render(); }
+      else if (a === 'sub-konten') { state.adminSubKonten = act.getAttribute('data-tab'); render(); }
+      else if (a === 'sub-data') { state.adminSubData = act.getAttribute('data-tab'); render(); }
+      else if (a === 'open-lightbox') {
+        state.lightboxList = db.galeri.filter(g => state.galeriFilter === 'Semua' || g.kategori === state.galeriFilter);
+        showLightbox(Math.max(0, state.lightboxList.findIndex(g => g.id === id)));
+      }
+      else if (a === 'lb-prev') showLightbox(state.lightboxIdx - 1);
+      else if (a === 'lb-next') showLightbox(state.lightboxIdx + 1);
+      else if (a === 'lb-jump') showLightbox(Number(act.getAttribute('data-idx')));
+      else if (a === 'read-berita') {
+        const b = db.berita.find(x => x.id === id);
+        if (b) openModal(b.judul, `<img src="${esc(b.fotoUrl || HERO_DEFAULT_SVG)}" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-bottom:12px;" referrerpolicy="no-referrer" /><div class="text-xs text-light mb-2">${esc(b.kategori)} • ${esc(b.tanggal)}</div><p style="margin:0;color:var(--muted);">${esc(b.isi || b.ringkasan)}</p>`);
+      }
+      else if (a === 'fill-track-demo') runTrackSurat('SRJ-202612-DEMO');
+      else if (a === 'fill-verify-demo') runVerifySurat('SRJ-202612-DEMO');
+      else if (a === 'fill-adu-demo') runTrackAduan('ADU-202612-0101');
+      else if (a === 'toggle-pin-eye') { state.showPin = !state.showPin; const i = document.getElementById('admin-pin-input'); if (i) i.type = state.showPin ? 'text' : 'password'; }
+      else if (a === 'save-login-gas') {
+        const inp = document.getElementById('login-gas-url');
+        const val = (inp ? inp.value : '').trim();
+        if (!val) { state.loginError = 'Masukkan URL Web App Google Apps Script (/exec) terlebih dahulu.'; render(); return; }
+        safeStorage.set(KEYS.GAS_URL, val);
+        state.loginError = '';
+        try {
+          const r = await apiCall('ping');
+          if (r && r.ok) {
+            state.connStatus = 'online';
+            toast('Server terhubung! API v' + r.version);
+            await syncPublicData();
+          } else {
+            state.connStatus = 'offline';
+            state.loginError = (r && r.error) || 'Uji koneksi gagal.';
+          }
+        } catch (err) {
+          state.connStatus = 'offline';
+          state.loginError = err.message;
+        }
+        render();
+      }
+      else if (a === 'save-gas') {
+        const val = (document.getElementById('cfg-gas-url').value || '').trim();
+        safeStorage.set(KEYS.GAS_URL, val); toast('URL Apps Script disimpan.'); syncPublicData();
+      }
+      else if (a === 'clear-gas') {
+        safeStorage.remove(KEYS.GAS_URL); state.connStatus = 'offline'; toast('Kembali ke Mode Offline Demo.'); render();
+      }
+      else if (a === 'ping-gas') {
+        try { const r = await apiCall('ping'); toast(r && r.ok ? `Terhubung! API v${r.version} (${r.timestamp})` : 'Gagal ping server.', r && r.ok ? 'success' : 'error'); }
+        catch (err) { toast(err.message, 'error'); }
+      }
+      else if (a === 'admin-sync') { toast('Menyinkronkan data...'); syncAdminData(); }
+      else if (a === 'admin-logout') {
+        if (state.adminToken && getActiveGasUrl()) apiCall('logoutAdmin').catch(() => {});
+        state.adminToken = '';
+        state.adminLoggedIn = false;
+        state.loginError = '';
+        db.suratMasuk = [];
+        db.pengaduan = [];
+        db.auditLog = [];
+        safeStorage.remove(KEYS.TOKEN);
+        toast('Berhasil keluar.');
+        render();
+      }
+      else if (a === 'copy-text') copyText(act.getAttribute('data-copy') || '', 'Kode');
+      else if (a === 'view-foto') openModal('Foto Bukti Laporan', `<img src="${esc(act.getAttribute('data-url'))}" style="width:100%;border-radius:12px;" referrerpolicy="no-referrer" />`);
+      else if (a === 'preview-surat') {
+        const s = db.suratMasuk.find(x => x.id === id);
+        if (s) openModal('Pratinjau Surat A4 Resmi', buildSuratA4Html(s),
+          `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Tutup</button><button type="button" class="btn btn-soft btn-sm" data-action="dl-surat-html" data-id="${esc(s.id)}">Unduh HTML Siap Cetak</button><button type="button" class="btn btn-primary btn-sm" data-action="print-surat" data-id="${esc(s.id)}">Cetak A4 / PDF</button>`, true);
+      }
+      else if (a === 'print-surat') {
+        const s = db.suratMasuk.find(x => x.id === id);
+        if (s) { document.getElementById('print-area').innerHTML = buildSuratA4Html(s); try { window.print(); } catch (err) { toast('Gunakan tombol Unduh HTML Siap Cetak.', 'warning'); } }
+      }
+      else if (a === 'dl-surat-html') {
+        const s = db.suratMasuk.find(x => x.id === id);
+        if (s) {
+          const b = new Blob(['<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:"Times New Roman",serif;padding:24px;}</style></head><body>' + buildSuratA4Html(s) + '</body></html>'], { type: 'text/html;charset=utf-8' });
+          const el = document.createElement('a'); el.href = URL.createObjectURL(b); el.download = 'surat-' + s.kodeLacak + '.html'; document.body.appendChild(el); el.click(); document.body.removeChild(el);
+          toast('File HTML siap cetak diunduh!');
+        }
+      }
+      else if (a === 'edit-surat') {
+        const s = db.suratMasuk.find(x => x.id === id); if (!s) return;
+        openModal('Proses Surat — ' + s.kodeLacak, `<form id="form-upd-surat" data-id="${esc(s.id)}" class="flex flex-col gap-3">
+          <div class="form-group"><label class="form-label">Status</label><select name="status" class="select">${['Menunggu','Diproses','Selesai','Ditolak'].map(st => `<option ${s.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select></div>
+          <div class="form-group"><label class="form-label">Nomor Surat (kosongkan untuk auto-generate)</label><input name="nomorSurat" class="input mono" value="${esc(s.nomorSurat || '')}" /></div>
+          <div class="form-group"><label class="form-label">Catatan Admin</label><textarea name="catatanAdmin" class="textarea">${esc(s.catatanAdmin || '')}</textarea></div>
+        </form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-upd-surat" class="btn btn-primary btn-sm">Simpan</button>`);
+      }
+      else if (a === 'delete-surat') confirmModal('Hapus permohonan surat ini?', async () => {
+        if (getActiveGasUrl() && state.adminToken) await apiCall('deleteSurat', { id }).catch(() => {});
+        db.suratMasuk = db.suratMasuk.filter(x => x.id !== id); saveCache(); render(); toast('Surat dihapus.');
+      });
+      else if (a === 'edit-aduan') {
+        const p = db.pengaduan.find(x => x.id === id); if (!p) return;
+        openModal('Tanggapi Pengaduan — ' + p.kodeLaporan, `<form id="form-upd-adu" data-id="${esc(p.id)}" class="flex flex-col gap-3">
+          <select name="status" class="select">${['Baru','Diproses','Selesai','Ditolak'].map(st => `<option ${p.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select>
+          <textarea name="tanggapanAdmin" class="textarea" placeholder="Tanggapan resmi admin">${esc(p.tanggapanAdmin || '')}</textarea>
+        </form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-upd-adu" class="btn btn-primary btn-sm">Simpan</button>`);
+      }
+      else if (a === 'delete-aduan') confirmModal('Hapus pengaduan ini?', async () => {
+        if (getActiveGasUrl() && state.adminToken) await apiCall('deletePengaduan', { id }).catch(() => {});
+        db.pengaduan = db.pengaduan.filter(x => x.id !== id); saveCache(); render(); toast('Pengaduan dihapus.');
+      });
+      else if (a === 'media-url') {
+        const key = act.getAttribute('data-key');
+        openModal('Tempel URL Gambar', `<form id="form-media-url" data-key="${key}"><input name="url" class="input" value="${esc(db.pengaturan[key] || '')}" placeholder="https://..." /></form>`,
+          `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-media-url" class="btn btn-primary btn-sm">Simpan</button>`);
+      }
+      else if (a === 'media-reset') {
+        const key = act.getAttribute('data-key'); db.pengaturan[key] = ''; saveCache();
+        if (getActiveGasUrl() && state.adminToken) apiCall('saveSetting', { key, value: '' }).catch(() => {});
+        render(); toast('Media direset.');
+      }
+      else if (a === 'add-perangkat' || a === 'edit-perangkat') {
+        const pr = a === 'edit-perangkat' ? db.perangkat.find(x => x.id === id) : null; state.pendingUpload = pr ? pr.fotoUrl : '';
+        openModal(pr ? 'Edit Perangkat' : 'Tambah Perangkat', `<form id="form-perangkat" data-id="${pr ? esc(pr.id) : ''}" class="flex flex-col gap-2">
+          <input name="nama" class="input" placeholder="Nama" required value="${pr ? esc(pr.nama) : ''}" />
+          <div class="grid grid-2"><input name="jabatan" class="input" placeholder="Jabatan" required value="${pr ? esc(pr.jabatan) : ''}" /><select name="kategori" class="select">${['Pimpinan','Sekretariat','Kaur','Kasi','Dusun','BPD'].map(k => `<option ${pr && pr.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
+          <input name="nipInfo" class="input" placeholder="NIP / SK" value="${pr ? esc(pr.nipInfo || '') : ''}" />
+          <input name="noWa" class="input" placeholder="No. WA" value="${pr ? esc(pr.noWa || '') : ''}" />
+          <label class="btn btn-soft btn-xs" style="cursor:pointer;width:fit-content;">Unggah Foto<input type="file" accept="image/*" style="display:none;" data-modal-sub="perangkat" /></label>
+          <input name="fotoUrl" class="input" placeholder="Atau URL foto..." value="${pr ? esc(pr.fotoUrl || '') : ''}" />
+        </form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-perangkat" class="btn btn-primary btn-sm">Simpan</button>`);
+      }
+      else if (a === 'add-galeri' || a === 'edit-galeri') {
+        const g = a === 'edit-galeri' ? db.galeri.find(x => x.id === id) : null; state.pendingUpload = g ? g.fotoUrl : '';
+        openModal(g ? 'Edit Galeri' : 'Tambah Galeri', `<form id="form-galeri" data-id="${g ? esc(g.id) : ''}" class="flex flex-col gap-2">
+          <input name="judul" class="input" placeholder="Judul" required value="${g ? esc(g.judul) : ''}" />
+          <div class="grid grid-2"><select name="kategori" class="select">${['Pemerintahan','Pembangunan','Sosial','UMKM','Budaya'].map(k => `<option ${g && g.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}</select><input name="tanggal" type="date" class="input" value="${g ? esc(g.tanggal) : new Date().toISOString().slice(0,10)}" /></div>
+          <textarea name="deskripsi" class="textarea" placeholder="Deskripsi">${g ? esc(g.deskripsi || '') : ''}</textarea>
+          <label class="text-xs flex items-center gap-2"><input name="featured" type="checkbox" ${g && toBool(g.featured, false) ? 'checked' : ''} /> Tampilkan besar (Featured)</label>
+          <label class="btn btn-soft btn-xs" style="cursor:pointer;width:fit-content;">Unggah Foto<input type="file" accept="image/*" style="display:none;" data-modal-sub="galeri" /></label>
+          <input name="fotoUrl" class="input" placeholder="Atau URL foto..." value="${g ? esc(g.fotoUrl || '') : ''}" />
+        </form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-galeri" class="btn btn-primary btn-sm">Simpan</button>`);
+      }
+      else if (a === 'add-umkm') openModal('Tambah UMKM', `<form id="form-umkm" class="flex flex-col gap-2"><input name="namaUsaha" class="input" placeholder="Nama Usaha" required /><input name="pemilik" class="input" placeholder="Pemilik" /><div class="grid grid-2"><input name="kategori" class="input" value="Kuliner" /><input name="hargaMulai" type="number" class="input" placeholder="Harga Mulai" required /></div><input name="noWa" class="input" placeholder="No. WA" /><textarea name="deskripsi" class="textarea" placeholder="Deskripsi"></textarea></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-umkm" class="btn btn-primary btn-sm">Simpan</button>`);
+      else if (a === 'add-berita') openModal('Tambah Berita', `<form id="form-berita" class="flex flex-col gap-2"><input name="judul" class="input" placeholder="Judul" required /><input name="kategori" class="input" value="Pengumuman" /><textarea name="ringkasan" class="textarea" placeholder="Ringkasan" required></textarea><textarea name="isi" class="textarea" placeholder="Isi lengkap"></textarea></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-berita" class="btn btn-primary btn-sm">Simpan</button>`);
+      else if (a === 'add-apbdes') openModal('Tambah Pos APBDes', `<form id="form-apbdes" class="flex flex-col gap-2"><div class="grid grid-2"><input name="tahun" type="number" class="input" value="2026" /><select name="jenis" class="select"><option>Pendapatan</option><option>Belanja</option></select></div><input name="bidang" class="input" placeholder="Bidang / Program" required /><div class="grid grid-2"><input name="anggaran" type="number" class="input" placeholder="Anggaran" required /><input name="realisasi" type="number" class="input" placeholder="Realisasi" required /></div></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-apbdes" class="btn btn-primary btn-sm">Simpan</button>`);
+      else if (a === 'add-stat') openModal('Tambah Statistik', `<form id="form-stat" class="flex flex-col gap-2"><input name="kelompok" class="input" placeholder="Kelompok (cth: Pekerjaan)" required /><input name="label" class="input" placeholder="Label" required /><input name="jumlah" type="number" class="input" placeholder="Jumlah" required /><input name="satuan" class="input" value="jiwa" /></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-stat" class="btn btn-primary btn-sm">Simpan</button>`);
+      else if (a === 'del-rec') {
+        const sheet = act.getAttribute('data-sheet');
+        confirmModal('Hapus data ini?', async () => {
+          if (getActiveGasUrl() && state.adminToken) await apiCall('deleteRecord', { sheet, id }).catch(() => {});
+          const map = { Perangkat: 'perangkat', Galeri: 'galeri', UMKM: 'umkm', Berita: 'berita', APBDes: 'apbdes', Statistik: 'statistik' };
+          db[map[sheet]] = db[map[sheet]].filter(x => x.id !== id); saveCache(); render(); toast('Data dihapus.');
+        });
+      }
+      else if (a === 'reorder') {
+        const sheet = act.getAttribute('data-sheet'), dir = Number(act.getAttribute('data-dir'));
+        const map = { Perangkat: 'perangkat', Galeri: 'galeri', Statistik: 'statistik' }, arr = db[map[sheet]];
+        const idx = arr.findIndex(x => x.id === id), nIdx = idx + dir;
+        if (idx >= 0 && nIdx >= 0 && nIdx < arr.length) {
+          const tmp = arr[idx]; arr[idx] = arr[nIdx]; arr[nIdx] = tmp;
+          arr.forEach((it, i) => it.urutan = i + 1);
+          saveCache(); render();
+          if (getActiveGasUrl() && state.adminToken) apiCall('reorderRecords', { sheet, ids: arr.map(x => x.id) }).catch(() => {});
+        }
+      }
+      else if (a === 'reset-counter') {
+        openModal('Reset Counter Nomor Surat', `<form id="form-reset-ctr" class="flex flex-col gap-2"><input name="tahun" type="number" class="input" value="${new Date().getFullYear()}" /><input name="mulaiDari" type="number" class="input" value="1" /></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-reset-ctr" class="btn btn-primary btn-sm">Reset</button>`);
+      }
+      else if (a === 'export-json') {
+        const b = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+        const el = document.createElement('a'); el.href = URL.createObjectURL(b); el.download = 'backup-desa-sukaraja.json'; document.body.appendChild(el); el.click(); document.body.removeChild(el); toast('Backup diunduh.');
+      }
+    });
+
+    document.addEventListener('change', async e => {
+      const t = e.target;
+      if (t.id === 'admin-surat-filter') { state.suratFilter = t.value; render(); }
+      else if (t.id === 'admin-adu-filter') { state.aduanFilter = t.value; render(); }
+      else if (t.hasAttribute('data-media-key') && t.files && t.files[0]) {
+        const key = t.getAttribute('data-media-key'), sub = t.getAttribute('data-sub'), png = t.getAttribute('data-png') === '1';
+        try {
+          const res = await uploadOrInlineMedia(t.files[0], sub, png);
+          db.pengaturan[key] = res.url; saveCache();
+          if (getActiveGasUrl() && state.adminToken) await apiCall('saveSetting', { key, value: res.url });
+          render(); toast(res.isDrive ? 'Berhasil diunggah ke Google Drive!' : `Gambar disimpan lokal (${res.kb} KB).`);
+        } catch (err) { toast(err.message, 'error'); }
+      }
+      else if (t.hasAttribute('data-modal-sub') && t.files && t.files[0]) {
+        try {
+          const res = await uploadOrInlineMedia(t.files[0], t.getAttribute('data-modal-sub'), false);
+          state.pendingUpload = res.url;
+          const inp = document.querySelector('#modal-body input[name="fotoUrl"]'); if (inp) inp.value = res.url;
+          toast(res.isDrive ? 'Foto diunggah ke Drive!' : 'Foto siap disimpan.');
+        } catch (err) { toast(err.message, 'error'); }
+      }
+      else if (t.id === 'import-json-input' && t.files && t.files[0]) {
+        const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(String(r.result)); if (p.pengaturan) { db = p; saveCache(); render(); toast('Data diimpor!'); } } catch (err) { toast('JSON tidak valid.', 'error'); } }; r.readAsText(t.files[0]);
+      }
+    });
+
+    document.addEventListener('input', e => {
+      if (e.target.id === 'admin-surat-search') { state.suratSearch = e.target.value; render(); }
+    });
+
+    document.addEventListener('submit', async e => {
+      const f = e.target; if (!f || !f.id) return; e.preventDefault(); const fd = new FormData(f);
+
+      if (f.id === 'form-hero-track') { navigateTo('layanan', { layananTab: 'lacak' }); runTrackSurat(document.getElementById('hero-track-input').value); }
+      else if (f.id === 'form-lacak-surat') runTrackSurat(document.getElementById('input-lacak-surat').value);
+      else if (f.id === 'form-verify-surat') runVerifySurat(document.getElementById('input-verify-surat').value);
+      else if (f.id === 'form-lacak-adu') runTrackAduan(document.getElementById('input-lacak-adu').value);
+      else if (f.id === 'form-gas-modal') { safeStorage.set(KEYS.GAS_URL, String(fd.get('url') || '').trim()); closeModal(); toast('URL Apps Script disimpan.'); syncPublicData(); render(); }
+      else if (f.id === 'form-admin-login') {
+        const pin = (document.getElementById('admin-pin-input').value || '').trim();
+        if (!getActiveGasUrl()) {
+          state.loginError = 'URL server Google Apps Script belum dihubungkan.';
+          render();
+          return;
+        }
+        if (!pin) {
+          state.loginError = 'Masukkan PIN Admin.';
+          render();
+          return;
+        }
+        state.loginLoading = true;
+        state.loginError = '';
+        render();
+        try {
+          const res = await apiCall('loginAdmin', { pin });
+          if (res && res.ok && typeof res.token === 'string' && res.token.trim() !== '') {
+            state.adminToken = res.token.trim();
+            state.adminLoggedIn = true;
+            state.loginError = '';
+            safeStorage.set(KEYS.TOKEN, state.adminToken);
+            toast('Login Admin berhasil.');
+            await syncAdminData();
+          } else {
+            state.adminToken = '';
+            state.adminLoggedIn = false;
+            safeStorage.remove(KEYS.TOKEN);
+            state.loginError = (res && res.error) || 'PIN Admin tidak sesuai.';
+          }
+        } catch (err) {
+          state.adminToken = '';
+          state.adminLoggedIn = false;
+          safeStorage.remove(KEYS.TOKEN);
+          state.loginError = err.message || 'Gagal terhubung ke server.';
+        } finally {
+          state.loginLoading = false;
+          render();
+        }
+      }
+      else if (f.id === 'form-submit-surat') {
+        const payload = { jenisSurat: fd.get('jenisSurat'), namaPemohon: fd.get('namaPemohon'), nik: fd.get('nik'), noWa: fd.get('noWa'), alamatDusun: fd.get('alamatDusun'), keperluan: fd.get('keperluan'), dataTambahan: {} };
+        let kode = 'SRJ-' + new Date().getFullYear() + '12-' + Math.floor(1000 + Math.random() * 9000);
+        if (getActiveGasUrl()) {
+          try { const r = await apiCall('submitSurat', { payload }); if (r && r.ok) kode = r.kodeLacak; else throw new Error((r && r.error) || 'Gagal kirim.'); }
+          catch (err) { toast(err.message, 'warning'); }
+        } else {
+          db.suratMasuk.unshift(Object.assign({ id: 'srt-' + Date.now(), kodeLacak: kode, nomorSurat: '', tanggalPengajuan: new Date().toISOString().slice(0,10), status: 'Menunggu', catatanAdmin: '', tanggalSelesai: '' }, payload));
+          saveCache();
+        }
+        f.reset();
+        openModal('Bukti Pengajuan Surat', `<div class="text-center"><div style="display:inline-block;padding:6px;background:#fff;border-radius:10px;border:1px solid var(--border);margin-bottom:10px;">${generateQrSvg('#verifikasi=' + kode, 96)}</div><div class="text-xs text-muted">Kode Pelacakan</div><div class="mono font-extrabold text-2xl text-primary">${esc(kode)}</div></div>`, `<button type="button" class="btn btn-outline btn-sm" data-action="copy-text" data-copy="${esc(kode)}">Salin Kode</button><button type="button" class="btn btn-primary btn-sm" data-action="close-modal">Selesai</button>`);
+      }
+      else if (f.id === 'form-submit-aduan') {
+        const fileInp = document.getElementById('aduan-foto-input');
+        let fotoBase64 = '', fotoName = '', fotoMime = '';
+        if (fileInp && fileInp.files && fileInp.files[0]) {
+          try { const c = await compressImageFile(fileInp.files[0], { keepPng: false }); fotoBase64 = c.base64; fotoName = c.fileName; fotoMime = c.mimeType; } catch (err) {}
+        }
+        const payload = { namaPelapor: fd.get('namaPelapor') || 'Anonim', noWa: fd.get('noWa'), kategori: fd.get('kategori'), lokasi: fd.get('lokasi'), isiLaporan: fd.get('isiLaporan'), fotoBase64, fotoName, fotoMime };
+        let kode = 'ADU-' + new Date().getFullYear() + '12-' + Math.floor(1000 + Math.random() * 9000);
+        if (getActiveGasUrl()) {
+          try { const r = await apiCall('submitPengaduan', { payload }); if (r && r.ok) kode = r.kodeLaporan; } catch (err) { toast(err.message, 'warning'); }
+        } else {
+          db.pengaduan.unshift({ id: 'adu-' + Date.now(), kodeLaporan: kode, tanggal: new Date().toISOString().slice(0,10), namaPelapor: payload.namaPelapor, noWa: payload.noWa, kategori: payload.kategori, lokasi: payload.lokasi, isiLaporan: payload.isiLaporan, fotoUrl: fotoBase64, status: 'Baru', tanggapanAdmin: '' });
+          saveCache();
+        }
+        f.reset();
+        openModal('Laporan Diterima', `<div class="text-center"><div class="text-xs text-muted mb-1">Nomor Tiket Laporan</div><div class="mono font-extrabold text-2xl text-primary">${esc(kode)}</div></div>`);
+      }
+      else if (f.id === 'form-upd-surat') {
+        const id = f.getAttribute('data-id'), payload = { id, status: fd.get('status'), nomorSurat: fd.get('nomorSurat'), catatanAdmin: fd.get('catatanAdmin') };
+        if (getActiveGasUrl() && state.adminToken) {
+          const r = await apiCall('updateSuratStatus', { payload }).catch(() => null);
+          if (r && r.ok && r.record) { const idx = db.suratMasuk.findIndex(x => x.id === id); if (idx >= 0) db.suratMasuk[idx] = r.record; }
+        } else {
+          const s = db.suratMasuk.find(x => x.id === id); if (s) { Object.assign(s, payload); if (s.status === 'Selesai' && !s.tanggalSelesai) s.tanggalSelesai = new Date().toISOString().slice(0,10); }
+        }
+        saveCache(); closeModal(); render(); toast('Status surat diperbarui.');
+      }
+      else if (f.id === 'form-upd-adu') {
+        const id = f.getAttribute('data-id'), payload = { id, status: fd.get('status'), tanggapanAdmin: fd.get('tanggapanAdmin') };
+        if (getActiveGasUrl() && state.adminToken) await apiCall('updatePengaduanStatus', { payload }).catch(() => {});
+        const p = db.pengaduan.find(x => x.id === id); if (p) Object.assign(p, payload);
+        saveCache(); closeModal(); render(); toast('Tanggapan disimpan.');
+      }
+      else if (f.id === 'form-media-url') {
+        const key = f.getAttribute('data-key'), url = String(fd.get('url') || '').trim();
+        db.pengaturan[key] = url; saveCache();
+        if (getActiveGasUrl() && state.adminToken) await apiCall('saveSetting', { key, value: url }).catch(() => {});
+        closeModal(); render(); toast('URL media disimpan.');
+      }
+      else if (f.id === 'form-perangkat' || f.id === 'form-galeri' || f.id === 'form-umkm' || f.id === 'form-berita' || f.id === 'form-apbdes' || f.id === 'form-stat') {
+        const map = { 'form-perangkat': ['Perangkat','perangkat'], 'form-galeri': ['Galeri','galeri'], 'form-umkm': ['UMKM','umkm'], 'form-berita': ['Berita','berita'], 'form-apbdes': ['APBDes','apbdes'], 'form-stat': ['Statistik','statistik'] };
+        const [sheet, localKey] = map[f.id], id = f.getAttribute('data-id') || '';
+        const rec = { id: id || (localKey.slice(0,3) + '-' + Date.now()) };
+        fd.forEach((v, k) => rec[k] = v);
+        if (f.id === 'form-galeri') rec.featured = f.querySelector('[name="featured"]').checked;
+        if (f.id === 'form-perangkat') { rec.aktif = true; if (!rec.fotoUrl) rec.fotoUrl = state.pendingUpload || ''; }
+        if (f.id === 'form-umkm') rec.aktif = true;
+        if (f.id === 'form-berita') { rec.published = true; rec.tanggal = new Date().toISOString().slice(0,10); }
+        if (getActiveGasUrl() && state.adminToken) {
+          const r = await apiCall('upsertRecord', { sheet, record: rec }).catch(() => null);
+          if (r && r.ok) rec.id = r.id;
+        }
+        const arr = db[localKey], ex = arr.findIndex(x => x.id === id);
+        if (ex >= 0) arr[ex] = Object.assign({}, arr[ex], rec); else arr.push(rec);
+        saveCache(); closeModal(); render(); toast(sheet + ' disimpan.');
+      }
+      else if (f.id === 'form-save-settings') {
+        const settings = {}; fd.forEach((v, k) => settings[k] = v);
+        Object.assign(db.pengaturan, settings); saveCache();
+        if (getActiveGasUrl() && state.adminToken) await apiCall('saveSettingsBatch', { settings }).catch(() => {});
+        render(); toast('Semua pengaturan disimpan.');
+      }
+      else if (f.id === 'form-change-pin') {
+        if (!getActiveGasUrl() || !state.adminToken) { toast('Ganti PIN memerlukan koneksi server aktif.', 'warning'); return; }
+        const r = await apiCall('changeAdminPin', { oldPin: fd.get('oldPin'), newPin: fd.get('newPin') });
+        toast(r && r.ok ? r.message : ((r && r.error) || 'Gagal.'), r && r.ok ? 'success' : 'error');
+        if (r && r.ok) f.reset();
+      }
+      else if (f.id === 'form-reset-ctr') {
+        if (getActiveGasUrl() && state.adminToken) {
+          const r = await apiCall('resetSuratCounter', { tahun: fd.get('tahun'), mulaiDari: fd.get('mulaiDari') });
+          toast(r && r.ok ? `Counter surat direset ke ${r.urutanBerikutnya}.` : 'Gagal.', r && r.ok ? 'success' : 'error');
+        } else toast('Tersimpan lokal (mode demo).');
+        closeModal();
+      }
+    });
+
+    function initApp() {
+      render();
+      const h = window.location.hash || '';
+      if (h.indexOf('#verifikasi=') === 0) {
+        const kode = decodeURIComponent(h.replace('#verifikasi=', '').trim());
+        navigateTo('layanan', { layananTab: 'verifikasi' });
+        runVerifySurat(kode);
+      }
+      syncPublicData();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+    else initApp();
+  })();
+  </script>
+</body>
+</html>
