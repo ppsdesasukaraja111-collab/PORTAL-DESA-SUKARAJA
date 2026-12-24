@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Desa Digital & Pelayanan Surat Mandiri — DESA SUKARAJA</title>
+  <title>Portal Desa Digital &amp; Pelayanan Surat Mandiri — Desa Sukaraja</title>
+  <meta name="description" content="Portal Desa Digital &amp; Pelayanan Surat Mandiri resmi Pemerintah Desa Sukaraja, Kec. Praya Timur, Kab. Lombok Tengah, NTB." />
+  <meta property="og:title" content="Portal Desa Digital &amp; Pelayanan Surat Mandiri — Desa Sukaraja" />
+  <meta property="og:description" content="Ajukan surat online, lacak status, verifikasi QR Code, cek transparansi APBDes, galeri kegiatan, UMKM, dan pengaduan warga." />
+  <meta property="og:type" content="website" />
   <style>
     /* =====================================================================
        1. SISTEM DESAIN GOVTECH NUSANTARA (4 Preset Tema + Light/Dark Mode)
@@ -114,6 +118,7 @@
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: transparent; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     img { max-width: 100%; display: block; }
     .num { font-variant-numeric: tabular-nums; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
@@ -359,7 +364,7 @@
     .lb-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Toast */
-    .toast-wrap { position: fixed; bottom: 84px; right: 14px; z-index: 80; display: flex; flex-direction: column; gap: 8px; max-width: 340px; pointer-events: none; }
+    .toast-wrap { position: fixed; bottom: 84px; right: 14px; z-index: 80; display: flex; flex-direction: column; gap: 8px; max-width: 360px; pointer-events: none; }
     @media (min-width: 960px) { .toast-wrap { bottom: 20px; } }
     .toast { pointer-events: auto; padding: 12px 14px; border-radius: 14px; color: #fff; font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,0.12); animation: fadeUp 0.2s ease; }
     .toast-success { background: #0B1914; border-left: 4px solid #10B981; }
@@ -407,12 +412,12 @@
           <button type="button" class="nav-btn" data-nav="profil">Profil</button>
           <button type="button" class="nav-btn" data-nav="transparansi">Transparansi</button>
           <button type="button" class="nav-btn" data-nav="layanan">Layanan Surat</button>
-          <button type="button" class="nav-btn" data-nav="potensi">UMKM & Berita</button>
+          <button type="button" class="nav-btn" data-nav="potensi">UMKM &amp; Berita</button>
           <button type="button" class="nav-btn" data-nav="pengaduan">Lapor Warga</button>
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
-          <span id="conn-badge" class="badge badge-warning hidden" style="font-size:10px;"></span>
+          <span id="conn-badge" class="badge badge-warning hidden" style="font-size:10px;cursor:pointer;" data-action="retry-sync" title="Klik untuk sinkronkan ulang"></span>
           <button type="button" id="mode-toggle-btn" class="icon-btn" data-action="toggle-mode" title="Ganti Mode Terang / Gelap"></button>
           <button type="button" class="btn btn-primary btn-sm" data-nav="admin">
             <span id="top-admin-icon"></span>
@@ -442,16 +447,16 @@
           <div>
             <div class="font-bold mb-3 text-sm" style="color:#fff;">Navigasi Cepat</div>
             <div class="grid grid-2 gap-2 text-xs" style="color:#94A3B8;">
-              <button type="button" style="text-align:left;" data-nav="beranda">Beranda & Galeri</button>
-              <button type="button" style="text-align:left;" data-nav="profil">Profil & Perangkat</button>
+              <button type="button" style="text-align:left;" data-nav="beranda">Beranda &amp; Galeri</button>
+              <button type="button" style="text-align:left;" data-nav="profil">Profil &amp; Perangkat</button>
               <button type="button" style="text-align:left;" data-nav="transparansi">Transparansi APBDes</button>
               <button type="button" style="text-align:left;" data-nav="layanan">Layanan Surat</button>
-              <button type="button" style="text-align:left;" data-nav="potensi">UMKM & Berita</button>
+              <button type="button" style="text-align:left;" data-nav="potensi">UMKM &amp; Berita</button>
               <button type="button" style="text-align:left;" data-nav="pengaduan">Lapor Warga</button>
             </div>
           </div>
           <div>
-            <div class="font-bold mb-3 text-sm" style="color:#fff;">Layanan & Kontak</div>
+            <div class="font-bold mb-3 text-sm" style="color:#fff;">Layanan &amp; Kontak</div>
             <p class="text-xs" style="color:#94A3B8;margin:0 0 12px 0;">Terhubung langsung dengan admin pelayanan Pemerintah Desa.</p>
             <div class="flex flex-wrap gap-2">
               <a id="footer-wa-link" href="#" target="_blank" rel="noopener" class="btn btn-gold btn-sm">WhatsApp Desa</a>
@@ -461,7 +466,7 @@
         </div>
         <div style="border-top:1px solid rgba(255,255,255,0.08);margin-top:24px;padding-top:14px;" class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div id="footer-copyright">© 2026 Pemerintah Desa Sukaraja</div>
-          <div style="color:#64748B;">GovTech Nusantara • Code.gs v2.0 Ready</div>
+          <div style="color:#64748B;">GovTech Nusantara • Code.gs v2.0 Connected</div>
         </div>
       </div>
     </footer>
@@ -496,8 +501,10 @@
 
     /* =====================================================================
        1. KONFIGURASI KONEKSI BACKEND GOOGLE APPS SCRIPT (Code.gs v2.0)
+       URL Web App ditanam langsung agar setiap pengunjung link GitHub Pages
+       otomatis menarik data live dari Google Sheets.
        ===================================================================== */
-    const DEFAULT_GAS_URL = ""; // Tempel URL Web App /exec Google Apps Script di sini jika ingin langsung hardcoded untuk GitHub Pages
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbx3GeAShoHBjiXHjZdIdQWFX5D7kJ2I1naodmq0LicvWxUhQQ1zqZRgeocjoO74iSWl1Q/exec";
 
     const KEYS = {
       GAS_URL: 'pdd_gas_url',
@@ -543,7 +550,7 @@
     }
 
     /* =====================================================================
-       2. IKON SVG & ILUSTRASI SVG LOKAL (100% OFFLINE)
+       2. IKON SVG & ILUSTRASI SVG LOKAL (100% OFFLINE FALLBACK)
        ===================================================================== */
     const ICONS = {
       home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>',
@@ -552,26 +559,29 @@
       store: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21v-7h6v7"/></svg>',
       megaphone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 5v-6l8-4V5l-8-4v6L6 11H4a1 1 0 0 0-1 1z"/></svg>',
       lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-      sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+      sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>',
       moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
       eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
       arrow: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>'
     };
 
-    const DEFAULT_LOGO_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    const safeEnc = s => encodeURIComponent(s).replace(/'/g, '%27');
+    const DEFAULT_LOGO_SVG = 'data:image/svg+xml;charset=utf-8,' + safeEnc(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 3L57 13V31C57 47 46 58 32 61.5C18 58 7 47 7 31V13L32 3Z" fill="#064E3B"/><path d="M32 9L51 16.5V31C51 43.2 42.5 52 32 55C21.5 52 13 43.2 13 31V16.5L32 9Z" fill="none" stroke="#D4AF37" stroke-width="2.2"/><path d="M32 18L42 36H22L32 18Z" fill="#D4AF37"/><path d="M19 42.5C24 39 40 39 45 42.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>'
     );
 
     function makeAvatarSvg(name, bgHex) {
-      const init = String(name || 'DS').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      const init = String(name || 'DS').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase().replace(/[^A-Z0-9]/g, '') || 'DS';
+      return 'data:image/svg+xml;charset=utf-8,' + safeEnc(
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="${bgHex || '#064E3B'}"/><circle cx="60" cy="44" r="22" fill="rgba(255,255,255,0.2)"/><path d="M22 110C22 82 40 72 60 72C80 72 98 82 98 110" fill="rgba(255,255,255,0.16)"/><text x="60" y="69" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#fff">${init}</text></svg>`
       );
     }
 
     function makeSceneSvg(title, sub, c1, c2, acc) {
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="630" cy="115" r="72" fill="${acc}" opacity="0.85"/><path d="M0 360 Q180 250 380 340 T800 300 L800 500 L0 500 Z" fill="rgba(255,255,255,0.13)"/><path d="M0 400 Q240 320 470 390 T800 365 L800 500 L0 500 Z" fill="rgba(2,6,23,0.28)"/><rect x="40" y="388" width="720" height="72" rx="16" fill="rgba(2,6,23,0.44)"/><text x="66" y="421" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#fff">${title}</text><text x="66" y="446" font-family="Arial,sans-serif" font-size="15" fill="rgba(255,255,255,0.88)">${sub}</text></svg>`
+      const safeT = String(title || '').replace(/[<>&"]/g, '');
+      const safeS = String(sub || '').replace(/[<>&"]/g, '');
+      return 'data:image/svg+xml;charset=utf-8,' + safeEnc(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="630" cy="115" r="72" fill="${acc}" opacity="0.85"/><path d="M0 360 Q180 250 380 340 T800 300 L800 500 L0 500 Z" fill="rgba(255,255,255,0.13)"/><path d="M0 400 Q240 320 470 390 T800 365 L800 500 L0 500 Z" fill="rgba(2,6,23,0.28)"/><rect x="40" y="388" width="720" height="72" rx="16" fill="rgba(2,6,23,0.44)"/><text x="66" y="421" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#fff">${safeT}</text><text x="66" y="446" font-family="Arial,sans-serif" font-size="15" fill="rgba(255,255,255,0.88)">${safeS}</text></svg>`
       );
     }
 
@@ -579,7 +589,6 @@
     const getLogoSrc = () => db.pengaturan.logoUrl || DEFAULT_LOGO_SVG;
     const getHeroSrc = () => db.pengaturan.heroBannerUrl || HERO_DEFAULT_SVG;
     const getKadesSrc = () => db.pengaturan.fotoKadesUrl || makeAvatarSvg(db.pengaturan.namaKades, '#064E3B');
-    const getSekdesSrc = () => db.pengaturan.fotoSekdesUrl || makeAvatarSvg(db.pengaturan.namaSekdes, '#1D4ED8');
     const getPerangkatSrc = (p, i) => p.fotoUrl || makeAvatarSvg(p.nama, ['#064E3B','#1D4ED8','#7C2D12','#0D9488','#334155','#B45309'][i % 6]);
 
     /* =====================================================================
@@ -638,7 +647,7 @@
       const cfg = QR_VERSIONS[ver], data = bytes.slice(0, cfg.dataCw - 2);
       const bits = [];
       const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
-      pushBits(0b0100, 4); // Byte mode
+      pushBits(0b0100, 4);
       pushBits(data.length, 8);
       data.forEach(b => pushBits(b, 8));
       pushBits(0, Math.min(4, cfg.dataCw * 8 - bits.length));
@@ -670,7 +679,7 @@
         }
       }
       for (let i = 8; i < n - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
-      setF(n - 8, 8, true); // dark module
+      setF(n - 8, 8, true);
       for (let i = 0; i < 9; i++) { if (!func[8][i]) func[8][i] = true; if (!func[i][8]) func[i][8] = true; }
       for (let i = 0; i < 8; i++) { func[8][n - 1 - i] = true; func[n - 1 - i][8] = true; }
 
@@ -685,13 +694,12 @@
             const c = col - d;
             if (!func[r][c]) {
               const bit = bi < allBits.length ? allBits[bi++] === 1 : false;
-              mat[r][c] = ((r + c) % 2 === 0) ? !bit : bit; // mask 0
+              mat[r][c] = ((r + c) % 2 === 0) ? !bit : bit;
             }
           }
         }
         up = !up;
       }
-      // Format info EC L (01) + Mask 0 (000) -> BCH = 0x77C4
       const fmt = 0x77C4;
       const fb = (i) => ((fmt >>> i) & 1) === 1;
       for (let i = 0; i <= 5; i++) mat[8][i] = fb(14 - i);
@@ -719,7 +727,7 @@
     }
 
     /* =====================================================================
-       4. DATA DEFAULT (Sesuai Exact Field Names Code.gs v2.0)
+       4. DATA DEFAULT (Fallback saat loading awal / offline)
        ===================================================================== */
     function getDefaultDB() {
       return {
@@ -755,44 +763,29 @@
         galeri: [
           { id: 'gal-01', judul: 'Musyawarah Perencanaan Pembangunan 2027', kategori: 'Pemerintahan', tanggal: '2026-12-10', deskripsi: 'Musrenbangdes penyusunan prioritas program pembangunan bersama BPD dan tokoh masyarakat.', fotoUrl: makeSceneSvg('Musrenbangdes 2027', 'Aula Kantor Desa Sukaraja', '#064E3B', '#059669', '#D4AF37'), featured: true, urutan: 1 },
           { id: 'gal-02', judul: 'Gotong Royong Pembersihan Saluran Irigasi', kategori: 'Pembangunan', tanggal: '2026-12-15', deskripsi: 'Partisipasi warga menjaga saluran pertanian tetap lancar menyambut musim tanam.', fotoUrl: makeSceneSvg('Gotong Royong Irigasi', 'Dusun Sukaraja Timur', '#0F172A', '#1D4ED8', '#C9A227'), featured: false, urutan: 2 },
-          { id: 'gal-03', judul: 'Pelayanan Kesehatan Posyandu & Lansia', kategori: 'Sosial', tanggal: '2026-12-18', deskripsi: 'Pemeriksaan rutin balita, ibu hamil, dan lansia bersama bidan desa & kader.', fotoUrl: makeSceneSvg('Posyandu Terpadu', 'Layanan Kesehatan 6 Dusun', '#7C2D12', '#C2410C', '#F59E0B'), featured: false, urutan: 3 },
-          { id: 'gal-04', judul: 'Bazar UMKM & Kerajinan Ketak Sasak', kategori: 'UMKM', tanggal: '2026-12-02', deskripsi: 'Pameran produk unggulan lokal: kopi, madu hutan, anyaman ketak, dan tenun Sasak.', fotoUrl: makeSceneSvg('Bazar UMKM Lokal', 'Halaman BUMDes Sukaraja', '#92400E', '#D97706', '#FEF3C7'), featured: false, urutan: 4 },
-          { id: 'gal-05', judul: 'Pavingisasi Jalan Usaha Tani Dusun Lendang', kategori: 'Pembangunan', tanggal: '2026-11-26', deskripsi: 'Peningkatan akses distribusi hasil panen warga sepanjang 650 meter.', fotoUrl: makeSceneSvg('Jalan Usaha Tani', 'Dusun Lendang • Progres 90%', '#115E59', '#0D9488', '#FBBF24'), featured: false, urutan: 5 },
-          { id: 'gal-06', judul: 'Festival Budaya & Tradisi Desa Sukaraja', kategori: 'Budaya', tanggal: '2026-11-19', deskripsi: 'Pelestarian seni tradisional Sasak sebagai daya tarik wisata dan kebersamaan warga.', fotoUrl: makeSceneSvg('Festival Budaya Sasak', 'Lapangan Desa Sukaraja', '#1E293B', '#475569', '#D4AF37'), featured: false, urutan: 6 }
+          { id: 'gal-03', judul: 'Pelayanan Kesehatan Posyandu & Lansia', kategori: 'Sosial', tanggal: '2026-12-18', deskripsi: 'Pemeriksaan rutin balita, ibu hamil, dan lansia bersama bidan desa & kader.', fotoUrl: makeSceneSvg('Posyandu Terpadu', 'Layanan Kesehatan 6 Dusun', '#7C2D12', '#C2410C', '#F59E0B'), featured: false, urutan: 3 }
         ],
         umkm: [
-          { id: 'umkm-01', namaUsaha: 'Kerajinan Tenun & Anyaman Sukaraja', pemilik: 'Kelompok UMKM Wanita', kategori: 'Kerajinan', hargaMulai: 75000, deskripsi: 'Produk anyaman tangan khas warga lokal untuk suvenir dan kebutuhan rumah.', noWa: '081900000000', fotoUrl: makeSceneSvg('Anyaman & Tenun', 'Karya UMKM Sukaraja', '#92400E', '#D97706', '#FEF3C7'), aktif: true },
-          { id: 'umkm-02', namaUsaha: 'Kopi Robusta Lokal Sukaraja', pemilik: 'Kelompok Tani Karya', kategori: 'Kuliner', hargaMulai: 55000, deskripsi: 'Sangrai medium-dark aroma kuat, diproses higienis kemasan 250gr.', noWa: '081900000000', fotoUrl: makeSceneSvg('Kopi Robusta', 'Mulai Rp 55.000', '#7C2D12', '#B45309', '#FDE68A'), aktif: true },
-          { id: 'umkm-03', namaUsaha: 'Madu Hutan Asli Lombok', pemilik: 'Kelompok Tani Hutan', kategori: 'Kuliner', hargaMulai: 75000, deskripsi: 'Madu murni tanpa campuran, siap kirim ke seluruh Indonesia.', noWa: '081900000000', fotoUrl: makeSceneSvg('Madu Hutan Asli', 'Botol 350ml Murni', '#064E3B', '#059669', '#D4AF37'), aktif: true }
+          { id: 'umkm-01', namaUsaha: 'Kerajinan Tenun & Anyaman Sukaraja', pemilik: 'Kelompok UMKM Wanita', kategori: 'Kerajinan', hargaMulai: 75000, deskripsi: 'Produk anyaman tangan khas warga lokal untuk suvenir dan kebutuhan rumah.', noWa: '081900000000', fotoUrl: makeSceneSvg('Anyaman & Tenun', 'Karya UMKM Sukaraja', '#92400E', '#D97706', '#FEF3C7'), aktif: true }
         ],
         berita: [
-          { id: 'brt-01', judul: 'Peluncuran Layanan Surat Mandiri Online Desa Sukaraja', kategori: 'Pengumuman', tanggal: '2026-12-20', ringkasan: 'Warga kini dapat mengajukan surat keterangan langsung dari HP dan melacak statusnya secara real-time.', isi: 'Pemerintah Desa Sukaraja meluncurkan portal layanan mandiri guna memangkas waktu antre di kantor desa. Setiap surat yang terbit dilengkapi QR Code validasi resmi.', fotoUrl: makeSceneSvg('Portal Desa Digital', 'Layanan Surat Mandiri', '#064E3B', '#059669', '#D4AF37'), penulis: 'Admin Desa', published: true },
-          { id: 'brt-02', judul: 'Gotong Royong Pembersihan Saluran Irigasi', kategori: 'Pembangunan', tanggal: '2026-12-14', ringkasan: 'Kelompok tani dan perangkat desa membersihkan saluran irigasi sepanjang 1,2 km.', isi: 'Menjelang musim tanam, warga bergotong royong membersihkan saluran irigasi agar distribusi air persawahan berjalan lancar.', fotoUrl: makeSceneSvg('Gotong Royong', 'Irigasi 1,2 Km', '#0F172A', '#1D4ED8', '#C9A227'), penulis: 'Admin Desa', published: true },
-          { id: 'brt-03', judul: 'Jadwal Posyandu & Pemeriksaan Kesehatan Gratis', kategori: 'Sosial', tanggal: '2026-12-08', ringkasan: 'Layanan terpadu balita, ibu hamil, dan lansia di seluruh dusun.', isi: 'Bidan desa dan kader posyandu mengundang warga hadir pada pemeriksaan kesehatan rutin gratis bulan ini.', fotoUrl: makeSceneSvg('Posyandu Gratis', '6 Dusun Sukaraja', '#7C2D12', '#C2410C', '#F59E0B'), penulis: 'Kader Desa', published: true }
+          { id: 'brt-01', judul: 'Peluncuran Layanan Surat Mandiri Online Desa Sukaraja', kategori: 'Pengumuman', tanggal: '2026-12-20', ringkasan: 'Warga kini dapat mengajukan surat keterangan langsung dari HP dan melacak statusnya secara real-time.', isi: 'Pemerintah Desa Sukaraja meluncurkan portal layanan mandiri guna memangkas waktu antre di kantor desa. Setiap surat yang terbit dilengkapi QR Code validasi resmi.', fotoUrl: makeSceneSvg('Portal Desa Digital', 'Layanan Surat Mandiri', '#064E3B', '#059669', '#D4AF37'), penulis: 'Admin Desa', published: true }
         ],
         apbdes: [
           { id: 'apb-01', tahun: 2026, jenis: 'Pendapatan', bidang: 'Dana Desa (DD)', anggaran: 950000000, realisasi: 950000000, keterangan: 'APBN' },
           { id: 'apb-02', tahun: 2026, jenis: 'Pendapatan', bidang: 'Alokasi Dana Desa (ADD)', anggaran: 480000000, realisasi: 440000000, keterangan: 'APBD Kabupaten' },
-          { id: 'apb-03', tahun: 2026, jenis: 'Belanja', bidang: 'Penyelenggaraan Pemerintahan', anggaran: 420000000, realisasi: 398000000, keterangan: 'Operasional & layanan' },
-          { id: 'apb-04', tahun: 2026, jenis: 'Belanja', bidang: 'Pelaksanaan Pembangunan Desa', anggaran: 610000000, realisasi: 575000000, keterangan: 'Infrastruktur & jalan' },
-          { id: 'apb-05', tahun: 2026, jenis: 'Belanja', bidang: 'Pembinaan & Pemberdayaan', anggaran: 400000000, realisasi: 365000000, keterangan: 'UMKM, pangan & sosial' }
+          { id: 'apb-03', tahun: 2026, jenis: 'Belanja', bidang: 'Penyelenggaraan Pemerintahan', anggaran: 420000000, realisasi: 398000000, keterangan: 'Operasional & layanan' }
         ],
         statistik: [
           { id: 'st-01', kelompok: 'Jenis Kelamin', label: 'Laki-laki', jumlah: 1840, satuan: 'jiwa', urutan: 1 },
           { id: 'st-02', kelompok: 'Jenis Kelamin', label: 'Perempuan', jumlah: 1910, satuan: 'jiwa', urutan: 2 },
           { id: 'st-03', kelompok: 'Pekerjaan', label: 'Petani / Pekebun', jumlah: 820, satuan: 'jiwa', urutan: 1 },
-          { id: 'st-04', kelompok: 'Pekerjaan', label: 'Wiraswasta / UMKM', jumlah: 460, satuan: 'jiwa', urutan: 2 },
-          { id: 'st-05', kelompok: 'Pekerjaan', label: 'Pelajar / Mahasiswa', jumlah: 740, satuan: 'jiwa', urutan: 3 },
-          { id: 'st-06', kelompok: 'Pekerjaan', label: 'Karyawan / Lainnya', jumlah: 530, satuan: 'jiwa', urutan: 4 }
+          { id: 'st-04', kelompok: 'Pekerjaan', label: 'Wiraswasta / UMKM', jumlah: 460, satuan: 'jiwa', urutan: 2 }
         ],
-        suratMasuk: [
-          { id: 'srt-demo-01', kodeLacak: 'SRJ-202612-DEMO', nomorSurat: '001/DS-SRJ/XII/2026', tanggalPengajuan: '2026-12-18', jenisSurat: 'Surat Keterangan Domisili', namaPemohon: 'Ahmad Fauzi', nik: '5202000000000001', noWa: '081900000001', alamatDusun: 'Dusun Sukaraja I', keperluan: 'Persyaratan administrasi perbankan', dataTambahanJson: '{}', status: 'Selesai', catatanAdmin: 'Surat selesai diverifikasi dan siap diambil.', tanggalSelesai: '2026-12-19', verifikasiHash: 'DEMO-VALID-SRJ', updatedAt: '2026-12-19 09:00:00' }
-        ],
-        pengaduan: [
-          { id: 'adu-demo-01', kodeLaporan: 'ADU-202612-0101', tanggal: '2026-12-19', namaPelapor: 'Warga Sukaraja', noWa: '081900000002', kategori: 'Infrastruktur', lokasi: 'Jalan Poros Dusun Tengah', isiLaporan: 'Lampu penerangan jalan umum di dekat tikungan mushola mati sejak dua malam lalu.', fotoUrl: '', status: 'Diproses', tanggapanAdmin: 'Sudah dicatat tim teknis desa dan dijadwalkan pengecekan.', updatedAt: '2026-12-19 10:00:00' }
-        ],
+        suratMasuk: [],
+        pengaduan: [],
         auditLog: [],
-        ringkasan: { totalSuratSelesai: 1, totalSuratMasuk: 1, totalAduanDitangani: 1, totalUmkm: 3 }
+        ringkasan: { totalSuratSelesai: 0, totalSuratMasuk: 0, totalAduanDitangani: 0, totalUmkm: 1 }
       };
     }
 
@@ -804,7 +797,10 @@
           const p = JSON.parse(raw);
           return Object.assign({}, def, p, {
             pengaturan: Object.assign({}, def.pengaturan, p.pengaturan || {}),
-            ringkasan: Object.assign({}, def.ringkasan, p.ringkasan || {})
+            ringkasan: Object.assign({}, def.ringkasan, p.ringkasan || {}),
+            suratMasuk: [],
+            pengaduan: [],
+            auditLog: []
           });
         }
       } catch (e) {}
@@ -812,11 +808,15 @@
     }
 
     let db = loadDB();
-    function saveCache() { safeStorage.set(KEYS.CACHE, JSON.stringify(db)); }
+    function saveCache() {
+      const publicCopy = Object.assign({}, db, { suratMasuk: [], pengaduan: [], auditLog: [] });
+      safeStorage.set(KEYS.CACHE, JSON.stringify(publicCopy));
+    }
 
     const state = {
       page: 'beranda',
       connStatus: 'offline', // 'offline' | 'syncing' | 'online'
+      lastSyncError: '',
       adminToken: safeStorage.get(KEYS.TOKEN) || '',
       adminLoggedIn: false,
       adminAuthChecking: false,
@@ -851,7 +851,7 @@
        ===================================================================== */
     async function apiCall(action, extraBody) {
       const url = getActiveGasUrl();
-      if (!url) throw new Error('URL Google Apps Script belum diatur (Mode Offline Demo).');
+      if (!url) throw new Error('URL Google Apps Script belum diatur.');
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 20000);
@@ -868,7 +868,7 @@
         try {
           data = JSON.parse(text);
         } catch (parseErr) {
-          throw new Error('Server mengembalikan HTML, bukan JSON. Pastikan Deployment Apps Script disetel "Siapa saja (Anyone)" dan fungsi setupSheets() sudah dijalankan.');
+          throw new Error('Server mengembalikan HTML, bukan JSON. Pastikan Deployment Apps Script disetel "Siapa saja (Anyone)" dan setupSheets() sudah dijalankan.');
         }
         if (data && data.ok === false && data.code === 'UNAUTHORIZED') {
           state.adminToken = '';
@@ -889,31 +889,62 @@
       }
     }
 
+    async function saveToServer(action, body) {
+      if (!getActiveGasUrl() || !state.adminToken) {
+        toast('Sesi admin tidak aktif atau belum terhubung ke server. Data tidak tersimpan ke Google Sheets.', 'error');
+        return { ok: false };
+      }
+      try {
+        const r = await apiCall(action, body);
+        if (!r || !r.ok) {
+          toast((r && r.error) || 'Gagal menyimpan ke Google Sheets.', 'error');
+          return r || { ok: false };
+        }
+        return r;
+      } catch (err) {
+        toast('Gagal terhubung ke server: ' + err.message, 'error');
+        return { ok: false, error: err.message };
+      }
+    }
+
     async function syncPublicData() {
       const url = getActiveGasUrl();
-      if (!url) { state.connStatus = 'offline'; updateConnBadge(); return; }
-      state.connStatus = 'syncing'; updateConnBadge();
+      if (!url) {
+        state.connStatus = 'offline';
+        state.lastSyncError = 'URL Apps Script kosong.';
+        updateConnBadge();
+        return false;
+      }
+      state.connStatus = 'syncing';
+      state.lastSyncError = '';
+      updateConnBadge();
       try {
         const res = await apiCall('getPublicData');
         if (res && res.ok) {
           db.pengaturan = Object.assign({}, db.pengaturan, res.pengaturan || {});
-          if (Array.isArray(res.perangkat) && res.perangkat.length) db.perangkat = res.perangkat;
-          if (Array.isArray(res.galeri) && res.galeri.length) db.galeri = res.galeri;
+          if (Array.isArray(res.perangkat)) db.perangkat = res.perangkat;
+          if (Array.isArray(res.galeri)) db.galeri = res.galeri;
           if (Array.isArray(res.umkm)) db.umkm = res.umkm;
           if (Array.isArray(res.berita)) db.berita = res.berita;
           if (Array.isArray(res.apbdes)) db.apbdes = res.apbdes;
           if (Array.isArray(res.statistik)) db.statistik = res.statistik;
           if (res.ringkasan) db.ringkasan = res.ringkasan;
           state.connStatus = 'online';
+          state.lastSyncError = '';
           saveCache();
           render();
-        } else {
-          state.connStatus = 'offline';
-          updateConnBadge();
+          return true;
         }
+        state.connStatus = 'offline';
+        state.lastSyncError = (res && res.error) || 'Respon server tidak valid.';
+        updateConnBadge();
+        return false;
       } catch (e) {
         state.connStatus = 'offline';
+        state.lastSyncError = e.message || 'Gagal mengambil data.';
+        console.warn('[PortalDesa] syncPublicData gagal:', state.lastSyncError);
         updateConnBadge();
+        return false;
       }
     }
 
@@ -940,6 +971,7 @@
           db.auditLog = res.auditLog || [];
           state.adminLoggedIn = true;
           state.connStatus = 'online';
+          state.lastSyncError = '';
           saveCache();
           render();
           return true;
@@ -959,6 +991,7 @@
         db.pengaduan = [];
         db.auditLog = [];
         safeStorage.remove(KEYS.TOKEN);
+        state.lastSyncError = e.message;
         toast(e.message, 'warning');
         render();
         return false;
@@ -976,7 +1009,6 @@
     const toBool = (v, def) => v === '' || v == null ? def : (typeof v === 'boolean' ? v : String(v).toLowerCase() !== 'false' && String(v) !== '0');
     const normWa = wa => { const d = String(wa || '').replace(/\D/g, ''); return d.startsWith('0') ? '62' + d.slice(1) : d; };
     const statusBadge = st => st === 'Selesai' ? 'badge-success' : (st === 'Diproses' ? 'badge-info' : (st === 'Ditolak' ? 'badge-danger' : 'badge-warning'));
-    const maskName = n => String(n || '-').split(/\s+/).map(p => p.length <= 2 ? p[0] + '*' : p[0] + '*'.repeat(Math.min(p.length - 1, 4))).join(' ');
 
     function compressImageFile(file, opts) {
       opts = opts || {};
@@ -1016,17 +1048,17 @@
       });
     }
 
-    async function uploadOrInlineMedia(file, subFolder, keepPng) {
-      const comp = await compressImageFile(file, { keepPng, maxW: keepPng ? 600 : 1200, quality: 0.82 });
-      if (getActiveGasUrl() && state.adminToken) {
-        toast('Mengunggah ke Google Drive...', 'success');
-        const up = await apiCall('uploadMedia', {
-          payload: { base64: comp.base64, fileName: comp.fileName, mimeType: comp.mimeType, subFolder }
-        });
-        if (!up || !up.ok) throw new Error((up && up.error) || 'Upload Google Drive gagal.');
-        return { url: up.url, isDrive: true, kb: comp.kb };
+    async function uploadMediaToDrive(file, subFolder, keepPng) {
+      if (!getActiveGasUrl() || !state.adminToken) {
+        throw new Error('Wajib login Admin dan terhubung ke Google Apps Script untuk mengunggah media.');
       }
-      return { url: comp.dataUrl, isDrive: false, kb: comp.kb };
+      const comp = await compressImageFile(file, { keepPng, maxW: keepPng ? 600 : 1200, quality: 0.82 });
+      toast('Mengunggah ke Google Drive...', 'success');
+      const up = await apiCall('uploadMedia', {
+        payload: { base64: comp.base64, fileName: comp.fileName, mimeType: comp.mimeType, subFolder }
+      });
+      if (!up || !up.ok) throw new Error((up && up.error) || 'Upload Google Drive gagal.');
+      return { url: up.url, isDrive: true, kb: comp.kb };
     }
 
     function toast(msg, type) {
@@ -1034,7 +1066,7 @@
       el.className = 'toast toast-' + (type || 'success');
       el.textContent = msg;
       document.getElementById('toast-container').appendChild(el);
-      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3600);
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 4000);
     }
 
     function copyText(text, label) {
@@ -1064,10 +1096,13 @@
       b.classList.remove('hidden', 'badge-success', 'badge-warning', 'badge-info');
       if (state.connStatus === 'online') {
         b.classList.add('badge-success'); b.innerHTML = '<span class="live-dot"></span> Sheets';
+        b.title = 'Terhubung ke Google Sheets. Klik untuk refresh.';
       } else if (state.connStatus === 'syncing') {
         b.classList.add('badge-info'); b.innerHTML = '<span class="spinner"></span> Sync';
+        b.title = 'Menyinkronkan data dengan Google Sheets...';
       } else {
-        b.classList.add('badge-warning'); b.innerHTML = '<span class="offline-dot"></span> Demo';
+        b.classList.add('badge-warning'); b.innerHTML = '<span class="offline-dot"></span> Offline';
+        b.title = (state.lastSyncError || 'Belum terhubung ke Google Sheets') + ' — Klik untuk coba lagi.';
       }
     }
 
@@ -1150,10 +1185,10 @@
 
     function renderBarList(items, color) {
       const max = Math.max.apply(null, items.map(i => Number(i.jumlah) || 0).concat([1]));
-      return `<div class="flex flex-col gap-3">` + items.map(i => {
+      return `<div class="flex flex-col gap-3">` + (items.map(i => {
         const val = Number(i.jumlah) || 0, pct = Math.round((val / max) * 100);
         return `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${esc(i.label)}</span><span class="font-bold num">${formatNum(val)} ${esc(i.satuan || '')}</span></div><div class="progress" style="height:9px;"><div class="progress-bar" style="width:${pct}%;${color ? 'background:' + color + ';' : ''}"></div></div></div>`;
-      }).join('') + `</div>`;
+      }).join('') || '<div class="text-xs text-muted">Belum ada data statistik.</div>') + `</div>`;
     }
 
     /* =====================================================================
@@ -1166,6 +1201,7 @@
       const totalJiwa = db.statistik.filter(s => s.kelompok === 'Jenis Kelamin').reduce((t, s) => t + (Number(s.jumlah) || 0), 0);
       const pubBerita = db.berita.filter(b => toBool(b.published, true)).slice(0, 3);
       const aktUmkm = db.umkm.filter(u => toBool(u.aktif, true)).slice(0, 3);
+      const kadesFallback = makeAvatarSvg(p.namaKades, '#064E3B');
 
       return `
         <section class="hero-split mb-8">
@@ -1188,7 +1224,7 @@
             <div class="hero-frame"><img src="${esc(getHeroSrc())}" alt="${esc(p.namaDesa)}" referrerpolicy="no-referrer" onerror="this.src='${HERO_DEFAULT_SVG}'" /></div>
             <div class="card-glass float-badge-top anim-float-slow"><span class="live-dot"></span> Layanan 24/7</div>
             <div class="card-glass float-kades anim-float">
-              <div class="avatar-ring" style="width:46px;height:46px;"><img src="${esc(getKadesSrc())}" alt="${esc(p.namaKades)}" referrerpolicy="no-referrer" onerror="this.src='${makeAvatarSvg(p.namaKades)}'" /></div>
+              <div class="avatar-ring" style="width:46px;height:46px;"><img src="${esc(getKadesSrc())}" alt="${esc(p.namaKades)}" referrerpolicy="no-referrer" onerror="this.src='${kadesFallback}'" /></div>
               <div style="min-width:0;"><div class="font-extrabold text-sm truncate">${esc(p.namaKades)}</div><div class="text-xs text-primary font-semibold">Kepala ${esc(p.namaDesa)}</div></div>
             </div>
             <div class="card-glass float-qr anim-float-slow">
@@ -1199,7 +1235,7 @@
         </section>
 
         <section class="grid grid-4 mb-8">
-          <div class="card card-sm"><div class="text-xs text-light">Penduduk Terdata</div><div class="text-2xl font-extrabold num text-primary">${formatNum(totalJiwa || 3750)}</div></div>
+          <div class="card card-sm"><div class="text-xs text-light">Penduduk Terdata</div><div class="text-2xl font-extrabold num text-primary">${formatNum(totalJiwa || 0)}</div></div>
           <div class="card card-sm"><div class="text-xs text-light">Surat Selesai</div><div class="text-2xl font-extrabold num">${formatNum(r.totalSuratSelesai || 0)}</div></div>
           <div class="card card-sm"><div class="text-xs text-light">Aduan Ditangani</div><div class="text-2xl font-extrabold num">${formatNum(r.totalAduanDitangani || 0)}</div></div>
           <div class="card card-sm"><div class="text-xs text-light">UMKM Terdaftar</div><div class="text-2xl font-extrabold num text-gold">${formatNum(r.totalUmkm || db.umkm.length)}</div></div>
@@ -1227,12 +1263,12 @@
           <div class="grid grid-3">
             ${pubBerita.map(b => `
               <div class="card card-hover" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
-                <img src="${esc(b.fotoUrl || makeSceneSvg(b.kategori, b.judul.slice(0,22), '#0F172A', '#1D4ED8', '#C9A227'))}" alt="${esc(b.judul)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" />
+                <img src="${esc(b.fotoUrl || makeSceneSvg(b.kategori, String(b.judul || '').slice(0,22), '#0F172A', '#1D4ED8', '#C9A227'))}" alt="${esc(b.judul)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" onerror="this.src='${HERO_DEFAULT_SVG}'" />
                 <div style="padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
                   <div><div class="flex justify-between mb-1"><span class="badge badge-primary">${esc(b.kategori)}</span><span class="text-xs text-light">${esc(b.tanggal)}</span></div><div class="font-extrabold text-sm">${esc(b.judul)}</div><p class="text-xs text-muted mt-1">${esc(b.ringkasan)}</p></div>
                   <button type="button" class="btn btn-soft btn-sm w-full mt-2" data-action="read-berita" data-id="${esc(b.id)}">Baca Artikel</button>
                 </div>
-              </div>`).join('')}
+              </div>`).join('') || '<div class="card text-muted text-sm" style="grid-column:1/-1;">Belum ada berita yang dipublikasikan.</div>'}
           </div>
         </section>
 
@@ -1241,14 +1277,14 @@
           <div class="grid grid-3">
             ${aktUmkm.map(u => `
               <div class="card card-hover" style="padding:0;overflow:hidden;">
-                <img src="${esc(u.fotoUrl || makeSceneSvg(u.namaUsaha, u.kategori, '#92400E', '#D97706', '#FEF3C7'))}" alt="${esc(u.namaUsaha)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" />
+                <img src="${esc(u.fotoUrl || makeSceneSvg(u.namaUsaha, u.kategori, '#92400E', '#D97706', '#FEF3C7'))}" alt="${esc(u.namaUsaha)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" onerror="this.src='${HERO_DEFAULT_SVG}'" />
                 <div style="padding:14px;">
                   <span class="badge badge-gold mb-1">${esc(u.kategori)}</span>
                   <div class="font-extrabold text-sm">${esc(u.namaUsaha)}</div>
                   <div class="font-extrabold text-primary num mt-1">Mulai ${formatRp(u.hargaMulai)}</div>
                   <a class="btn btn-primary btn-sm w-full mt-3" target="_blank" rel="noopener" href="https://wa.me/${normWa(u.noWa || p.waAdmin)}?text=${encodeURIComponent('Halo, saya tertarik dengan ' + u.namaUsaha)}">Pesan WhatsApp</a>
                 </div>
-              </div>`).join('')}
+              </div>`).join('') || '<div class="card text-muted text-sm" style="grid-column:1/-1;">Belum ada UMKM terdaftar.</div>'}
           </div>
         </section>`;
     }
@@ -1256,24 +1292,28 @@
     function viewProfil() {
       const p = db.pengaturan;
       const list = db.perangkat.filter(x => toBool(x.aktif, true));
+      const kadesFallback = makeAvatarSvg(p.namaKades, '#064E3B');
       return `
         <div class="mb-6"><span class="badge badge-primary mb-1">Profil Desa</span><h1 class="text-2xl font-extrabold" style="margin:0;">${esc(p.namaDesa)}</h1><p class="text-sm text-muted mt-1">${esc(p.alamatKantor)}</p></div>
-        <div class="card mb-6"><div class="flex flex-wrap items-center gap-5"><div class="avatar-ring" style="width:96px;height:96px;"><img src="${esc(getKadesSrc())}" alt="${esc(p.namaKades)}" referrerpolicy="no-referrer" /></div><div class="flex-1"><span class="badge badge-gold mb-1">Sambutan Kepala Desa</span><p class="text-sm text-muted" style="margin:6px 0;font-style:italic;">“${esc(p.sambutanKades)}”</p><div class="font-extrabold">${esc(p.namaKades)}</div></div></div></div>
+        <div class="card mb-6"><div class="flex flex-wrap items-center gap-5"><div class="avatar-ring" style="width:96px;height:96px;"><img src="${esc(getKadesSrc())}" alt="${esc(p.namaKades)}" referrerpolicy="no-referrer" onerror="this.src='${kadesFallback}'" /></div><div class="flex-1"><span class="badge badge-gold mb-1">Sambutan Kepala Desa</span><p class="text-sm text-muted" style="margin:6px 0;font-style:italic;">“${esc(p.sambutanKades)}”</p><div class="font-extrabold">${esc(p.namaKades)}</div></div></div></div>
         <div class="grid grid-2 mb-6">
           <div class="card"><h3 class="font-extrabold text-base mb-2" style="margin-top:0;">Visi</h3><div style="background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:12px;padding:14px;" class="font-bold text-sm">“${esc(p.visi)}”</div></div>
           <div class="card"><h3 class="font-extrabold text-base mb-2" style="margin-top:0;">Misi</h3><div class="text-sm text-muted" style="white-space:pre-line;">${esc(p.misi)}</div></div>
         </div>
         <h2 class="text-xl font-extrabold mb-3">Perangkat Desa</h2>
         <div class="grid grid-3">
-          ${list.map((pr, i) => `
+          ${list.map((pr, i) => {
+            const avFb = makeAvatarSvg(pr.nama, ['#064E3B','#1D4ED8','#7C2D12','#0D9488','#334155','#B45309'][i % 6]);
+            return `
             <div class="card card-hover text-center">
-              <div class="avatar-ring" style="width:74px;height:74px;margin:0 auto 10px auto;"><img src="${esc(getPerangkatSrc(pr, i))}" alt="${esc(pr.nama)}" referrerpolicy="no-referrer" /></div>
+              <div class="avatar-ring" style="width:74px;height:74px;margin:0 auto 10px auto;"><img src="${esc(getPerangkatSrc(pr, i))}" alt="${esc(pr.nama)}" referrerpolicy="no-referrer" onerror="this.src='${avFb}'" /></div>
               <span class="badge badge-primary mb-1">${esc(pr.kategori)}</span>
               <div class="font-extrabold text-base">${esc(pr.nama)}</div>
               <div class="text-xs font-bold text-primary">${esc(pr.jabatan)}</div>
               <div class="text-xs text-light mt-1">${esc(pr.nipInfo || '-')}</div>
               ${pr.noWa ? `<a href="https://wa.me/${normWa(pr.noWa)}" target="_blank" rel="noopener" class="btn btn-soft btn-sm mt-3">WhatsApp</a>` : ''}
-            </div>`).join('')}
+            </div>`;
+          }).join('') || '<div class="card text-muted text-sm" style="grid-column:1/-1;">Belum ada data perangkat desa.</div>'}
         </div>`;
     }
 
@@ -1286,14 +1326,14 @@
       const jk = db.statistik.filter(s => s.kelompok === 'Jenis Kelamin');
       const pk = db.statistik.filter(s => s.kelompok !== 'Jenis Kelamin');
       return `
-        <div class="mb-4"><h1 class="text-2xl font-extrabold" style="margin:0;">Transparansi APBDes & Statistik</h1><p class="text-sm text-muted mt-1">Data terbuka anggaran dan agregat kependudukan.</p></div>
+        <div class="mb-4"><h1 class="text-2xl font-extrabold" style="margin:0;">Transparansi APBDes &amp; Statistik</h1><p class="text-sm text-muted mt-1">Data terbuka anggaran dan agregat kependudukan.</p></div>
         <div class="grid grid-2 mb-6">
           <div class="card"><h3 class="font-bold text-sm mb-3" style="margin-top:0;">Jenis Kelamin</h3>${renderDonutSvg((jk[0] && jk[0].jumlah) || 0, (jk[1] && jk[1].jumlah) || 0, (jk[0] && jk[0].label) || 'Laki-laki', (jk[1] && jk[1].label) || 'Perempuan', '#059669', '#D4AF37')}</div>
           <div class="card"><h3 class="font-bold text-sm mb-3" style="margin-top:0;">Statistik Lainnya</h3>${renderBarList(pk, '#0284C7')}</div>
         </div>
         <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
           <h2 class="text-xl font-extrabold" style="margin:0;">Rincian APBDes</h2>
-          <div class="flex gap-1">${years.map(y => `<button type="button" class="btn btn-sm ${state.apbdesTahunFilter === y ? 'btn-primary' : 'btn-outline'}" data-action="filter-apb-year" data-year="${y}">${y}</button>`).join('')}</div>
+          <div class="flex gap-1">${years.map(y => `<button type="button" class="btn btn-sm ${state.apbdesTahunFilter === y ? 'btn-primary' : 'btn-outline'}" data-action="filter-apb-year" data-year="${esc(y)}">${esc(y)}</button>`).join('')}</div>
         </div>
         <div class="grid grid-3 mb-4">
           <div class="card card-sm"><div class="text-xs text-light">Pendapatan</div><div class="text-xl font-extrabold text-primary num">${formatRp(pend)}</div></div>
@@ -1301,7 +1341,7 @@
           <div class="card card-sm"><div class="text-xs text-light">Realisasi Belanja</div><div class="text-xl font-extrabold text-gold num">${formatRp(belR)}</div></div>
         </div>
         <div class="table-wrap"><table><thead><tr><th>Tahun</th><th>Jenis</th><th>Bidang</th><th>Anggaran</th><th>Realisasi</th><th>Capaian</th></tr></thead><tbody>
-          ${filApb.map(a => { const pct = a.anggaran > 0 ? Math.round((a.realisasi / a.anggaran) * 100) : 0; return `<tr><td>${esc(a.tahun)}</td><td><span class="badge ${a.jenis === 'Pendapatan' ? 'badge-success' : 'badge-info'}">${esc(a.jenis)}</span></td><td class="font-bold">${esc(a.bidang)}</td><td class="num">${formatRp(a.anggaran)}</td><td class="num">${formatRp(a.realisasi)}</td><td style="min-width:100px;"><div class="text-xs font-bold num mb-1">${pct}%</div><div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div></td></tr>`; }).join('')}
+          ${filApb.map(a => { const pct = a.anggaran > 0 ? Math.round((a.realisasi / a.anggaran) * 100) : 0; return `<tr><td>${esc(a.tahun)}</td><td><span class="badge ${a.jenis === 'Pendapatan' ? 'badge-success' : 'badge-info'}">${esc(a.jenis)}</span></td><td class="font-bold">${esc(a.bidang)}</td><td class="num">${formatRp(a.anggaran)}</td><td class="num">${formatRp(a.realisasi)}</td><td style="min-width:100px;"><div class="text-xs font-bold num mb-1">${pct}%</div><div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div></td></tr>`; }).join('') || '<tr><td colspan="6" class="text-center text-muted">Belum ada data APBDes.</td></tr>'}
         </tbody></table></div>`;
     }
 
@@ -1324,18 +1364,18 @@
                 <div class="form-group"><label class="form-label">Alamat / Dusun *</label><input name="alamatDusun" class="input" required placeholder="Dusun Sukaraja I" /></div>
               </div>
               <div class="form-group"><label class="form-label">Keperluan *</label><textarea name="keperluan" class="textarea" required></textarea></div>
-              <button type="submit" class="btn btn-primary">Kirim Permohonan Surat</button>
+              <button type="submit" id="btn-submit-surat" class="btn btn-primary">Kirim Permohonan Surat</button>
             </form>
           </div>
         ` : state.layananTab === 'lacak' ? `
           <div class="card" style="max-width:680px;">
-            <p class="text-xs text-muted mb-3" style="margin-top:0;">Kode demo: <button type="button" class="btn btn-soft btn-xs" data-action="fill-track-demo">SRJ-202612-DEMO</button></p>
+            <p class="text-xs text-muted mb-3" style="margin-top:0;">Kode contoh: <button type="button" class="btn btn-soft btn-xs" data-action="fill-track-demo">SRJ-202612-DEMO</button></p>
             <form id="form-lacak-surat" class="flex gap-2"><input id="input-lacak-surat" class="input flex-1 mono" value="${esc(state.trackCode)}" placeholder="SRJ-202612-DEMO" /><button type="submit" class="btn btn-primary">Lacak</button></form>
             <div id="lacak-surat-out" class="mt-4">${state.trackResultHtml}</div>
           </div>
         ` : `
           <div class="card" style="max-width:680px;">
-            <p class="text-xs text-muted mb-3" style="margin-top:0;">Kode demo: <button type="button" class="btn btn-soft btn-xs" data-action="fill-verify-demo">SRJ-202612-DEMO</button></p>
+            <p class="text-xs text-muted mb-3" style="margin-top:0;">Kode contoh: <button type="button" class="btn btn-soft btn-xs" data-action="fill-verify-demo">SRJ-202612-DEMO</button></p>
             <form id="form-verify-surat" class="flex gap-2"><input id="input-verify-surat" class="input flex-1 mono" value="${esc(state.verifyCode)}" placeholder="SRJ-202612-DEMO" /><button type="submit" class="btn btn-primary">Verifikasi</button></form>
             <div id="verify-surat-out" class="mt-4">${state.verifyResultHtml}</div>
           </div>
@@ -1347,7 +1387,7 @@
       const filUmkm = db.umkm.filter(u => toBool(u.aktif, true) && (state.umkmFilter === 'Semua' || u.kategori === state.umkmFilter));
       const pubBerita = db.berita.filter(b => toBool(b.published, true));
       return `
-        <div class="mb-4"><h1 class="text-2xl font-extrabold" style="margin:0;">UMKM & Berita Desa</h1></div>
+        <div class="mb-4"><h1 class="text-2xl font-extrabold" style="margin:0;">UMKM &amp; Berita Desa</h1></div>
         <div class="tabs">
           <button type="button" class="tab-btn ${state.potensiTab === 'umkm' ? 'active' : ''}" data-action="set-potensi-tab" data-tab="umkm">Etalase UMKM (${filUmkm.length})</button>
           <button type="button" class="tab-btn ${state.potensiTab === 'berita' ? 'active' : ''}" data-action="set-potensi-tab" data-tab="berita">Berita Desa (${pubBerita.length})</button>
@@ -1356,24 +1396,24 @@
           <div class="flex flex-wrap gap-1 mb-4">${umkmKats.map(k => `<button type="button" class="btn btn-sm ${state.umkmFilter === k ? 'btn-primary' : 'btn-outline'}" data-action="filter-umkm" data-kat="${esc(k)}">${esc(k)}</button>`).join('')}</div>
           <div class="grid grid-3">${filUmkm.map(u => `
             <div class="card card-hover" style="padding:0;overflow:hidden;">
-              <img src="${esc(u.fotoUrl || makeSceneSvg(u.namaUsaha, u.kategori, '#92400E', '#D97706', '#FEF3C7'))}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" />
+              <img src="${esc(u.fotoUrl || makeSceneSvg(u.namaUsaha, u.kategori, '#92400E', '#D97706', '#FEF3C7'))}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" onerror="this.src='${HERO_DEFAULT_SVG}'" />
               <div style="padding:14px;"><span class="badge badge-gold mb-1">${esc(u.kategori)}</span><div class="font-extrabold text-sm">${esc(u.namaUsaha)}</div><div class="text-xs text-light">${esc(u.pemilik)}</div><div class="font-extrabold text-primary num mt-1">Mulai ${formatRp(u.hargaMulai)}</div><p class="text-xs text-muted mt-1">${esc(u.deskripsi)}</p><a class="btn btn-primary btn-sm w-full mt-2" target="_blank" rel="noopener" href="https://wa.me/${normWa(u.noWa || db.pengaturan.waAdmin)}?text=${encodeURIComponent('Halo, saya tertarik dengan ' + u.namaUsaha)}">Pesan WhatsApp</a></div>
-            </div>`).join('')}</div>
+            </div>`).join('') || '<div class="card text-muted text-sm" style="grid-column:1/-1;">Belum ada UMKM pada kategori ini.</div>'}</div>
         ` : `
           <div class="grid grid-3">${pubBerita.map(b => `
             <div class="card card-hover" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
-              <img src="${esc(b.fotoUrl || makeSceneSvg(b.kategori, b.judul.slice(0,22), '#0F172A', '#1D4ED8', '#C9A227'))}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" />
+              <img src="${esc(b.fotoUrl || makeSceneSvg(b.kategori, String(b.judul || '').slice(0,22), '#0F172A', '#1D4ED8', '#C9A227'))}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" referrerpolicy="no-referrer" onerror="this.src='${HERO_DEFAULT_SVG}'" />
               <div style="padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
                 <div><div class="flex justify-between mb-1"><span class="badge badge-primary">${esc(b.kategori)}</span><span class="text-xs text-light">${esc(b.tanggal)}</span></div><div class="font-extrabold text-sm">${esc(b.judul)}</div><p class="text-xs text-muted mt-1">${esc(b.ringkasan)}</p></div>
                 <button type="button" class="btn btn-soft btn-sm w-full mt-2" data-action="read-berita" data-id="${esc(b.id)}">Baca Lengkap</button>
               </div>
-            </div>`).join('')}</div>
+            </div>`).join('') || '<div class="card text-muted text-sm" style="grid-column:1/-1;">Belum ada berita.</div>'}</div>
         `}`;
     }
 
     function viewPengaduan() {
       return `
-        <div class="mb-4"><h1 class="text-2xl font-extrabold" style="margin:0;">Lapor Warga & Aspirasi</h1></div>
+        <div class="mb-4"><h1 class="text-2xl font-extrabold" style="margin:0;">Lapor Warga &amp; Aspirasi</h1></div>
         <div class="tabs">
           <button type="button" class="tab-btn ${state.laporTab === 'kirim' ? 'active' : ''}" data-action="set-lapor-tab" data-tab="kirim">Kirim Laporan</button>
           <button type="button" class="tab-btn ${state.laporTab === 'lacak' ? 'active' : ''}" data-action="set-lapor-tab" data-tab="lacak">Lacak Laporan</button>
@@ -1389,12 +1429,12 @@
               </div>
               <div class="form-group"><label class="form-label">Isi Laporan *</label><textarea name="isiLaporan" class="textarea" required></textarea></div>
               <div class="form-group"><label class="form-label">Foto Bukti (opsional, dikompres otomatis)</label><input id="aduan-foto-input" type="file" accept="image/*" class="input" /></div>
-              <button type="submit" class="btn btn-primary">Kirim Laporan Warga</button>
+              <button type="submit" id="btn-submit-aduan" class="btn btn-primary">Kirim Laporan Warga</button>
             </form>
           </div>
         ` : `
           <div class="card" style="max-width:680px;">
-            <p class="text-xs text-muted mb-3" style="margin-top:0;">Kode demo: <button type="button" class="btn btn-soft btn-xs" data-action="fill-adu-demo">ADU-202612-0101</button></p>
+            <p class="text-xs text-muted mb-3" style="margin-top:0;">Kode contoh: <button type="button" class="btn btn-soft btn-xs" data-action="fill-adu-demo">ADU-202612-0101</button></p>
             <form id="form-lacak-adu" class="flex gap-2"><input id="input-lacak-adu" class="input flex-1 mono" value="${esc(state.trackAduCode)}" placeholder="ADU-202612-0101" /><button type="submit" class="btn btn-primary">Lacak</button></form>
             <div id="lacak-adu-out" class="mt-4">${state.trackAduHtml}</div>
           </div>
@@ -1402,7 +1442,7 @@
     }
 
     /* =====================================================================
-       9. PANEL ADMIN (9 TAB LENGKAP — EXECUTIVE SAAS CONTROL TOWER)
+       9. PANEL ADMIN (9 TAB LENGKAP — STRICT SERVER-SIDE AUTH)
        ===================================================================== */
     function viewAdmin() {
       if (!state.adminLoggedIn) {
@@ -1411,7 +1451,7 @@
           ? '<span class="badge badge-danger"><span class="offline-dot"></span> Server Belum Dikonfigurasi</span>'
           : state.connStatus === 'online'
             ? '<span class="badge badge-success"><span class="live-dot"></span> Server Terhubung</span>'
-            : '<span class="badge badge-warning"><span class="offline-dot"></span> Tidak Terhubung</span>';
+            : '<span class="badge badge-warning"><span class="offline-dot"></span> Belum Terhubung ke Server</span>';
 
         return `
           <div class="card-glass" style="max-width:460px;margin:26px auto;padding:28px;">
@@ -1439,17 +1479,9 @@
                 </button>
               </form>
               <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:14px;" class="text-xs text-muted text-center">
-                Akses khusus perangkat desa terverifikasi. Sesi diverifikasi langsung oleh server.
+                Akses khusus perangkat desa terverifikasi. Sesi diverifikasi langsung oleh server Google Apps Script.
               </div>
-              ${!hasUrl ? `
-                <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:14px;">
-                  <div class="form-label mb-2">Konfigurasi URL Server</div>
-                  <input id="login-gas-url" class="input mono mb-2" placeholder="https://script.google.com/macros/s/.../exec" />
-                  <div class="flex gap-2">
-                    <button type="button" class="btn btn-primary btn-sm flex-1" data-action="save-login-gas">Simpan &amp; Uji Koneksi</button>
-                  </div>
-                </div>
-              ` : ''}
+              ${state.lastSyncError ? `<div class="alert alert-warning mt-3 text-xs">${esc(state.lastSyncError)}</div>` : ''}
             `}
           </div>`;
       }
@@ -1473,7 +1505,7 @@
           <aside class="admin-sidebar">
             <div class="flex items-center gap-3 mb-4" style="border-bottom:1px solid rgba(255,255,255,0.09);padding-bottom:12px;">
               <div class="brand-logo" style="width:38px;height:38px;"><img src="${esc(getLogoSrc())}" alt="Logo" /></div>
-              <div style="min-width:0;"><div class="font-extrabold text-sm truncate" style="color:#fff;">${esc(db.pengaturan.namaDesa)}</div><div class="text-xs" style="color:var(--gold);">${state.connStatus === 'online' ? 'Online: Sheets' : 'Mode Demo Lokal'}</div></div>
+              <div style="min-width:0;"><div class="font-extrabold text-sm truncate" style="color:#fff;">${esc(db.pengaturan.namaDesa)}</div><div class="text-xs" style="color:var(--gold);">${state.connStatus === 'online' ? 'Online: Google Sheets' : 'Offline'}</div></div>
             </div>
             ${tabs.map(t => `<button type="button" class="admin-nav-btn ${state.adminTab === t.id ? 'active' : ''}" data-action="set-admin-tab" data-tab="${t.id}"><span>${t.label}</span>${t.badge ? `<span class="count-dot">${t.badge}</span>` : ''}</button>`).join('')}
             <div style="border-top:1px solid rgba(255,255,255,0.09);margin-top:12px;padding-top:12px;" class="flex flex-col gap-2">
@@ -1550,7 +1582,7 @@
           </div>
         </div>`;
       return `
-        <div class="card card-sm mb-4"><div class="flex justify-between text-xs font-bold mb-1"><span>Kapasitas Penyimpanan Lokal</span><span class="num">${st.label} (${st.pct}%)</span></div><div class="progress"><div class="progress-bar" style="width:${st.pct}%"></div></div></div>
+        <div class="card card-sm mb-4"><div class="flex justify-between text-xs font-bold mb-1"><span>Cache Lokal Browser</span><span class="num">${st.label} (${st.pct}%)</span></div><div class="progress"><div class="progress-bar" style="width:${st.pct}%"></div></div><div class="text-xs text-light mt-1">Semua unggahan media langsung disimpan ke Google Drive dan URL-nya dicatat ke Google Sheets.</div></div>
         <div class="grid grid-3">
           ${slot('logoUrl', 'Logo Desa (PNG)', 'logo', true)}
           ${slot('heroBannerUrl', 'Banner Hero', 'hero', false)}
@@ -1574,7 +1606,7 @@
               <button type="button" class="btn btn-soft btn-xs" data-action="edit-perangkat" data-id="${esc(pr.id)}">Edit</button>
               <button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="Perangkat" data-id="${esc(pr.id)}">✕</button>
             </div>
-          </div>`).join('')}</div>
+          </div>`).join('') || '<div class="text-sm text-muted text-center">Belum ada perangkat desa.</div>'}</div>
       </div>`;
     }
 
@@ -1593,7 +1625,7 @@
                 <button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="Galeri" data-id="${esc(g.id)}">✕</button>
               </div>
             </div>
-          </div>`).join('')}</div>
+          </div>`).join('') || '<div class="text-sm text-muted text-center" style="grid-column:1/-1;">Belum ada foto galeri.</div>'}</div>
       </div>`;
     }
 
@@ -1602,10 +1634,10 @@
         <div class="tabs"><button type="button" class="tab-btn ${state.adminSubKonten === 'umkm' ? 'active' : ''}" data-action="sub-konten" data-tab="umkm">UMKM</button><button type="button" class="tab-btn ${state.adminSubKonten === 'berita' ? 'active' : ''}" data-action="sub-konten" data-tab="berita">Berita</button></div>
         ${state.adminSubKonten === 'umkm' ? `
           <div class="mb-3"><button type="button" class="btn btn-primary btn-sm" data-action="add-umkm">+ Tambah UMKM</button></div>
-          <div class="flex flex-col gap-2">${db.umkm.map(u => `<div class="flex justify-between items-center text-xs" style="border:1px solid var(--border);padding:8px 10px;border-radius:10px;"><span><strong>${esc(u.namaUsaha)}</strong> • ${formatRp(u.hargaMulai)}</span><div class="flex gap-1"><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="UMKM" data-id="${esc(u.id)}">✕</button></div></div>`).join('')}</div>
+          <div class="flex flex-col gap-2">${db.umkm.map(u => `<div class="flex justify-between items-center text-xs" style="border:1px solid var(--border);padding:8px 10px;border-radius:10px;"><span><strong>${esc(u.namaUsaha)}</strong> • ${formatRp(u.hargaMulai)}</span><div class="flex gap-1"><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="UMKM" data-id="${esc(u.id)}">✕</button></div></div>`).join('') || '<div class="text-xs text-muted">Belum ada UMKM.</div>'}</div>
         ` : `
           <div class="mb-3"><button type="button" class="btn btn-primary btn-sm" data-action="add-berita">+ Tambah Berita</button></div>
-          <div class="flex flex-col gap-2">${db.berita.map(b => `<div class="flex justify-between items-center text-xs" style="border:1px solid var(--border);padding:8px 10px;border-radius:10px;"><span><strong>${esc(b.judul)}</strong> (${esc(b.tanggal)})</span><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="Berita" data-id="${esc(b.id)}">✕</button></div>`).join('')}</div>
+          <div class="flex flex-col gap-2">${db.berita.map(b => `<div class="flex justify-between items-center text-xs" style="border:1px solid var(--border);padding:8px 10px;border-radius:10px;"><span><strong>${esc(b.judul)}</strong> (${esc(b.tanggal)})</span><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="Berita" data-id="${esc(b.id)}">✕</button></div>`).join('') || '<div class="text-xs text-muted">Belum ada berita.</div>'}</div>
         `}
       </div>`;
     }
@@ -1616,11 +1648,11 @@
         ${state.adminSubData === 'apbdes' ? `
           <div class="mb-3"><button type="button" class="btn btn-primary btn-sm" data-action="add-apbdes">+ Tambah Pos APBDes</button></div>
           <div class="table-wrap"><table><thead><tr><th>Tahun</th><th>Jenis</th><th>Bidang</th><th>Anggaran</th><th>Realisasi</th><th></th></tr></thead><tbody>
-            ${db.apbdes.map(a => `<tr><td>${esc(a.tahun)}</td><td>${esc(a.jenis)}</td><td>${esc(a.bidang)}</td><td class="num">${formatRp(a.anggaran)}</td><td class="num">${formatRp(a.realisasi)}</td><td><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="APBDes" data-id="${esc(a.id)}">✕</button></td></tr>`).join('')}
+            ${db.apbdes.map(a => `<tr><td>${esc(a.tahun)}</td><td>${esc(a.jenis)}</td><td>${esc(a.bidang)}</td><td class="num">${formatRp(a.anggaran)}</td><td class="num">${formatRp(a.realisasi)}</td><td><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="APBDes" data-id="${esc(a.id)}">✕</button></td></tr>`).join('') || '<tr><td colspan="6" class="text-center text-muted">Belum ada APBDes.</td></tr>'}
           </tbody></table></div>
         ` : `
           <div class="mb-3"><button type="button" class="btn btn-primary btn-sm" data-action="add-stat">+ Tambah Statistik</button></div>
-          <div class="flex flex-col gap-2">${db.statistik.map(s => `<div class="flex justify-between items-center text-xs" style="border:1px solid var(--border);padding:8px 10px;border-radius:10px;"><span><strong>${esc(s.kelompok)}</strong> — ${esc(s.label)}: <strong class="num">${formatNum(s.jumlah)}</strong></span><div class="flex gap-1"><button type="button" class="btn btn-outline btn-xs" data-action="reorder" data-sheet="Statistik" data-id="${esc(s.id)}" data-dir="-1">↑</button><button type="button" class="btn btn-outline btn-xs" data-action="reorder" data-sheet="Statistik" data-id="${esc(s.id)}" data-dir="1">↓</button><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="Statistik" data-id="${esc(s.id)}">✕</button></div></div>`).join('')}</div>
+          <div class="flex flex-col gap-2">${db.statistik.map(s => `<div class="flex justify-between items-center text-xs" style="border:1px solid var(--border);padding:8px 10px;border-radius:10px;"><span><strong>${esc(s.kelompok)}</strong> — ${esc(s.label)}: <strong class="num">${formatNum(s.jumlah)}</strong></span><div class="flex gap-1"><button type="button" class="btn btn-outline btn-xs" data-action="reorder" data-sheet="Statistik" data-id="${esc(s.id)}" data-dir="-1">↑</button><button type="button" class="btn btn-outline btn-xs" data-action="reorder" data-sheet="Statistik" data-id="${esc(s.id)}" data-dir="1">↓</button><button type="button" class="btn btn-danger btn-xs" data-action="del-rec" data-sheet="Statistik" data-id="${esc(s.id)}">✕</button></div></div>`).join('') || '<div class="text-xs text-muted">Belum ada statistik.</div>'}</div>
         `}
       </div>`;
     }
@@ -1633,36 +1665,47 @@
       ];
       return `<div class="flex flex-col gap-4">
         <div class="card">
-          <h3 class="font-bold text-base mb-3" style="margin-top:0;">Koneksi Google Apps Script (Code.gs v2.0)</h3>
+          <h3 class="font-bold text-base mb-2" style="margin-top:0;">Koneksi Google Apps Script (Code.gs v2.0)</h3>
+          <div class="text-xs text-muted mb-2">Status: <strong>${state.connStatus === 'online' ? 'Terhubung ke Google Sheets' : 'Offline'}</strong>${state.lastSyncError ? ' • ' + esc(state.lastSyncError) : ''}</div>
           <input id="cfg-gas-url" class="input mb-2 mono" value="${esc(getActiveGasUrl())}" placeholder="https://script.google.com/macros/s/.../exec" />
           <div class="flex flex-wrap gap-2">
-            <button type="button" class="btn btn-primary btn-sm" data-action="save-gas">Simpan & Hubungkan</button>
+            <button type="button" class="btn btn-primary btn-sm" data-action="save-gas">Simpan &amp; Hubungkan</button>
             <button type="button" class="btn btn-soft btn-sm" data-action="ping-gas">Test Koneksi / Ping</button>
-            <button type="button" class="btn btn-outline btn-sm" data-action="clear-gas">Kosongkan (Demo)</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="reset-gas-default">Gunakan URL Default</button>
           </div>
+          <div class="text-xs text-light mt-2">Catatan GitHub Pages: URL yang diubah di sini hanya berlaku di browser ini. Untuk perubahan permanen ke semua pengunjung, ubah baris <code class="mono">DEFAULT_GAS_URL</code> di file <code class="mono">index.html</code> pada GitHub.</div>
         </div>
         <div class="card">
-          <h3 class="font-bold text-base mb-3" style="margin-top:0;">Identitas Desa & White-Label</h3>
+          <h3 class="font-bold text-base mb-3" style="margin-top:0;">Identitas Desa &amp; White-Label</h3>
           <form id="form-save-settings" class="flex flex-col gap-3">
             <div class="grid grid-2">
               <div class="form-group"><label class="form-label">Nama Desa</label><input name="namaDesa" class="input" value="${esc(p.namaDesa)}" /></div>
+              <div class="form-group"><label class="form-label">Kecamatan</label><input name="kecamatan" class="input" value="${esc(p.kecamatan)}" /></div>
+              <div class="form-group"><label class="form-label">Kabupaten</label><input name="kabupaten" class="input" value="${esc(p.kabupaten)}" /></div>
+              <div class="form-group"><label class="form-label">Provinsi</label><input name="provinsi" class="input" value="${esc(p.provinsi)}" /></div>
+              <div class="form-group"><label class="form-label">Kode Pos</label><input name="kodePos" class="input mono" value="${esc(p.kodePos)}" /></div>
+              <div class="form-group"><label class="form-label">Email Desa</label><input name="emailDesa" class="input" value="${esc(p.emailDesa)}" /></div>
               <div class="form-group"><label class="form-label">Nama Kepala Desa</label><input name="namaKades" class="input" value="${esc(p.namaKades)}" /></div>
               <div class="form-group"><label class="form-label">Nama Sekdes</label><input name="namaSekdes" class="input" value="${esc(p.namaSekdes)}" /></div>
               <div class="form-group"><label class="form-label">WA Admin</label><input name="waAdmin" class="input" value="${esc(p.waAdmin)}" /></div>
+              <div class="form-group"><label class="form-label">Jam Layanan</label><input name="jamLayanan" class="input" value="${esc(p.jamLayanan)}" /></div>
               <div class="form-group"><label class="form-label">Format Nomor Surat</label><input name="formatNomorSurat" class="input mono" value="${esc(p.formatNomorSurat)}" /></div>
               <div class="form-group"><label class="form-label">Tema Default</label><select name="temaDefault" class="select">${themes.map(t => `<option value="${t.id}" ${p.temaDefault === t.id ? 'selected' : ''}>${t.label}</option>`).join('')}</select></div>
             </div>
+            <div class="form-group"><label class="form-label">Alamat Kantor</label><input name="alamatKantor" class="input" value="${esc(p.alamatKantor)}" /></div>
             <div class="form-group"><label class="form-label">Tagline Hero</label><input name="tagline" class="input" value="${esc(p.tagline)}" /></div>
             <div class="form-group"><label class="form-label">Sambutan Kepala Desa</label><textarea name="sambutanKades" class="textarea">${esc(p.sambutanKades)}</textarea></div>
+            <div class="form-group"><label class="form-label">Visi</label><textarea name="visi" class="textarea">${esc(p.visi)}</textarea></div>
+            <div class="form-group"><label class="form-label">Misi</label><textarea name="misi" class="textarea">${esc(p.misi)}</textarea></div>
             <div class="flex flex-wrap gap-2">
-              <button type="submit" class="btn btn-primary btn-sm">Simpan Semua Pengaturan</button>
+              <button type="submit" class="btn btn-primary btn-sm">Simpan ke Google Sheets</button>
               <button type="button" class="btn btn-outline btn-sm" data-action="reset-counter">Reset Counter Surat</button>
             </div>
           </form>
         </div>
         <div class="grid grid-2">
           <div class="card">
-            <h3 class="font-bold text-base mb-2" style="margin-top:0;">Keamanan & Ganti PIN Admin</h3>
+            <h3 class="font-bold text-base mb-2" style="margin-top:0;">Keamanan &amp; Ganti PIN Admin</h3>
             <form id="form-change-pin" class="flex flex-col gap-2">
               <input name="oldPin" type="password" class="input" placeholder="PIN Lama" required />
               <input name="newPin" type="password" class="input" placeholder="PIN Baru (min 6 karakter)" required />
@@ -1673,7 +1716,6 @@
             <h3 class="font-bold text-base mb-2" style="margin-top:0;">Backup JSON</h3>
             <div class="flex flex-wrap gap-2">
               <button type="button" class="btn btn-outline btn-sm" data-action="export-json">Ekspor JSON</button>
-              <label class="btn btn-outline btn-sm" style="cursor:pointer;">Impor JSON<input id="import-json-input" type="file" accept=".json" style="display:none;" /></label>
             </div>
           </div>
         </div>
@@ -1681,7 +1723,7 @@
     }
 
     function adminTabAudit() {
-      return `<div class="card"><h3 class="font-bold text-base mb-3" style="margin-top:0;">Audit Log (100 Aktivitas Terakhir)</h3>
+      return `<div class="card"><h3 class="font-bold text-base mb-3" style="margin:0 0 12px 0;">Audit Log (100 Aktivitas Terakhir)</h3>
         <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Aktor</th><th>Aksi</th><th>Target</th><th>Detail</th></tr></thead><tbody>
           ${db.auditLog.map(l => `<tr><td class="mono text-xs">${esc(l.timestamp)}</td><td>${esc(l.aktor)}</td><td><strong>${esc(l.aksi)}</strong></td><td class="mono">${esc(l.targetId)}</td><td>${esc(l.detail)}</td></tr>`).join('') || '<tr><td colspan="5" class="text-center text-muted">Belum ada log audit.</td></tr>'}
         </tbody></table></div>
@@ -1733,39 +1775,39 @@
       state.lightboxIdx = ((idx % list.length) + list.length) % list.length;
       const g = list[state.lightboxIdx];
       openModal(g.judul, `
-        <div style="border-radius:14px;overflow:hidden;background:#020617;margin-bottom:10px;"><img src="${esc(g.fotoUrl || HERO_DEFAULT_SVG)}" style="width:100%;max-height:56vh;object-fit:contain;margin:0 auto;" referrerpolicy="no-referrer" /></div>
+        <div style="border-radius:14px;overflow:hidden;background:#020617;margin-bottom:10px;"><img src="${esc(g.fotoUrl || HERO_DEFAULT_SVG)}" style="width:100%;max-height:56vh;object-fit:contain;margin:0 auto;" referrerpolicy="no-referrer" onerror="this.src='${HERO_DEFAULT_SVG}'" /></div>
         <div class="flex items-center gap-2 mb-2"><span class="badge badge-gold">${esc(g.kategori)}</span><span class="text-xs text-light">${esc(g.tanggal)}</span><span class="text-xs num" style="margin-left:auto;">${state.lightboxIdx + 1} / ${list.length}</span></div>
         <p style="margin:0;color:var(--muted);">${esc(g.deskripsi || '')}</p>
-        <div class="lb-thumbs">${list.map((it, i) => `<button type="button" class="lb-thumb ${i === state.lightboxIdx ? 'active' : ''}" data-action="lb-jump" data-idx="${i}"><img src="${esc(it.fotoUrl || HERO_DEFAULT_SVG)}" /></button>`).join('')}</div>
+        <div class="lb-thumbs">${list.map((it, i) => `<button type="button" class="lb-thumb ${i === state.lightboxIdx ? 'active' : ''}" data-action="lb-jump" data-idx="${i}"><img src="${esc(it.fotoUrl || HERO_DEFAULT_SVG)}" referrerpolicy="no-referrer" /></button>`).join('')}</div>
       `, `<button type="button" class="btn btn-outline btn-sm" data-action="lb-prev">← Prev</button><button type="button" class="btn btn-outline btn-sm" data-action="lb-next">Next →</button><button type="button" class="btn btn-primary btn-sm" data-action="close-modal">Tutup</button>`, true);
     }
 
     /* =====================================================================
-       11. LACAK & VERIFIKASI HANDLERS
+       11. LACAK & VERIFIKASI HANDLERS (Selalu Live ke Google Sheets)
        ===================================================================== */
     async function runTrackSurat(kode) {
       kode = String(kode || '').trim().toUpperCase();
       state.trackCode = kode;
       if (!kode) return;
-      let d = null;
-      if (getActiveGasUrl()) {
-        try { const r = await apiCall('trackSurat', { kode }); if (r && r.ok) d = r.data; } catch (e) {}
-      }
-      if (!d) {
-        const hit = db.suratMasuk.find(s => String(s.kodeLacak).toUpperCase() === kode);
-        if (hit) d = { kodeLacak: hit.kodeLacak, nomorSurat: hit.nomorSurat || '-', jenisSurat: hit.jenisSurat, namaPemohonMasked: maskName(hit.namaPemohon), tanggalPengajuan: hit.tanggalPengajuan, tanggalSelesai: hit.tanggalSelesai || '-', status: hit.status, catatanAdmin: hit.catatanAdmin || '' };
-      }
-      if (!d) state.trackResultHtml = `<div class="alert alert-danger">Kode <strong>${esc(kode)}</strong> tidak ditemukan.</div>`;
-      else {
-        const step = d.status === 'Selesai' ? 3 : (d.status === 'Diproses' ? 2 : 1);
-        state.trackResultHtml = `<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:16px;" class="text-xs">
-          <div class="flex justify-between mb-3"><strong class="mono text-sm">${esc(d.kodeLacak)}</strong><span class="badge ${statusBadge(d.status)}">${esc(d.status)}</span></div>
-          <div class="timeline mb-3"><div class="tl-item ${step >= 1 ? 'done' : ''}"><div class="tl-dot"></div><strong>Diajukan</strong> • ${esc(d.tanggalPengajuan)}</div><div class="tl-item ${step >= 2 ? 'done' : ''}"><div class="tl-dot"></div><strong>Diproses Staf</strong></div><div class="tl-item ${step >= 3 ? 'done' : ''}"><div class="tl-dot"></div><strong>Selesai</strong> • <span class="mono">${esc(d.nomorSurat)}</span></div></div>
-          <div>Pemohon: <strong>${esc(d.namaPemohonMasked)}</strong> • ${esc(d.jenisSurat)}</div>
-          ${d.catatanAdmin ? `<div class="mt-2" style="background:var(--primary-soft);padding:8px 10px;border-radius:9px;">${esc(d.catatanAdmin)}</div>` : ''}
-        </div>`;
-      }
       const out = document.getElementById('lacak-surat-out');
+      if (out) out.innerHTML = '<div class="text-xs text-muted"><span class="spinner"></span> Mencari data di server...</div>';
+      try {
+        const r = await apiCall('trackSurat', { kode });
+        if (r && r.ok && r.data) {
+          const d = r.data;
+          const step = d.status === 'Selesai' ? 3 : (d.status === 'Diproses' ? 2 : 1);
+          state.trackResultHtml = `<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:16px;" class="text-xs">
+            <div class="flex justify-between mb-3"><strong class="mono text-sm">${esc(d.kodeLacak)}</strong><span class="badge ${statusBadge(d.status)}">${esc(d.status)}</span></div>
+            <div class="timeline mb-3"><div class="tl-item ${step >= 1 ? 'done' : ''}"><div class="tl-dot"></div><strong>Diajukan</strong> • ${esc(d.tanggalPengajuan)}</div><div class="tl-item ${step >= 2 ? 'done' : ''}"><div class="tl-dot"></div><strong>Diproses Staf</strong></div><div class="tl-item ${step >= 3 ? 'done' : ''}"><div class="tl-dot"></div><strong>Selesai</strong> • <span class="mono">${esc(d.nomorSurat)}</span></div></div>
+            <div>Pemohon: <strong>${esc(d.namaPemohonMasked)}</strong> • ${esc(d.jenisSurat)}</div>
+            ${d.catatanAdmin ? `<div class="mt-2" style="background:var(--primary-soft);padding:8px 10px;border-radius:9px;">${esc(d.catatanAdmin)}</div>` : ''}
+          </div>`;
+        } else {
+          state.trackResultHtml = `<div class="alert alert-danger">${esc((r && r.error) || ('Kode ' + kode + ' tidak ditemukan.'))}</div>`;
+        }
+      } catch (err) {
+        state.trackResultHtml = `<div class="alert alert-warning">Gagal terhubung ke server: ${esc(err.message)}</div>`;
+      }
       if (out) out.innerHTML = state.trackResultHtml;
     }
 
@@ -1773,34 +1815,42 @@
       kode = String(kode || '').trim().toUpperCase();
       state.verifyCode = kode;
       if (!kode) return;
-      let valid = false, dok = null;
-      if (getActiveGasUrl()) {
-        try { const r = await apiCall('verifySurat', { kode }); if (r && r.ok && r.valid) { valid = true; dok = r.dokumen; } } catch (e) {}
-      }
-      if (!dok) {
-        const hit = db.suratMasuk.find(s => String(s.kodeLacak).toUpperCase() === kode && (s.status === 'Selesai' || s.nomorSurat));
-        if (hit) { valid = true; dok = { kodeLacak: hit.kodeLacak, nomorSurat: hit.nomorSurat, jenisSurat: hit.jenisSurat, namaPemohonMasked: maskName(hit.namaPemohon), tanggalSelesai: hit.tanggalSelesai || hit.tanggalPengajuan, namaDesa: db.pengaturan.namaDesa, namaKades: db.pengaturan.namaKades }; }
-      }
-      if (!valid) state.verifyResultHtml = `<div class="alert alert-danger"><strong>TIDAK VALID.</strong> Kode QR tidak terdaftar atau dokumen belum terbit.</div>`;
-      else state.verifyResultHtml = `<div style="background:var(--success-soft);border:1.5px solid var(--primary-2);border-radius:16px;padding:16px;" class="flex flex-wrap items-center gap-4">
-        <div style="background:#fff;padding:5px;border-radius:10px;">${generateQrSvg('#verifikasi=' + dok.kodeLacak, 84)}</div>
-        <div class="flex-1 text-xs"><div class="badge badge-success mb-1">✓ DOKUMEN RESMI VALID</div><div class="font-extrabold text-sm">${esc(dok.jenisSurat)}</div><div class="mono mt-1">No: ${esc(dok.nomorSurat)}</div><div class="text-muted mt-1">Pemohon: ${esc(dok.namaPemohonMasked)} • ${esc(dok.namaKades)}</div></div>
-      </div>`;
       const out = document.getElementById('verify-surat-out');
+      if (out) out.innerHTML = '<div class="text-xs text-muted"><span class="spinner"></span> Memverifikasi ke server...</div>';
+      try {
+        const r = await apiCall('verifySurat', { kode });
+        if (r && r.ok && r.valid && r.dokumen) {
+          const dok = r.dokumen;
+          state.verifyResultHtml = `<div style="background:var(--success-soft);border:1.5px solid var(--primary-2);border-radius:16px;padding:16px;" class="flex flex-wrap items-center gap-4">
+            <div style="background:#fff;padding:5px;border-radius:10px;">${generateQrSvg('#verifikasi=' + dok.kodeLacak, 84)}</div>
+            <div class="flex-1 text-xs"><div class="badge badge-success mb-1">✓ DOKUMEN RESMI VALID</div><div class="font-extrabold text-sm">${esc(dok.jenisSurat)}</div><div class="mono mt-1">No: ${esc(dok.nomorSurat)}</div><div class="text-muted mt-1">Pemohon: ${esc(dok.namaPemohonMasked)} • ${esc(dok.namaKades)}</div></div>
+          </div>`;
+        } else {
+          state.verifyResultHtml = `<div class="alert alert-danger"><strong>TIDAK VALID.</strong> ${esc((r && r.message) || 'Kode QR tidak terdaftar atau dokumen belum terbit.')}</div>`;
+        }
+      } catch (err) {
+        state.verifyResultHtml = `<div class="alert alert-warning">Gagal terhubung ke server: ${esc(err.message)}</div>`;
+      }
       if (out) out.innerHTML = state.verifyResultHtml;
     }
 
     async function runTrackAduan(kode) {
       kode = String(kode || '').trim().toUpperCase();
       state.trackAduCode = kode;
-      let d = null;
-      if (getActiveGasUrl()) {
-        try { const r = await apiCall('trackPengaduan', { kode }); if (r && r.ok) d = r.data; } catch (e) {}
-      }
-      if (!d) d = db.pengaduan.find(p => String(p.kodeLaporan).toUpperCase() === kode);
-      state.trackAduHtml = !d ? `<div class="alert alert-danger">Laporan <strong>${esc(kode)}</strong> tidak ditemukan.</div>`
-        : `<div style="background:var(--surface-2);padding:14px;border-radius:14px;" class="text-xs"><div class="flex justify-between mb-2"><strong class="mono">${esc(d.kodeLaporan)}</strong><span class="badge ${statusBadge(d.status)}">${esc(d.status)}</span></div><div><strong>${esc(d.kategori)}</strong> • ${esc(d.lokasi)}</div><div class="mt-2" style="background:var(--primary-soft);padding:8px 10px;border-radius:9px;"><strong>Tanggapan:</strong> ${esc(d.tanggapanAdmin || 'Menunggu tindak lanjut.')}</div></div>`;
+      if (!kode) return;
       const out = document.getElementById('lacak-adu-out');
+      if (out) out.innerHTML = '<div class="text-xs text-muted"><span class="spinner"></span> Mencari laporan...</div>';
+      try {
+        const r = await apiCall('trackPengaduan', { kode });
+        if (r && r.ok && r.data) {
+          const d = r.data;
+          state.trackAduHtml = `<div style="background:var(--surface-2);padding:14px;border-radius:14px;" class="text-xs"><div class="flex justify-between mb-2"><strong class="mono">${esc(d.kodeLaporan)}</strong><span class="badge ${statusBadge(d.status)}">${esc(d.status)}</span></div><div><strong>${esc(d.kategori)}</strong> • ${esc(d.lokasi)}</div><div class="mt-2" style="background:var(--primary-soft);padding:8px 10px;border-radius:9px;"><strong>Tanggapan:</strong> ${esc(d.tanggapanAdmin || 'Menunggu tindak lanjut.')}</div></div>`;
+        } else {
+          state.trackAduHtml = `<div class="alert alert-danger">${esc((r && r.error) || ('Laporan ' + kode + ' tidak ditemukan.'))}</div>`;
+        }
+      } catch (err) {
+        state.trackAduHtml = `<div class="alert alert-warning">Gagal terhubung ke server: ${esc(err.message)}</div>`;
+      }
       if (out) out.innerHTML = state.trackAduHtml;
     }
 
@@ -1824,10 +1874,15 @@
 
       if (a === 'close-modal') closeModal();
       else if (a === 'confirm-yes') { closeModal(); if (pendingConfirm) { const fn = pendingConfirm; pendingConfirm = null; fn(); } }
+      else if (a === 'retry-sync') {
+        const ok = await syncPublicData();
+        toast(ok ? 'Data berhasil disinkronkan dari Google Sheets.' : ('Gagal sinkron: ' + state.lastSyncError), ok ? 'success' : 'error');
+      }
       else if (a === 'toggle-mode') {
         const next = toBool(db.pengaturan.darkModeDefault, false) ? 'false' : 'true';
-        db.pengaturan.darkModeDefault = next; saveCache(); applyBranding();
-        if (state.adminToken && getActiveGasUrl()) apiCall('saveSetting', { key: 'darkModeDefault', value: next }).catch(() => {});
+        db.pengaturan.darkModeDefault = next; applyBranding();
+        if (state.adminToken && getActiveGasUrl()) saveToServer('saveSetting', { key: 'darkModeDefault', value: next });
+        else saveCache();
       }
       else if (a === 'go-layanan') navigateTo('layanan', { layananTab: act.getAttribute('data-tab') });
       else if (a === 'hero-demo') { navigateTo('layanan', { layananTab: 'lacak' }); runTrackSurat(act.getAttribute('data-code')); }
@@ -1850,46 +1905,31 @@
       else if (a === 'lb-jump') showLightbox(Number(act.getAttribute('data-idx')));
       else if (a === 'read-berita') {
         const b = db.berita.find(x => x.id === id);
-        if (b) openModal(b.judul, `<img src="${esc(b.fotoUrl || HERO_DEFAULT_SVG)}" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-bottom:12px;" referrerpolicy="no-referrer" /><div class="text-xs text-light mb-2">${esc(b.kategori)} • ${esc(b.tanggal)}</div><p style="margin:0;color:var(--muted);">${esc(b.isi || b.ringkasan)}</p>`);
+        if (b) openModal(b.judul, `<img src="${esc(b.fotoUrl || HERO_DEFAULT_SVG)}" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-bottom:12px;" referrerpolicy="no-referrer" onerror="this.src='${HERO_DEFAULT_SVG}'" /><div class="text-xs text-light mb-2">${esc(b.kategori)} • ${esc(b.tanggal)}</div><p style="margin:0;color:var(--muted);white-space:pre-line;">${esc(b.isi || b.ringkasan)}</p>`);
       }
       else if (a === 'fill-track-demo') runTrackSurat('SRJ-202612-DEMO');
       else if (a === 'fill-verify-demo') runVerifySurat('SRJ-202612-DEMO');
       else if (a === 'fill-adu-demo') runTrackAduan('ADU-202612-0101');
       else if (a === 'toggle-pin-eye') { state.showPin = !state.showPin; const i = document.getElementById('admin-pin-input'); if (i) i.type = state.showPin ? 'text' : 'password'; }
-      else if (a === 'save-login-gas') {
-        const inp = document.getElementById('login-gas-url');
-        const val = (inp ? inp.value : '').trim();
-        if (!val) { state.loginError = 'Masukkan URL Web App Google Apps Script (/exec) terlebih dahulu.'; render(); return; }
-        safeStorage.set(KEYS.GAS_URL, val);
-        state.loginError = '';
-        try {
-          const r = await apiCall('ping');
-          if (r && r.ok) {
-            state.connStatus = 'online';
-            toast('Server terhubung! API v' + r.version);
-            await syncPublicData();
-          } else {
-            state.connStatus = 'offline';
-            state.loginError = (r && r.error) || 'Uji koneksi gagal.';
-          }
-        } catch (err) {
-          state.connStatus = 'offline';
-          state.loginError = err.message;
-        }
-        render();
-      }
       else if (a === 'save-gas') {
         const val = (document.getElementById('cfg-gas-url').value || '').trim();
-        safeStorage.set(KEYS.GAS_URL, val); toast('URL Apps Script disimpan.'); syncPublicData();
+        if (!val) { toast('Masukkan URL Web App /exec terlebih dahulu.', 'warning'); return; }
+        safeStorage.set(KEYS.GAS_URL, val);
+        const ok = await syncPublicData();
+        toast(ok ? 'URL disimpan & berhasil terhubung!' : ('Gagal terhubung: ' + state.lastSyncError), ok ? 'success' : 'error');
+        render();
       }
-      else if (a === 'clear-gas') {
-        safeStorage.remove(KEYS.GAS_URL); state.connStatus = 'offline'; toast('Kembali ke Mode Offline Demo.'); render();
+      else if (a === 'reset-gas-default') {
+        safeStorage.remove(KEYS.GAS_URL);
+        const ok = await syncPublicData();
+        toast(ok ? 'Kembali ke URL Server Default & sinkron!' : ('Gagal sinkron: ' + state.lastSyncError), ok ? 'success' : 'error');
+        render();
       }
       else if (a === 'ping-gas') {
         try { const r = await apiCall('ping'); toast(r && r.ok ? `Terhubung! API v${r.version} (${r.timestamp})` : 'Gagal ping server.', r && r.ok ? 'success' : 'error'); }
         catch (err) { toast(err.message, 'error'); }
       }
-      else if (a === 'admin-sync') { toast('Menyinkronkan data...'); syncAdminData(); }
+      else if (a === 'admin-sync') { toast('Menyinkronkan data...'); await syncAdminData(); }
       else if (a === 'admin-logout') {
         if (state.adminToken && getActiveGasUrl()) apiCall('logoutAdmin').catch(() => {});
         state.adminToken = '';
@@ -1929,9 +1969,9 @@
           <div class="form-group"><label class="form-label">Catatan Admin</label><textarea name="catatanAdmin" class="textarea">${esc(s.catatanAdmin || '')}</textarea></div>
         </form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-upd-surat" class="btn btn-primary btn-sm">Simpan</button>`);
       }
-      else if (a === 'delete-surat') confirmModal('Hapus permohonan surat ini?', async () => {
-        if (getActiveGasUrl() && state.adminToken) await apiCall('deleteSurat', { id }).catch(() => {});
-        db.suratMasuk = db.suratMasuk.filter(x => x.id !== id); saveCache(); render(); toast('Surat dihapus.');
+      else if (a === 'delete-surat') confirmModal('Hapus permohonan surat ini dari Google Sheets?', async () => {
+        const r = await saveToServer('deleteSurat', { id });
+        if (r.ok) { db.suratMasuk = db.suratMasuk.filter(x => x.id !== id); render(); toast('Surat dihapus.'); }
       });
       else if (a === 'edit-aduan') {
         const p = db.pengaduan.find(x => x.id === id); if (!p) return;
@@ -1940,9 +1980,9 @@
           <textarea name="tanggapanAdmin" class="textarea" placeholder="Tanggapan resmi admin">${esc(p.tanggapanAdmin || '')}</textarea>
         </form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-upd-adu" class="btn btn-primary btn-sm">Simpan</button>`);
       }
-      else if (a === 'delete-aduan') confirmModal('Hapus pengaduan ini?', async () => {
-        if (getActiveGasUrl() && state.adminToken) await apiCall('deletePengaduan', { id }).catch(() => {});
-        db.pengaduan = db.pengaduan.filter(x => x.id !== id); saveCache(); render(); toast('Pengaduan dihapus.');
+      else if (a === 'delete-aduan') confirmModal('Hapus pengaduan ini dari Google Sheets?', async () => {
+        const r = await saveToServer('deletePengaduan', { id });
+        if (r.ok) { db.pengaduan = db.pengaduan.filter(x => x.id !== id); render(); toast('Pengaduan dihapus.'); }
       });
       else if (a === 'media-url') {
         const key = act.getAttribute('data-key');
@@ -1950,9 +1990,9 @@
           `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-media-url" class="btn btn-primary btn-sm">Simpan</button>`);
       }
       else if (a === 'media-reset') {
-        const key = act.getAttribute('data-key'); db.pengaturan[key] = ''; saveCache();
-        if (getActiveGasUrl() && state.adminToken) apiCall('saveSetting', { key, value: '' }).catch(() => {});
-        render(); toast('Media direset.');
+        const key = act.getAttribute('data-key');
+        const r = await saveToServer('saveSetting', { key, value: '' });
+        if (r.ok) { db.pengaturan[key] = ''; saveCache(); render(); toast('Media direset di Google Sheets.'); }
       }
       else if (a === 'add-perangkat' || a === 'edit-perangkat') {
         const pr = a === 'edit-perangkat' ? db.perangkat.find(x => x.id === id) : null; state.pendingUpload = pr ? pr.fotoUrl : '';
@@ -1961,7 +2001,7 @@
           <div class="grid grid-2"><input name="jabatan" class="input" placeholder="Jabatan" required value="${pr ? esc(pr.jabatan) : ''}" /><select name="kategori" class="select">${['Pimpinan','Sekretariat','Kaur','Kasi','Dusun','BPD'].map(k => `<option ${pr && pr.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
           <input name="nipInfo" class="input" placeholder="NIP / SK" value="${pr ? esc(pr.nipInfo || '') : ''}" />
           <input name="noWa" class="input" placeholder="No. WA" value="${pr ? esc(pr.noWa || '') : ''}" />
-          <label class="btn btn-soft btn-xs" style="cursor:pointer;width:fit-content;">Unggah Foto<input type="file" accept="image/*" style="display:none;" data-modal-sub="perangkat" /></label>
+          <label class="btn btn-soft btn-xs" style="cursor:pointer;width:fit-content;">Unggah Foto ke Drive<input type="file" accept="image/*" style="display:none;" data-modal-sub="perangkat" /></label>
           <input name="fotoUrl" class="input" placeholder="Atau URL foto..." value="${pr ? esc(pr.fotoUrl || '') : ''}" />
         </form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-perangkat" class="btn btn-primary btn-sm">Simpan</button>`);
       }
@@ -1972,20 +2012,22 @@
           <div class="grid grid-2"><select name="kategori" class="select">${['Pemerintahan','Pembangunan','Sosial','UMKM','Budaya'].map(k => `<option ${g && g.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}</select><input name="tanggal" type="date" class="input" value="${g ? esc(g.tanggal) : new Date().toISOString().slice(0,10)}" /></div>
           <textarea name="deskripsi" class="textarea" placeholder="Deskripsi">${g ? esc(g.deskripsi || '') : ''}</textarea>
           <label class="text-xs flex items-center gap-2"><input name="featured" type="checkbox" ${g && toBool(g.featured, false) ? 'checked' : ''} /> Tampilkan besar (Featured)</label>
-          <label class="btn btn-soft btn-xs" style="cursor:pointer;width:fit-content;">Unggah Foto<input type="file" accept="image/*" style="display:none;" data-modal-sub="galeri" /></label>
+          <label class="btn btn-soft btn-xs" style="cursor:pointer;width:fit-content;">Unggah Foto ke Drive<input type="file" accept="image/*" style="display:none;" data-modal-sub="galeri" /></label>
           <input name="fotoUrl" class="input" placeholder="Atau URL foto..." value="${g ? esc(g.fotoUrl || '') : ''}" />
         </form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-galeri" class="btn btn-primary btn-sm">Simpan</button>`);
       }
-      else if (a === 'add-umkm') openModal('Tambah UMKM', `<form id="form-umkm" class="flex flex-col gap-2"><input name="namaUsaha" class="input" placeholder="Nama Usaha" required /><input name="pemilik" class="input" placeholder="Pemilik" /><div class="grid grid-2"><input name="kategori" class="input" value="Kuliner" /><input name="hargaMulai" type="number" class="input" placeholder="Harga Mulai" required /></div><input name="noWa" class="input" placeholder="No. WA" /><textarea name="deskripsi" class="textarea" placeholder="Deskripsi"></textarea></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-umkm" class="btn btn-primary btn-sm">Simpan</button>`);
-      else if (a === 'add-berita') openModal('Tambah Berita', `<form id="form-berita" class="flex flex-col gap-2"><input name="judul" class="input" placeholder="Judul" required /><input name="kategori" class="input" value="Pengumuman" /><textarea name="ringkasan" class="textarea" placeholder="Ringkasan" required></textarea><textarea name="isi" class="textarea" placeholder="Isi lengkap"></textarea></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-berita" class="btn btn-primary btn-sm">Simpan</button>`);
-      else if (a === 'add-apbdes') openModal('Tambah Pos APBDes', `<form id="form-apbdes" class="flex flex-col gap-2"><div class="grid grid-2"><input name="tahun" type="number" class="input" value="2026" /><select name="jenis" class="select"><option>Pendapatan</option><option>Belanja</option></select></div><input name="bidang" class="input" placeholder="Bidang / Program" required /><div class="grid grid-2"><input name="anggaran" type="number" class="input" placeholder="Anggaran" required /><input name="realisasi" type="number" class="input" placeholder="Realisasi" required /></div></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-apbdes" class="btn btn-primary btn-sm">Simpan</button>`);
+      else if (a === 'add-umkm') openModal('Tambah UMKM', `<form id="form-umkm" class="flex flex-col gap-2"><input name="namaUsaha" class="input" placeholder="Nama Usaha" required /><input name="pemilik" class="input" placeholder="Pemilik" /><div class="grid grid-2"><input name="kategori" class="input" value="Kuliner" /><input name="hargaMulai" type="number" class="input" placeholder="Harga Mulai" required /></div><input name="noWa" class="input" placeholder="No. WA" /><textarea name="deskripsi" class="textarea" placeholder="Deskripsi"></textarea><label class="btn btn-soft btn-xs" style="cursor:pointer;width:fit-content;">Unggah Foto ke Drive<input type="file" accept="image/*" style="display:none;" data-modal-sub="umkm" /></label><input name="fotoUrl" class="input" placeholder="Atau URL foto..." /></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-umkm" class="btn btn-primary btn-sm">Simpan</button>`);
+      else if (a === 'add-berita') openModal('Tambah Berita', `<form id="form-berita" class="flex flex-col gap-2"><input name="judul" class="input" placeholder="Judul" required /><input name="kategori" class="input" value="Pengumuman" /><textarea name="ringkasan" class="textarea" placeholder="Ringkasan" required></textarea><textarea name="isi" class="textarea" placeholder="Isi lengkap"></textarea><label class="btn btn-soft btn-xs" style="cursor:pointer;width:fit-content;">Unggah Foto ke Drive<input type="file" accept="image/*" style="display:none;" data-modal-sub="berita" /></label><input name="fotoUrl" class="input" placeholder="Atau URL foto..." /></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-berita" class="btn btn-primary btn-sm">Simpan</button>`);
+      else if (a === 'add-apbdes') openModal('Tambah Pos APBDes', `<form id="form-apbdes" class="flex flex-col gap-2"><div class="grid grid-2"><input name="tahun" type="number" class="input" value="2026" /><select name="jenis" class="select"><option>Pendapatan</option><option>Belanja</option></select></div><input name="bidang" class="input" placeholder="Bidang / Program" required /><div class="grid grid-2"><input name="anggaran" type="number" class="input" placeholder="Anggaran" required /><input name="realisasi" type="number" class="input" placeholder="Realisasi" required /></div><input name="keterangan" class="input" placeholder="Keterangan (opsional)" /></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-apbdes" class="btn btn-primary btn-sm">Simpan</button>`);
       else if (a === 'add-stat') openModal('Tambah Statistik', `<form id="form-stat" class="flex flex-col gap-2"><input name="kelompok" class="input" placeholder="Kelompok (cth: Pekerjaan)" required /><input name="label" class="input" placeholder="Label" required /><input name="jumlah" type="number" class="input" placeholder="Jumlah" required /><input name="satuan" class="input" value="jiwa" /></form>`, `<button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button><button type="submit" form="form-stat" class="btn btn-primary btn-sm">Simpan</button>`);
       else if (a === 'del-rec') {
         const sheet = act.getAttribute('data-sheet');
-        confirmModal('Hapus data ini?', async () => {
-          if (getActiveGasUrl() && state.adminToken) await apiCall('deleteRecord', { sheet, id }).catch(() => {});
-          const map = { Perangkat: 'perangkat', Galeri: 'galeri', UMKM: 'umkm', Berita: 'berita', APBDes: 'apbdes', Statistik: 'statistik' };
-          db[map[sheet]] = db[map[sheet]].filter(x => x.id !== id); saveCache(); render(); toast('Data dihapus.');
+        confirmModal('Hapus data ini dari Google Sheets?', async () => {
+          const r = await saveToServer('deleteRecord', { sheet, id });
+          if (r.ok) {
+            const map = { Perangkat: 'perangkat', Galeri: 'galeri', UMKM: 'umkm', Berita: 'berita', APBDes: 'apbdes', Statistik: 'statistik' };
+            db[map[sheet]] = db[map[sheet]].filter(x => x.id !== id); saveCache(); render(); toast('Data dihapus.');
+          }
         });
       }
       else if (a === 'reorder') {
@@ -1993,10 +2035,15 @@
         const map = { Perangkat: 'perangkat', Galeri: 'galeri', Statistik: 'statistik' }, arr = db[map[sheet]];
         const idx = arr.findIndex(x => x.id === id), nIdx = idx + dir;
         if (idx >= 0 && nIdx >= 0 && nIdx < arr.length) {
-          const tmp = arr[idx]; arr[idx] = arr[nIdx]; arr[nIdx] = tmp;
-          arr.forEach((it, i) => it.urutan = i + 1);
-          saveCache(); render();
-          if (getActiveGasUrl() && state.adminToken) apiCall('reorderRecords', { sheet, ids: arr.map(x => x.id) }).catch(() => {});
+          const copy = arr.slice();
+          const tmp = copy[idx]; copy[idx] = copy[nIdx]; copy[nIdx] = tmp;
+          const r = await saveToServer('reorderRecords', { sheet, ids: copy.map(x => x.id) });
+          if (r.ok) {
+            copy.forEach((it, i) => it.urutan = i + 1);
+            db[map[sheet]] = copy;
+            saveCache(); render();
+            toast('Urutan diperbarui di Google Sheets.');
+          }
         }
       }
       else if (a === 'reset-counter') {
@@ -2015,22 +2062,23 @@
       else if (t.hasAttribute('data-media-key') && t.files && t.files[0]) {
         const key = t.getAttribute('data-media-key'), sub = t.getAttribute('data-sub'), png = t.getAttribute('data-png') === '1';
         try {
-          const res = await uploadOrInlineMedia(t.files[0], sub, png);
-          db.pengaturan[key] = res.url; saveCache();
-          if (getActiveGasUrl() && state.adminToken) await apiCall('saveSetting', { key, value: res.url });
-          render(); toast(res.isDrive ? 'Berhasil diunggah ke Google Drive!' : `Gambar disimpan lokal (${res.kb} KB).`);
+          const res = await uploadMediaToDrive(t.files[0], sub, png);
+          const sv = await saveToServer('saveSetting', { key, value: res.url });
+          if (sv.ok) {
+            db.pengaturan[key] = res.url; saveCache(); render();
+            toast('Berhasil diunggah ke Google Drive & disimpan ke Sheets!');
+          }
         } catch (err) { toast(err.message, 'error'); }
+        t.value = '';
       }
       else if (t.hasAttribute('data-modal-sub') && t.files && t.files[0]) {
         try {
-          const res = await uploadOrInlineMedia(t.files[0], t.getAttribute('data-modal-sub'), false);
+          const res = await uploadMediaToDrive(t.files[0], t.getAttribute('data-modal-sub'), false);
           state.pendingUpload = res.url;
           const inp = document.querySelector('#modal-body input[name="fotoUrl"]'); if (inp) inp.value = res.url;
-          toast(res.isDrive ? 'Foto diunggah ke Drive!' : 'Foto siap disimpan.');
+          toast('Foto berhasil diunggah ke Google Drive!');
         } catch (err) { toast(err.message, 'error'); }
-      }
-      else if (t.id === 'import-json-input' && t.files && t.files[0]) {
-        const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(String(r.result)); if (p.pengaturan) { db = p; saveCache(); render(); toast('Data diimpor!'); } } catch (err) { toast('JSON tidak valid.', 'error'); } }; r.readAsText(t.files[0]);
+        t.value = '';
       }
     });
 
@@ -2045,22 +2093,11 @@
       else if (f.id === 'form-lacak-surat') runTrackSurat(document.getElementById('input-lacak-surat').value);
       else if (f.id === 'form-verify-surat') runVerifySurat(document.getElementById('input-verify-surat').value);
       else if (f.id === 'form-lacak-adu') runTrackAduan(document.getElementById('input-lacak-adu').value);
-      else if (f.id === 'form-gas-modal') { safeStorage.set(KEYS.GAS_URL, String(fd.get('url') || '').trim()); closeModal(); toast('URL Apps Script disimpan.'); syncPublicData(); render(); }
       else if (f.id === 'form-admin-login') {
         const pin = (document.getElementById('admin-pin-input').value || '').trim();
-        if (!getActiveGasUrl()) {
-          state.loginError = 'URL server Google Apps Script belum dihubungkan.';
-          render();
-          return;
-        }
-        if (!pin) {
-          state.loginError = 'Masukkan PIN Admin.';
-          render();
-          return;
-        }
-        state.loginLoading = true;
-        state.loginError = '';
-        render();
+        if (!getActiveGasUrl()) { state.loginError = 'URL server Google Apps Script belum dihubungkan.'; render(); return; }
+        if (!pin) { state.loginError = 'Masukkan PIN Admin.'; render(); return; }
+        state.loginLoading = true; state.loginError = ''; render();
         try {
           const res = await apiCall('loginAdmin', { pin });
           if (res && res.ok && typeof res.token === 'string' && res.token.trim() !== '') {
@@ -2071,72 +2108,82 @@
             toast('Login Admin berhasil.');
             await syncAdminData();
           } else {
-            state.adminToken = '';
-            state.adminLoggedIn = false;
-            safeStorage.remove(KEYS.TOKEN);
+            state.adminToken = ''; state.adminLoggedIn = false; safeStorage.remove(KEYS.TOKEN);
             state.loginError = (res && res.error) || 'PIN Admin tidak sesuai.';
           }
         } catch (err) {
-          state.adminToken = '';
-          state.adminLoggedIn = false;
-          safeStorage.remove(KEYS.TOKEN);
+          state.adminToken = ''; state.adminLoggedIn = false; safeStorage.remove(KEYS.TOKEN);
           state.loginError = err.message || 'Gagal terhubung ke server.';
         } finally {
-          state.loginLoading = false;
-          render();
+          state.loginLoading = false; render();
         }
       }
       else if (f.id === 'form-submit-surat') {
+        const btn = document.getElementById('btn-submit-surat');
+        if (btn) btn.disabled = true;
         const payload = { jenisSurat: fd.get('jenisSurat'), namaPemohon: fd.get('namaPemohon'), nik: fd.get('nik'), noWa: fd.get('noWa'), alamatDusun: fd.get('alamatDusun'), keperluan: fd.get('keperluan'), dataTambahan: {} };
-        let kode = 'SRJ-' + new Date().getFullYear() + '12-' + Math.floor(1000 + Math.random() * 9000);
-        if (getActiveGasUrl()) {
-          try { const r = await apiCall('submitSurat', { payload }); if (r && r.ok) kode = r.kodeLacak; else throw new Error((r && r.error) || 'Gagal kirim.'); }
-          catch (err) { toast(err.message, 'warning'); }
-        } else {
-          db.suratMasuk.unshift(Object.assign({ id: 'srt-' + Date.now(), kodeLacak: kode, nomorSurat: '', tanggalPengajuan: new Date().toISOString().slice(0,10), status: 'Menunggu', catatanAdmin: '', tanggalSelesai: '' }, payload));
-          saveCache();
+        try {
+          const r = await apiCall('submitSurat', { payload });
+          if (r && r.ok && r.kodeLacak) {
+            f.reset();
+            openModal('Bukti Pengajuan Surat', `<div class="text-center"><div style="display:inline-block;padding:6px;background:#fff;border-radius:10px;border:1px solid var(--border);margin-bottom:10px;">${generateQrSvg('#verifikasi=' + r.kodeLacak, 96)}</div><div class="text-xs text-muted">Kode Pelacakan Resmi</div><div class="mono font-extrabold text-2xl text-primary">${esc(r.kodeLacak)}</div><div class="text-xs text-light mt-2">Permohonan sudah masuk ke sistem desa.</div></div>`, `<button type="button" class="btn btn-outline btn-sm" data-action="copy-text" data-copy="${esc(r.kodeLacak)}">Salin Kode</button><button type="button" class="btn btn-primary btn-sm" data-action="close-modal">Selesai</button>`);
+          } else {
+            toast((r && r.error) || 'Gagal mengirim permohonan ke server.', 'error');
+          }
+        } catch (err) {
+          toast('Gagal mengirim ke server: ' + err.message, 'error');
+        } finally {
+          if (btn) btn.disabled = false;
         }
-        f.reset();
-        openModal('Bukti Pengajuan Surat', `<div class="text-center"><div style="display:inline-block;padding:6px;background:#fff;border-radius:10px;border:1px solid var(--border);margin-bottom:10px;">${generateQrSvg('#verifikasi=' + kode, 96)}</div><div class="text-xs text-muted">Kode Pelacakan</div><div class="mono font-extrabold text-2xl text-primary">${esc(kode)}</div></div>`, `<button type="button" class="btn btn-outline btn-sm" data-action="copy-text" data-copy="${esc(kode)}">Salin Kode</button><button type="button" class="btn btn-primary btn-sm" data-action="close-modal">Selesai</button>`);
       }
       else if (f.id === 'form-submit-aduan') {
+        const btn = document.getElementById('btn-submit-aduan');
+        if (btn) btn.disabled = true;
         const fileInp = document.getElementById('aduan-foto-input');
         let fotoBase64 = '', fotoName = '', fotoMime = '';
         if (fileInp && fileInp.files && fileInp.files[0]) {
-          try { const c = await compressImageFile(fileInp.files[0], { keepPng: false }); fotoBase64 = c.base64; fotoName = c.fileName; fotoMime = c.mimeType; } catch (err) {}
+          try { const c = await compressImageFile(fileInp.files[0], { keepPng: false }); fotoBase64 = c.base64; fotoName = c.fileName; fotoMime = c.mimeType; } catch (err) { toast(err.message, 'warning'); }
         }
         const payload = { namaPelapor: fd.get('namaPelapor') || 'Anonim', noWa: fd.get('noWa'), kategori: fd.get('kategori'), lokasi: fd.get('lokasi'), isiLaporan: fd.get('isiLaporan'), fotoBase64, fotoName, fotoMime };
-        let kode = 'ADU-' + new Date().getFullYear() + '12-' + Math.floor(1000 + Math.random() * 9000);
-        if (getActiveGasUrl()) {
-          try { const r = await apiCall('submitPengaduan', { payload }); if (r && r.ok) kode = r.kodeLaporan; } catch (err) { toast(err.message, 'warning'); }
-        } else {
-          db.pengaduan.unshift({ id: 'adu-' + Date.now(), kodeLaporan: kode, tanggal: new Date().toISOString().slice(0,10), namaPelapor: payload.namaPelapor, noWa: payload.noWa, kategori: payload.kategori, lokasi: payload.lokasi, isiLaporan: payload.isiLaporan, fotoUrl: fotoBase64, status: 'Baru', tanggapanAdmin: '' });
-          saveCache();
+        try {
+          const r = await apiCall('submitPengaduan', { payload });
+          if (r && r.ok && r.kodeLaporan) {
+            f.reset();
+            openModal('Laporan Diterima', `<div class="text-center"><div class="text-xs text-muted mb-1">Nomor Tiket Laporan Resmi</div><div class="mono font-extrabold text-2xl text-primary">${esc(r.kodeLaporan)}</div><div class="text-xs text-light mt-2">Laporan sudah tercatat di server desa.</div></div>`);
+          } else {
+            toast((r && r.error) || 'Gagal mengirim laporan ke server.', 'error');
+          }
+        } catch (err) {
+          toast('Gagal mengirim ke server: ' + err.message, 'error');
+        } finally {
+          if (btn) btn.disabled = false;
         }
-        f.reset();
-        openModal('Laporan Diterima', `<div class="text-center"><div class="text-xs text-muted mb-1">Nomor Tiket Laporan</div><div class="mono font-extrabold text-2xl text-primary">${esc(kode)}</div></div>`);
       }
       else if (f.id === 'form-upd-surat') {
         const id = f.getAttribute('data-id'), payload = { id, status: fd.get('status'), nomorSurat: fd.get('nomorSurat'), catatanAdmin: fd.get('catatanAdmin') };
-        if (getActiveGasUrl() && state.adminToken) {
-          const r = await apiCall('updateSuratStatus', { payload }).catch(() => null);
-          if (r && r.ok && r.record) { const idx = db.suratMasuk.findIndex(x => x.id === id); if (idx >= 0) db.suratMasuk[idx] = r.record; }
-        } else {
-          const s = db.suratMasuk.find(x => x.id === id); if (s) { Object.assign(s, payload); if (s.status === 'Selesai' && !s.tanggalSelesai) s.tanggalSelesai = new Date().toISOString().slice(0,10); }
+        const r = await saveToServer('updateSuratStatus', { payload });
+        if (r.ok) {
+          const idx = db.suratMasuk.findIndex(x => x.id === id);
+          if (idx >= 0 && r.record) db.suratMasuk[idx] = r.record;
+          closeModal(); render(); toast('Status surat tersimpan di Google Sheets.');
         }
-        saveCache(); closeModal(); render(); toast('Status surat diperbarui.');
       }
       else if (f.id === 'form-upd-adu') {
         const id = f.getAttribute('data-id'), payload = { id, status: fd.get('status'), tanggapanAdmin: fd.get('tanggapanAdmin') };
-        if (getActiveGasUrl() && state.adminToken) await apiCall('updatePengaduanStatus', { payload }).catch(() => {});
-        const p = db.pengaduan.find(x => x.id === id); if (p) Object.assign(p, payload);
-        saveCache(); closeModal(); render(); toast('Tanggapan disimpan.');
+        const r = await saveToServer('updatePengaduanStatus', { payload });
+        if (r.ok) {
+          const p = db.pengaduan.find(x => x.id === id);
+          if (p) Object.assign(p, payload);
+          closeModal(); render(); toast('Tanggapan tersimpan di Google Sheets.');
+        }
       }
       else if (f.id === 'form-media-url') {
         const key = f.getAttribute('data-key'), url = String(fd.get('url') || '').trim();
-        db.pengaturan[key] = url; saveCache();
-        if (getActiveGasUrl() && state.adminToken) await apiCall('saveSetting', { key, value: url }).catch(() => {});
-        closeModal(); render(); toast('URL media disimpan.');
+        const r = await saveToServer('saveSetting', { key, value: url });
+        if (r.ok) {
+          db.pengaturan[key] = url; saveCache();
+          closeModal(); render(); toast('URL media tersimpan di Google Sheets.');
+        }
       }
       else if (f.id === 'form-perangkat' || f.id === 'form-galeri' || f.id === 'form-umkm' || f.id === 'form-berita' || f.id === 'form-apbdes' || f.id === 'form-stat') {
         const map = { 'form-perangkat': ['Perangkat','perangkat'], 'form-galeri': ['Galeri','galeri'], 'form-umkm': ['UMKM','umkm'], 'form-berita': ['Berita','berita'], 'form-apbdes': ['APBDes','apbdes'], 'form-stat': ['Statistik','statistik'] };
@@ -2147,46 +2194,48 @@
         if (f.id === 'form-perangkat') { rec.aktif = true; if (!rec.fotoUrl) rec.fotoUrl = state.pendingUpload || ''; }
         if (f.id === 'form-umkm') rec.aktif = true;
         if (f.id === 'form-berita') { rec.published = true; rec.tanggal = new Date().toISOString().slice(0,10); }
-        if (getActiveGasUrl() && state.adminToken) {
-          const r = await apiCall('upsertRecord', { sheet, record: rec }).catch(() => null);
-          if (r && r.ok) rec.id = r.id;
+        const r = await saveToServer('upsertRecord', { sheet, record: rec });
+        if (r.ok) {
+          rec.id = r.id || rec.id;
+          const arr = db[localKey], ex = arr.findIndex(x => x.id === id);
+          if (ex >= 0) arr[ex] = Object.assign({}, arr[ex], rec); else arr.push(rec);
+          saveCache(); closeModal(); render(); toast(sheet + ' tersimpan di Google Sheets!');
         }
-        const arr = db[localKey], ex = arr.findIndex(x => x.id === id);
-        if (ex >= 0) arr[ex] = Object.assign({}, arr[ex], rec); else arr.push(rec);
-        saveCache(); closeModal(); render(); toast(sheet + ' disimpan.');
       }
       else if (f.id === 'form-save-settings') {
         const settings = {}; fd.forEach((v, k) => settings[k] = v);
-        Object.assign(db.pengaturan, settings); saveCache();
-        if (getActiveGasUrl() && state.adminToken) await apiCall('saveSettingsBatch', { settings }).catch(() => {});
-        render(); toast('Semua pengaturan disimpan.');
+        const r = await saveToServer('saveSettingsBatch', { settings });
+        if (r.ok) {
+          db.pengaturan = Object.assign({}, db.pengaturan, r.pengaturan || settings);
+          saveCache(); render(); toast('Semua pengaturan tersimpan di Google Sheets!');
+        }
       }
       else if (f.id === 'form-change-pin') {
-        if (!getActiveGasUrl() || !state.adminToken) { toast('Ganti PIN memerlukan koneksi server aktif.', 'warning'); return; }
-        const r = await apiCall('changeAdminPin', { oldPin: fd.get('oldPin'), newPin: fd.get('newPin') });
-        toast(r && r.ok ? r.message : ((r && r.error) || 'Gagal.'), r && r.ok ? 'success' : 'error');
-        if (r && r.ok) f.reset();
+        const r = await saveToServer('changeAdminPin', { oldPin: fd.get('oldPin'), newPin: fd.get('newPin') });
+        if (r.ok) { toast(r.message || 'PIN berhasil diganti.'); f.reset(); }
       }
       else if (f.id === 'form-reset-ctr') {
-        if (getActiveGasUrl() && state.adminToken) {
-          const r = await apiCall('resetSuratCounter', { tahun: fd.get('tahun'), mulaiDari: fd.get('mulaiDari') });
-          toast(r && r.ok ? `Counter surat direset ke ${r.urutanBerikutnya}.` : 'Gagal.', r && r.ok ? 'success' : 'error');
-        } else toast('Tersimpan lokal (mode demo).');
-        closeModal();
+        const r = await saveToServer('resetSuratCounter', { tahun: fd.get('tahun'), mulaiDari: fd.get('mulaiDari') });
+        if (r.ok) { toast(`Counter surat direset ke ${r.urutanBerikutnya}.`); closeModal(); }
       }
     });
 
-    function initApp() {
-      render();
+    function checkHash() {
       const h = window.location.hash || '';
       if (h.indexOf('#verifikasi=') === 0) {
         const kode = decodeURIComponent(h.replace('#verifikasi=', '').trim());
         navigateTo('layanan', { layananTab: 'verifikasi' });
         runVerifySurat(kode);
       }
+    }
+
+    function initApp() {
+      render();
+      checkHash();
       syncPublicData();
     }
 
+    window.addEventListener('hashchange', checkHash);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
     else initApp();
   })();
