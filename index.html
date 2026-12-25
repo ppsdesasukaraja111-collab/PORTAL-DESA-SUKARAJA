@@ -1565,14 +1565,16 @@
       });
     }
 
-    function findSurat(id, kode) {
+    function findSurat(id, kode, rowNum) {
       const idStr = String(id || '').trim();
       const kodeUp = String(kode || '').trim().toUpperCase();
+      const rNum = Number(rowNum) || 0;
       if (!Array.isArray(db.suratMasuk)) return null;
       return db.suratMasuk.find(s => {
         if (idStr && String(s.id || '').trim() === idStr) return true;
         if (kodeUp && String(s.kodeLacak || '').trim().toUpperCase() === kodeUp) return true;
         if (idStr && String(s.kodeLacak || '').trim().toUpperCase() === idStr.toUpperCase()) return true;
+        if (rNum >= 2 && Number(s._row || 0) === rNum) return true;
         return false;
       }) || null;
     }
@@ -1618,6 +1620,14 @@
       if (s === 'diproses' || s === 'proses' || s === 'ditinjau') return 'badge-info';
       if (s === 'ditolak' || s === 'batal') return 'badge-danger';
       return 'badge-warning';
+    }
+
+    function normalizeSuratStatusClient(st) {
+      const s = String(st || '').trim().toLowerCase();
+      if (s === 'selesai' || s === 'disetujui' || s === 'terbit') return 'Selesai';
+      if (s === 'diproses' || s === 'proses' || s === 'ditinjau') return 'Diproses';
+      if (s === 'ditolak' || s === 'batal') return 'Ditolak';
+      return 'Menunggu';
     }
 
     function toast(msg, type) {
@@ -2662,7 +2672,7 @@
     function filteredSuratRowsHtml() {
       const q = state.suratSearch.trim().toLowerCase();
       const rows = db.suratMasuk.filter(s => {
-        const okSt = state.suratFilter === 'Semua' || String(s.status || '').trim().toLowerCase() === state.suratFilter.toLowerCase();
+        const okSt = state.suratFilter === 'Semua' || normalizeSuratStatusClient(s.status) === state.suratFilter;
         if (!okSt) return false;
         if (!q) return true;
         return [s.kodeLacak, s.namaPemohon, s.nik, s.jenisSurat, s.nomorSurat, s.alamatDusun].join(' ').toLowerCase().includes(q);
@@ -2676,7 +2686,7 @@
           <td class="mono text-xs">${esc(s.nomorSurat || '-')}</td>
           <td><span class="badge ${statusBadgeClass(s.status)}">${esc(s.status || 'Menunggu')}</span></td>
           <td style="white-space:nowrap;">
-            <button type="button" class="btn btn-primary btn-xs" data-action="open-edit-surat" data-id="${esc(s.id || '')}" data-kode="${esc(s.kodeLacak || '')}">Proses</button>
+            <button type="button" class="btn btn-primary btn-xs" data-action="open-edit-surat" data-id="${esc(s.id || '')}" data-kode="${esc(s.kodeLacak || '')}" data-row="${esc(s._row || '')}">Proses</button>
             <button type="button" class="btn btn-gold btn-xs" data-action="open-preview-surat" data-id="${esc(s.id || '')}" data-kode="${esc(s.kodeLacak || '')}" title="Cetak A4">${ICONS.printer}</button>
             ${link ? `<a class="btn btn-soft btn-xs" href="${esc(link)}" target="_blank" rel="noopener">WA</a>` : ''}
             <button type="button" class="btn btn-danger btn-xs" data-action="delete-surat" data-id="${esc(s.id || '')}" data-kode="${esc(s.kodeLacak || '')}">✕</button>
@@ -2688,11 +2698,8 @@
     function adminTabSurat() {
       const counts = { Menunggu: 0, Diproses: 0, Selesai: 0, Ditolak: 0 };
       db.suratMasuk.forEach(s => {
-        const st = String(s.status || 'Menunggu').trim().toLowerCase();
-        if (st === 'diproses') counts.Diproses++;
-        else if (st === 'selesai') counts.Selesai++;
-        else if (st === 'ditolak') counts.Ditolak++;
-        else counts.Menunggu++;
+        const st = normalizeSuratStatusClient(s.status);
+        counts[st] = (counts[st] || 0) + 1;
       });
       return `<div class="grid-4 mb-4">
         <div class="card" style="padding:14px;"><div class="text-xs text-light font-bold">Menunggu</div><div class="font-extrabold text-xl" style="color:var(--warning);">${counts.Menunggu}</div></div>
@@ -2923,7 +2930,13 @@
 
           <h4 class="font-bold text-sm mt-4 mb-2">Preset Tema &amp; Mode Default</h4>
           <input type="hidden" name="temaDefault" id="input-temaDefault" value="${esc(cfg.temaDefault || 'emerald')}" />
-          <input type="hidden" name="darkModeDefault" id="input-darkModeDefault" value="${esc(String(toBool(cfg.darkModeDefault, false)))}" />
+          <div class="field" style="max-width:240px;">
+            <label>Mode Tampilan Default</label>
+            <select class="select" name="darkModeDefault" id="input-darkModeDefault">
+              <option value="false" ${!toBool(cfg.darkModeDefault, false) ? 'selected' : ''}>Terang (Light Mode)</option>
+              <option value="true" ${toBool(cfg.darkModeDefault, false) ? 'selected' : ''}>Gelap (Dark Mode)</option>
+            </select>
+          </div>
           <div class="swatch-grid mb-3">
             ${themes.map(t => `<button type="button" class="swatch-btn ${(cfg.temaDefault || 'emerald') === t.id ? 'active' : ''}" data-action="set-theme-preset" data-theme="${t.id}"><div class="swatch-dot" style="background:${t.c};"></div>${t.label}</button>`).join('')}
           </div>
@@ -3062,8 +3075,8 @@
     /* =====================================================================
        12. MODALS KHUSUS: EDIT SURAT, PREVIEW A4, ADUAN, CRUD, BERITA, LIGHTBOX
        ===================================================================== */
-    function openEditSuratModal(id, kode) {
-      const s = findSurat(id, kode);
+    function openEditSuratModal(id, kode, rowNum) {
+      const s = findSurat(id, kode, rowNum);
       if (!s) {
         toast('Data surat tidak ditemukan. Klik "Sinkronkan Data" lalu coba lagi.', 'error');
         return;
@@ -3557,7 +3570,7 @@
         toast('Berhasil keluar dari Panel Admin.', 'info');
         render();
       }
-      else if (act === 'open-edit-surat') { openEditSuratModal(actEl.dataset.id, actEl.dataset.kode); }
+      else if (act === 'open-edit-surat') { openEditSuratModal(actEl.dataset.id, actEl.dataset.kode, Number(actEl.dataset.row) || 0); }
       else if (act === 'open-preview-surat') { openPreviewSuratModal(actEl.dataset.id, actEl.dataset.kode); }
       else if (act === 'print-a4') { window.print(); }
       else if (act === 'open-print-window') { openPrintWindow(actEl.dataset.id, actEl.dataset.kode); }
@@ -3587,7 +3600,7 @@
       else if (act === 'move-record') {
         const sheet = actEl.dataset.sheet, id = actEl.dataset.id, dir = actEl.dataset.dir;
         const arr = (sheet === 'Perangkat' ? db.perangkat : (sheet === 'Galeri' ? db.galeri : db.statistik))
-          .slice().sort((a, b) => (a.urutan || 999) - (b.urutan || 999));
+          .map(x => Object.assign({}, x)).sort((a, b) => (a.urutan || 999) - (b.urutan || 999));
         const idx = arr.findIndex(x => String(x.id) === String(id));
         const swap = dir === 'up' ? idx - 1 : idx + 1;
         if (idx >= 0 && swap >= 0 && swap < arr.length) {
@@ -3853,6 +3866,7 @@
             state.lastAdminSig = '';
             safeStorage.set(KEYS.TOKEN, state.adminToken);
             toast('Login Admin berhasil.', 'success');
+            render();
             await syncAdminData({ force: true });
             scheduleAutoSync();
           } else {
@@ -4044,7 +4058,7 @@
         render();
       }
       syncPublicData({ silent: true });
-      if (state.adminToken) {
+      if (state.adminToken && state.page === 'admin') {
         syncAdminData({ silent: true });
       }
       scheduleAutoSync();
