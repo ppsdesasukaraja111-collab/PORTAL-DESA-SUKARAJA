@@ -1384,6 +1384,73 @@
       else if (s.startsWith('8')) s = '62' + s;
       return s;
     }
+    function parseExtraObj(raw) {
+      let val = raw;
+      for (let i = 0; i < 2 && typeof val === 'string'; i++) {
+        const trimmed = val.trim();
+        if (!trimmed) return {};
+        try { val = JSON.parse(trimmed); } catch (_) { return {}; }
+      }
+      if (!val || typeof val !== 'object' || Array.isArray(val)) return {};
+      return val;
+    }
+    function normalizeSuratRecord(r) {
+      if (!r || typeof r !== 'object') return r;
+      const pick = (...keys) => {
+        for (const k of keys) {
+          if (r[k] !== undefined && r[k] !== null && String(r[k]).trim() !== '') return r[k];
+        }
+        return '';
+      };
+      return Object.assign({}, r, {
+        id: String(pick('id', 'ID', 'Id')).trim(),
+        kodeLacak: String(pick('kodeLacak', 'kode_lacak', 'kode', 'KodeLacak')).trim(),
+        jenisSurat: String(pick('jenisSurat', 'jenis_surat', 'JenisSurat')).trim(),
+        namaPemohon: String(pick('namaPemohon', 'nama_pemohon', 'nama', 'NamaPemohon')).trim(),
+        nik: String(pick('nik', 'NIK', 'Nik')).trim(),
+        noWa: String(pick('noWa', 'no_wa', 'wa', 'NoWa')).trim(),
+        alamatDusun: String(pick('alamatDusun', 'alamat_dusun', 'alamat', 'AlamatDusun')).trim(),
+        keperluan: String(pick('keperluan', 'Keperluan')).trim(),
+        status: String(pick('status', 'Status') || 'Menunggu').trim(),
+        nomorSurat: String(pick('nomorSurat', 'nomor_surat', 'NomorSurat')).trim(),
+        catatanAdmin: String(pick('catatanAdmin', 'catatan_admin', 'catatan', 'CatatanAdmin')).trim(),
+        tanggalPengajuan: String(pick('tanggalPengajuan', 'tanggal_pengajuan', 'tanggal', 'TanggalPengajuan')).trim(),
+        tanggalSelesai: String(pick('tanggalSelesai', 'tanggal_selesai', 'TanggalSelesai')).trim(),
+        dataTambahanJson: r.dataTambahanJson !== undefined ? r.dataTambahanJson : (r.dataTambahan !== undefined ? r.dataTambahan : (r.data_tambahan_json || ''))
+      });
+    }
+    function findSurat(id, kode) {
+      const sid = String(id === null || id === undefined ? '' : id).trim();
+      const sk = String(kode === null || kode === undefined ? '' : kode).trim().toUpperCase();
+      if (sid) {
+        const byId = db.suratMasuk.find(x => String(x.id === null || x.id === undefined ? '' : x.id).trim() === sid);
+        if (byId) return byId;
+      }
+      if (sk) {
+        const byKode = db.suratMasuk.find(x => String(x.kodeLacak || '').trim().toUpperCase() === sk);
+        if (byKode) return byKode;
+      }
+      if (sid) {
+        const fallbackKode = db.suratMasuk.find(x => String(x.kodeLacak || '').trim().toUpperCase() === sid.toUpperCase());
+        if (fallbackKode) return fallbackKode;
+      }
+      return null;
+    }
+    function applyLocalSuratUpdate(id, kode, patch) {
+      const sid = String(id === null || id === undefined ? '' : id).trim();
+      const sk = String(kode === null || kode === undefined ? '' : kode).trim().toUpperCase();
+      const idx = db.suratMasuk.findIndex(x => {
+        if (sid && String(x.id === null || x.id === undefined ? '' : x.id).trim() === sid) return true;
+        if (sk && String(x.kodeLacak || '').trim().toUpperCase() === sk) return true;
+        return false;
+      });
+      if (idx >= 0) {
+        db.suratMasuk[idx] = normalizeSuratRecord(Object.assign({}, db.suratMasuk[idx], patch));
+        updateAdminBadges();
+        return db.suratMasuk[idx];
+      }
+      return null;
+    }
     function getLogoSrc() { return safeUrl(db.pengaturan.logoUrl) || DEFAULT_LOGO_SVG; }
     function getKadesFotoSrc() {
       const hit = db.perangkat.find(p => String(p.jabatan || '').toLowerCase().includes('kepala desa'));
@@ -1397,9 +1464,10 @@
       return safeUrl(g && g.fotoUrl) || DEFAULT_GALLERY_SVGS[(idx || 0) % DEFAULT_GALLERY_SVGS.length];
     }
     function statusBadge(st) {
-      if (st === 'Selesai') return 'badge-success';
-      if (st === 'Diproses') return 'badge-info';
-      if (st === 'Ditolak') return 'badge-danger';
+      const s = String(st || '').trim().toLowerCase();
+      if (s === 'selesai') return 'badge-success';
+      if (s === 'diproses') return 'badge-info';
+      if (s === 'ditolak') return 'badge-danger';
       return 'badge-warning';
     }
     function formatTimeNow() {
@@ -1425,7 +1493,7 @@
       el.className = 'toast toast-' + (type || 'success');
       el.textContent = String(msg || '');
       root.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 3600);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 3800);
     }
     let pendingConfirm = null;
     function confirmModal(title, desc, onYes, yesLabel) {
@@ -1446,7 +1514,8 @@
     }
     function closeModal() {
       state.lightboxIdx = -1;
-      document.getElementById('modal-root').classList.add('hidden');
+      const mr = document.getElementById('modal-root');
+      if (mr) mr.classList.add('hidden');
       flushDeferredRender();
     }
 
@@ -1526,7 +1595,7 @@
       const url = getActiveGasUrl();
       if (!url) throw new Error('URL Google Apps Script belum dikonfigurasi.');
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 20000);
+      const timer = setTimeout(() => controller.abort(), 30000);
       try {
         const fetchUrl = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_t=' + Date.now();
         const res = await fetch(fetchUrl, {
@@ -1551,17 +1620,21 @@
           state.knownSuratIds = null;
           state.knownAduanIds = null;
           state.lastAdminSig = '';
+          state.loginError = 'Sesi admin berakhir, silakan login kembali.';
           db.suratMasuk = [];
           db.pengaduan = [];
           db.auditLog = [];
           safeStorage.remove(KEYS.TOKEN);
+          const mr = document.getElementById('modal-root');
+          if (mr) mr.classList.add('hidden');
+          state.lightboxIdx = -1;
           scheduleAutoSync();
           toast('Sesi admin berakhir, silakan login kembali.', 'warning');
           render();
         }
         return data;
       } catch (err) {
-        if (err && err.name === 'AbortError') throw new Error('Koneksi ke Google Sheets melebihi batas waktu (20 detik).');
+        if (err && err.name === 'AbortError') throw new Error('Koneksi ke Google Sheets melebihi batas waktu (30 detik).');
         throw err;
       } finally {
         clearTimeout(timer);
@@ -1570,15 +1643,18 @@
 
     async function saveToServer(action, body) {
       if (!getActiveGasUrl() || !state.adminToken) {
-        toast('Sesi admin tidak aktif atau belum terhubung ke server. Data tidak tersimpan ke Google Sheets.', 'error');
-        return { ok: false };
+        const msg = 'Sesi admin tidak aktif atau belum terhubung ke server. Data tidak tersimpan ke Google Sheets.';
+        toast(msg, 'error');
+        return { ok: false, error: msg };
       }
       state.lastMutationAt = Date.now();
       try {
         const r = await apiCall(action, body);
         if (!r || !r.ok) {
-          toast((r && r.error) || 'Gagal menyimpan ke Google Sheets.', 'error');
-          return r || { ok: false };
+          if (!(r && r.code === 'UNAUTHORIZED')) {
+            toast((r && r.error) || 'Gagal menyimpan ke Google Sheets.', 'error');
+          }
+          return r || { ok: false, error: 'Respon server tidak valid.' };
         }
         state.lastMutationAt = Date.now();
         state.lastPublicSig = '';
@@ -1633,7 +1709,7 @@
     function shouldDeferRender() { return isModalOpen() || isUserEditing(); }
 
     function updateAdminBadges() {
-      const pending = db.suratMasuk.filter(s => s.status === 'Menunggu').length;
+      const pending = db.suratMasuk.filter(s => String(s.status || '').trim().toLowerCase() === 'menunggu').length;
       const bd = document.getElementById('top-admin-badge');
       if (bd) { bd.textContent = pending; bd.classList.toggle('hidden', pending === 0); }
     }
@@ -1731,13 +1807,14 @@
         const res = await apiCall('getAdminData');
         if (silent && state.lastMutationAt > reqStartedAt) return false;
         if (res && res.ok) {
-          const newSurat = res.suratMasuk || [];
-          const newAduan = res.pengaduan || [];
+          const newSurat = (Array.isArray(res.suratMasuk) ? res.suratMasuk : []).map(normalizeSuratRecord);
+          const newAduan = Array.isArray(res.pengaduan) ? res.pengaduan : [];
+          const suratKey = x => String(x.id || x.kodeLacak || '');
           let newSuratCount = 0;
           let newAduanCount = 0;
-          if (state.knownSuratIds !== null) newSuratCount = newSurat.filter(x => !state.knownSuratIds.has(String(x.id))).length;
+          if (state.knownSuratIds !== null) newSuratCount = newSurat.filter(x => !state.knownSuratIds.has(suratKey(x))).length;
           if (state.knownAduanIds !== null) newAduanCount = newAduan.filter(x => !state.knownAduanIds.has(String(x.id))).length;
-          state.knownSuratIds = new Set(newSurat.map(x => String(x.id)));
+          state.knownSuratIds = new Set(newSurat.map(suratKey));
           state.knownAduanIds = new Set(newAduan.map(x => String(x.id)));
 
           state.adminLoggedIn = true;
@@ -1763,6 +1840,10 @@
             db.auditLog = res.auditLog || [];
             saveCache();
             if (silent && shouldDeferRender()) {
+              state.needsRender = true;
+              updateAdminBadges();
+              updateConnBadge();
+            } else if (shouldDeferRender()) {
               state.needsRender = true;
               updateAdminBadges();
               updateConnBadge();
@@ -2474,24 +2555,24 @@
     }
 
     function getFilteredSuratRows() {
-      const q = state.suratSearch.toLowerCase();
+      const q = state.suratSearch.trim().toLowerCase();
       return db.suratMasuk.filter(s =>
-        (state.suratFilter === 'Semua' || s.status === state.suratFilter) &&
-        (!q || String(s.namaPemohon).toLowerCase().includes(q) || String(s.kodeLacak).toLowerCase().includes(q) || String(s.jenisSurat).toLowerCase().includes(q))
+        (state.suratFilter === 'Semua' || String(s.status || '').trim().toLowerCase() === state.suratFilter.toLowerCase()) &&
+        (!q || String(s.namaPemohon || '').toLowerCase().includes(q) || String(s.kodeLacak || '').toLowerCase().includes(q) || String(s.jenisSurat || '').toLowerCase().includes(q) || String(s.nomorSurat || '').toLowerCase().includes(q))
       );
     }
 
     function renderSuratRowsHtml(rows) {
       return rows.map(s => `<tr>
-        <td><strong class="mono">${esc(s.kodeLacak)}</strong><div class="text-xs text-light">${esc(s.tanggalPengajuan)}</div></td>
+        <td><strong class="mono">${esc(s.kodeLacak || '-')}</strong><div class="text-xs text-light">${esc(s.tanggalPengajuan)}</div></td>
         <td><strong>${esc(s.namaPemohon)}</strong><div class="text-xs text-light">${esc(s.alamatDusun)}</div></td>
         <td>${esc(s.jenisSurat)}</td>
         <td><span class="badge ${statusBadge(s.status)}">${esc(s.status)}</span><div class="text-xs mono mt-1">${esc(s.nomorSurat || '-')}</div></td>
         <td style="white-space:nowrap;"><div class="flex flex-wrap gap-1">
-          <button type="button" class="btn btn-primary btn-xs" data-action="edit-surat" data-id="${esc(s.id)}">Proses</button>
-          <button type="button" class="btn btn-outline btn-xs" data-action="preview-surat" data-id="${esc(s.id)}">Cetak A4</button>
+          <button type="button" class="btn btn-primary btn-xs" data-action="edit-surat" data-id="${esc(s.id || '')}" data-kode="${esc(s.kodeLacak || '')}">Proses</button>
+          <button type="button" class="btn btn-outline btn-xs" data-action="preview-surat" data-id="${esc(s.id || '')}" data-kode="${esc(s.kodeLacak || '')}">Cetak A4</button>
           ${s.noWa ? `<a class="btn btn-soft btn-xs" target="_blank" rel="noopener" href="https://wa.me/${normWa(s.noWa)}?text=${encodeURIComponent('Halo ' + s.namaPemohon + ', status surat ' + s.kodeLacak + ' saat ini: ' + s.status + (s.nomorSurat ? ' (No: ' + s.nomorSurat + ')' : ''))}">WA</a>` : ''}
-          <button type="button" class="btn btn-danger btn-xs" data-action="delete-surat" data-id="${esc(s.id)}">✕</button>
+          <button type="button" class="btn btn-danger btn-xs" data-action="delete-surat" data-id="${esc(s.id || '')}" data-kode="${esc(s.kodeLacak || '')}">✕</button>
         </div></td>
       </tr>`).join('') || '<tr><td colspan="5" class="text-center text-muted">Tidak ada data surat.</td></tr>';
     }
@@ -2503,7 +2584,7 @@
           <h3 class="font-bold text-base" style="margin:0;">Surat Masuk (<span id="admin-surat-count">${rows.length}</span>)</h3>
           <div class="flex flex-wrap gap-2">
             <select id="admin-surat-filter" class="select" style="width:130px;padding:7px 10px;font-size:12px;">${['Semua','Menunggu','Diproses','Selesai','Ditolak'].map(st => `<option ${state.suratFilter === st ? 'selected' : ''}>${st}</option>`).join('')}</select>
-            <input id="admin-surat-search" class="input" style="width:190px;padding:7px 10px;font-size:12px;" placeholder="Cari nama/kode..." value="${esc(state.suratSearch)}" />
+            <input id="admin-surat-search" class="input" style="width:190px;padding:7px 10px;font-size:12px;" placeholder="Cari nama/kode/nomor..." value="${esc(state.suratSearch)}" />
           </div>
         </div>
         <div class="table-wrap"><table><thead><tr><th>Kode</th><th>Pemohon</th><th>Jenis Surat</th><th>Status / Nomor</th><th>Aksi</th></tr></thead><tbody id="admin-surat-tbody">
@@ -2798,8 +2879,8 @@
 
     function renderAdmin() {
       if (!state.adminLoggedIn) return renderAdminLogin();
-      const cntSurat = db.suratMasuk.filter(s => s.status === 'Menunggu').length;
-      const cntAduan = db.pengaduan.filter(a => a.status === 'Baru').length;
+      const cntSurat = db.suratMasuk.filter(s => String(s.status || '').trim().toLowerCase() === 'menunggu').length;
+      const cntAduan = db.pengaduan.filter(a => String(a.status || '').trim().toLowerCase() === 'baru').length;
       const tabs = [
         { id: 'surat', label: 'Surat Masuk', icon: ICONS.file, count: cntSurat },
         { id: 'pengaduan', label: 'Pengaduan', icon: ICONS.megaphone, count: cntAduan },
@@ -2855,36 +2936,51 @@
     /* =====================================================================
        11. MODAL PROSES SURAT, ADUAN, CRUD, LIGHTBOX & CETAK A4 RESMI
        ===================================================================== */
-    function openEditSuratModal(id) {
-      const s = db.suratMasuk.find(x => String(x.id) === String(id));
-      if (!s) return;
-      let extraObj = {};
-      try { extraObj = typeof s.dataTambahanJson === 'string' ? JSON.parse(s.dataTambahanJson || '{}') : (s.dataTambahanJson || {}); } catch (_) {}
-      const extraRows = Object.entries(extraObj).filter(([, v]) => v).map(([k, v]) => `<div class="text-xs"><strong>${esc(k)}:</strong> ${esc(v)}</div>`).join('');
+    function openEditSuratModal(id, kode) {
+      const s = findSurat(id, kode);
+      if (!s) {
+        toast('Data surat tidak ditemukan di daftar. Silakan klik "Sinkronkan Data".', 'warning');
+        return;
+      }
+      const extraObj = parseExtraObj(s.dataTambahanJson);
+      const extraRows = Object.entries(extraObj)
+        .filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== '')
+        .map(([k, v]) => `<div class="text-xs"><strong>${esc(k)}:</strong> ${esc(typeof v === 'object' ? JSON.stringify(v) : v)}</div>`)
+        .join('');
+      const curStatus = String(s.status || 'Menunggu').trim();
+      const rawNo = String(s.nomorSurat || '').trim();
+      const cleanNo = rawNo === '-' ? '' : rawNo;
+      const missingIdWarn = !s.id
+        ? `<div class="alert alert-warning mb-3" style="display:block;"><strong>Perhatian:</strong> Kolom <code class="mono">id</code> surat ini kosong di Google Sheets. Pemrosesan akan mencoba mencocokkan lewat kode lacak <strong class="mono">${esc(s.kodeLacak || '-')}</strong>.</div>`
+        : '';
 
       openModal(`<div class="modal-box">
         <div class="flex justify-between items-center mb-3">
-          <h3 class="font-extrabold text-lg" style="margin:0;">Proses Surat ${esc(s.kodeLacak)}</h3>
+          <h3 class="font-extrabold text-lg" style="margin:0;">Proses Surat ${esc(s.kodeLacak || s.id)}</h3>
           <button type="button" class="icon-btn" data-action="close-modal">✕</button>
         </div>
         <div class="card mb-4" style="padding:13px;background:var(--surface-2);">
-          <div class="text-sm"><strong>${esc(s.namaPemohon)}</strong> • NIK: <span class="mono">${esc(s.nik)}</span></div>
-          <div class="text-xs text-muted">${esc(s.jenisSurat)} • ${esc(s.alamatDusun)} • WA: ${esc(s.noWa)}</div>
-          <div class="text-xs mt-1"><strong>Keperluan:</strong> ${esc(s.keperluan)}</div>
+          <div class="text-sm"><strong>${esc(s.namaPemohon)}</strong> • NIK: <span class="mono">${esc(s.nik || '-')}</span></div>
+          <div class="text-xs text-muted">${esc(s.jenisSurat)} • ${esc(s.alamatDusun || '-')} • WA: ${esc(s.noWa || '-')}</div>
+          <div class="text-xs mt-1"><strong>Keperluan:</strong> ${esc(s.keperluan || '-')}</div>
           ${extraRows ? `<div class="mt-2" style="border-top:1px dashed var(--border);padding-top:6px;">${extraRows}</div>` : ''}
         </div>
+        ${missingIdWarn}
+        <div id="edit-surat-error" class="alert alert-danger mb-3 hidden" style="display:block;white-space:pre-line;"></div>
         <form id="form-edit-surat">
-          <input type="hidden" name="id" value="${esc(s.id)}" />
+          <input type="hidden" name="id" value="${esc(s.id || '')}" />
+          <input type="hidden" name="kodeLacak" value="${esc(s.kodeLacak || '')}" />
           <div class="grid-2">
             <div class="field"><label>Status</label>
-              <select class="select" name="status">${['Menunggu','Diproses','Selesai','Ditolak'].map(st => `<option ${s.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select>
+              <select class="select" name="status" id="edit-surat-status">${['Menunggu','Diproses','Selesai','Ditolak'].map(st => `<option value="${st}" ${curStatus.toLowerCase() === st.toLowerCase() ? 'selected' : ''}>${st}</option>`).join('')}</select>
             </div>
-            <div class="field"><label>Nomor Surat (kosong = otomatis server)</label><input class="input mono" name="nomorSurat" value="${esc(s.nomorSurat || '')}" placeholder="Otomatis saat Diproses/Selesai" /></div>
+            <div class="field"><label>Nomor Surat (kosong = otomatis server)</label><input class="input mono" name="nomorSurat" value="${esc(cleanNo)}" placeholder="Otomatis saat Diproses/Selesai" /></div>
           </div>
-          <div class="field"><label>Catatan Admin (tampil ke warga saat melacak)</label><textarea class="textarea" name="catatanAdmin">${esc(s.catatanAdmin || '')}</textarea></div>
-          <div class="flex justify-between gap-2" style="justify-content:flex-end;">
+          <div class="field"><label>Catatan Admin (tampil ke warga saat melacak)</label><textarea class="textarea" name="catatanAdmin" placeholder="Tambahkan catatan pengambilan atau alasan penolakan...">${esc(s.catatanAdmin || '')}</textarea></div>
+          <div class="flex flex-wrap justify-between gap-2" style="justify-content:flex-end;">
             <button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Batal</button>
-            <button type="submit" class="btn btn-primary btn-sm">Simpan Status</button>
+            <button type="submit" class="btn btn-primary btn-sm" data-then="save">${ICONS.check} Simpan Status</button>
+            <button type="submit" class="btn btn-gold btn-sm" data-then="preview">${ICONS.printer} Simpan &amp; Cetak A4</button>
           </div>
         </form>
       </div>`);
@@ -2924,10 +3020,13 @@
       const verifyBase = (window.location.href || '').split('#')[0];
       const verifyUrl = `${verifyBase}#verifikasi=${encodeURIComponent(s.kodeLacak || '')}`;
       const qrSvg = generateQrSvg(verifyUrl, 94);
-      let extraObj = {};
-      try { extraObj = typeof s.dataTambahanJson === 'string' ? JSON.parse(s.dataTambahanJson || '{}') : (s.dataTambahanJson || {}); } catch (_) {}
-      const extraTrs = Object.entries(extraObj).filter(([, v]) => v).map(([k, v]) => `<tr><td style="width:185px;">${esc(k)}</td><td style="width:12px;">:</td><td>${esc(v)}</td></tr>`).join('');
+      const extraObj = parseExtraObj(s.dataTambahanJson);
+      const extraTrs = Object.entries(extraObj)
+        .filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== '')
+        .map(([k, v]) => `<tr><td style="width:185px;">${esc(k)}</td><td style="width:12px;">:</td><td>${esc(typeof v === 'object' ? JSON.stringify(v) : v)}</td></tr>`)
+        .join('');
       const tglSurat = formatIndoDate(s.tanggalSelesai || s.tanggalPengajuan || new Date().toISOString().slice(0, 10));
+      const noTampil = s.nomorSurat && String(s.nomorSurat).trim() !== '-' ? s.nomorSurat : '......... / DRAF / ' + new Date().getFullYear();
 
       return `<div id="print-a4-target" class="a4-paper">
         <div class="a4-kop">
@@ -2941,7 +3040,7 @@
         </div>
         <div class="a4-title">
           <h2>${esc(s.jenisSurat || 'SURAT KETERANGAN')}</h2>
-          <div class="no">Nomor: ${esc(s.nomorSurat || '......... / DRAF / ' + new Date().getFullYear())}</div>
+          <div class="no">Nomor: ${esc(noTampil)}</div>
         </div>
         <p style="text-align:justify;text-indent:36px;">Yang bertanda tangan di bawah ini Kepala ${esc(p.namaDesa)}, Kecamatan ${esc(p.kecamatan)}, Kabupaten ${esc(p.kabupaten)}, Provinsi ${esc(p.provinsi || 'Nusa Tenggara Barat')}, dengan ini menerangkan dengan sebenarnya bahwa:</p>
         <table class="a4-tbl">
@@ -2971,15 +3070,18 @@
       </div>`;
     }
 
-    function openPreviewSuratModal(id) {
-      const s = db.suratMasuk.find(x => String(x.id) === String(id));
-      if (!s) return;
+    function openPreviewSuratModal(id, kode) {
+      const s = findSurat(id, kode);
+      if (!s) {
+        toast('Data surat tidak ditemukan. Coba klik "Sinkronkan Data".', 'warning');
+        return;
+      }
       openModal(`<div class="modal-box modal-wide">
         <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-          <h3 class="font-extrabold text-lg" style="margin:0;">Pratinjau Surat A4 — ${esc(s.kodeLacak)}</h3>
+          <h3 class="font-extrabold text-lg" style="margin:0;">Pratinjau Surat A4 — ${esc(s.kodeLacak || s.id)}</h3>
           <div class="flex flex-wrap gap-2">
             <button type="button" class="btn btn-primary btn-sm" data-action="print-a4">${ICONS.printer} Cetak A4 / PDF</button>
-            <button type="button" class="btn btn-gold btn-sm" data-action="download-a4" data-id="${esc(s.id)}">${ICONS.download} Unduh HTML Siap Cetak</button>
+            <button type="button" class="btn btn-gold btn-sm" data-action="download-a4" data-id="${esc(s.id || '')}" data-kode="${esc(s.kodeLacak || '')}">${ICONS.download} Unduh HTML Siap Cetak</button>
             <button type="button" class="icon-btn" data-action="close-modal">✕</button>
           </div>
         </div>
@@ -2987,9 +3089,12 @@
       </div>`);
     }
 
-    function downloadStandaloneSurat(id) {
-      const s = db.suratMasuk.find(x => String(x.id) === String(id));
-      if (!s) return;
+    function downloadStandaloneSurat(id, kode) {
+      const s = findSurat(id, kode);
+      if (!s) {
+        toast('Data surat tidak ditemukan untuk diunduh.', 'warning');
+        return;
+      }
       const body = buildSuratA4Html(s);
       const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Surat ${esc(s.kodeLacak)}</title>
       <style>
@@ -3244,9 +3349,15 @@
     /* =====================================================================
        13. EVENT DELEGATION (CLICK, CHANGE, INPUT, SUBMIT, KEYBOARD)
        ===================================================================== */
+    let modalMouseDownBackdrop = false;
+    document.addEventListener('mousedown', e => {
+      modalMouseDownBackdrop = Boolean(e.target && e.target.dataset && e.target.dataset.backdrop === '1');
+    });
+
     document.addEventListener('click', async e => {
       if (e.target && e.target.dataset && e.target.dataset.backdrop === '1') {
-        closeModal();
+        if (modalMouseDownBackdrop) closeModal();
+        modalMouseDownBackdrop = false;
         return;
       }
 
@@ -3321,14 +3432,18 @@
       else if (a === 'admin-tab') { state.adminTab = actEl.dataset.val; render(); }
       else if (a === 'sub-umkm') { state.adminSubUmkm = actEl.dataset.val; render(); }
       else if (a === 'sub-data') { state.adminSubData = actEl.dataset.val; render(); }
-      else if (a === 'edit-surat') openEditSuratModal(actEl.dataset.id);
-      else if (a === 'preview-surat') openPreviewSuratModal(actEl.dataset.id);
+      else if (a === 'edit-surat') openEditSuratModal(actEl.dataset.id, actEl.dataset.kode);
+      else if (a === 'preview-surat') openPreviewSuratModal(actEl.dataset.id, actEl.dataset.kode);
       else if (a === 'print-a4') { try { window.print(); } catch (_) { toast('Gunakan tombol Unduh HTML Siap Cetak jika print diblokir browser.', 'warning'); } }
-      else if (a === 'download-a4') downloadStandaloneSurat(actEl.dataset.id);
+      else if (a === 'download-a4') downloadStandaloneSurat(actEl.dataset.id, actEl.dataset.kode);
       else if (a === 'delete-surat') {
-        const id = actEl.dataset.id;
-        confirmModal('Hapus Permohonan Surat?', 'Data surat yang dihapus dari Google Sheets tidak dapat dikembalikan.', async () => {
-          const r = await saveToServer('deleteSurat', { id });
+        const target = findSurat(actEl.dataset.id, actEl.dataset.kode);
+        if (!target) {
+          toast('Data surat tidak ditemukan. Coba klik "Sinkronkan Data".', 'warning');
+          return;
+        }
+        confirmModal(`Hapus Permohonan Surat ${target.kodeLacak || ''}?`, 'Data surat yang dihapus dari Google Sheets tidak dapat dikembalikan.', async () => {
+          const r = await saveToServer('deleteSurat', { id: target.id || target.kodeLacak, kodeLacak: target.kodeLacak || '' });
           if (r && r.ok) { toast('Surat dihapus.'); await syncAdminData({ force: true }); }
         }, 'Hapus');
       }
@@ -3627,18 +3742,62 @@
         }
       }
       else if (f.id === 'form-edit-surat') {
-        const r = await saveToServer('updateSuratStatus', {
-          payload: {
-            id: fd.get('id'),
-            status: fd.get('status'),
-            nomorSurat: fd.get('nomorSurat'),
-            catatanAdmin: fd.get('catatanAdmin')
+        if (f.dataset.submitting === '1') return;
+        f.dataset.submitting = '1';
+        const errBox = document.getElementById('edit-surat-error');
+        if (errBox) { errBox.classList.add('hidden'); errBox.textContent = ''; }
+        const btns = Array.from(f.querySelectorAll('button'));
+        const activeBtn = (e.submitter && f.contains(e.submitter)) ? e.submitter : f.querySelector('button[data-then="save"]');
+        const thenAction = (activeBtn && activeBtn.dataset && activeBtn.dataset.then) || 'save';
+        const origHtml = activeBtn ? activeBtn.innerHTML : '';
+        btns.forEach(b => { b.disabled = true; });
+        if (activeBtn) activeBtn.innerHTML = '<span class="spinner"></span> Menyimpan...';
+
+        const idVal = String(fd.get('id') || '').trim();
+        const kodeVal = String(fd.get('kodeLacak') || '').trim();
+        const statusVal = String(fd.get('status') || 'Menunggu').trim();
+        const rawNo = String(fd.get('nomorSurat') || '').trim();
+        const cleanNo = rawNo === '-' ? '' : rawNo;
+        const catatanVal = String(fd.get('catatanAdmin') || '').trim();
+
+        const payload = {
+          id: idVal,
+          kodeLacak: kodeVal,
+          status: statusVal,
+          nomorSurat: cleanNo,
+          catatanAdmin: catatanVal
+        };
+        try {
+          const r = await saveToServer('updateSuratStatus', Object.assign({ payload }, payload));
+          if (r && r.ok) {
+            const patch = (r.record && typeof r.record === 'object')
+              ? r.record
+              : {
+                  status: statusVal,
+                  nomorSurat: cleanNo,
+                  catatanAdmin: catatanVal,
+                  tanggalSelesai: statusVal === 'Selesai' ? new Date().toISOString().slice(0, 10) : ''
+                };
+            const updated = applyLocalSuratUpdate(idVal, kodeVal, patch);
+            const finalNo = (updated && updated.nomorSurat) || (r.record && r.record.nomorSurat) || cleanNo;
+            closeModal();
+            render();
+            toast('Status surat diperbarui ke "' + statusVal + '".' + (finalNo ? ' No: ' + finalNo : ''), 'success');
+            if (thenAction === 'preview') {
+              openPreviewSuratModal((updated && updated.id) || idVal, (updated && updated.kodeLacak) || kodeVal);
+            }
+            await syncAdminData({ force: true });
+          } else if (!(r && r.code === 'UNAUTHORIZED')) {
+            const msg = (r && r.error) || 'Server menolak pembaruan status surat.';
+            if (errBox) {
+              errBox.textContent = 'Gagal memproses surat (' + (kodeVal || idVal || 'tanpa ID') + '): ' + msg + (idVal ? '' : '\nPastikan kolom id di tab SuratMasuk Google Sheets terisi.');
+              errBox.classList.remove('hidden');
+            }
           }
-        });
-        if (r && r.ok) {
-          closeModal();
-          toast('Status surat diperbarui.' + (r.record && r.record.nomorSurat ? ' No: ' + r.record.nomorSurat : ''));
-          await syncAdminData({ force: true });
+        } finally {
+          f.dataset.submitting = '0';
+          btns.forEach(b => { b.disabled = false; });
+          if (activeBtn) activeBtn.innerHTML = origHtml;
         }
       }
       else if (f.id === 'form-edit-aduan') {
