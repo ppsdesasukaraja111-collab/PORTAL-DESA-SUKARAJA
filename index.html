@@ -226,7 +226,7 @@
     .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .icon-btn {
       width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); cursor: pointer;
+      background: var(--surface); color: var(--text); cursor: pointer; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center;
       transition: all 0.18s ease;
     }
@@ -448,7 +448,7 @@
     .tab-btn.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
 
     /* Forms */
-    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; min-width: 0; }
     .field label { font-size: 12.5px; font-weight: 700; color: var(--text); }
     .input, .select, .textarea {
       width: 100%; border: 1px solid var(--border-strong); border-radius: 12px;
@@ -1840,7 +1840,7 @@
         body.token = state.adminToken;
       }
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs || 25000);
+      const timer = setTimeout(() => controller.abort(), timeoutMs || 35000);
       try {
         const res = await fetch(url, {
           method: 'POST',
@@ -1857,7 +1857,10 @@
         if (action !== 'loginAdmin' && data && data.ok === false && data.code === 'UNAUTHORIZED') {
           state.adminToken = '';
           state.adminLoggedIn = false;
+          state.loginError = (data && data.error) || 'Sesi admin telah berakhir atau direset. Silakan login kembali.';
+          state.needsRender = false;
           safeStorage.remove(KEYS.TOKEN);
+          closeModal();
           toast('Sesi admin berakhir. Silakan login kembali.', 'warning');
           if (state.page === 'admin') render();
         }
@@ -2619,6 +2622,8 @@
        11. PANEL ADMIN (CONTROL TOWER)
        ===================================================================== */
     function renderAdminLogin() {
+      const savedUrl = (safeStorage.get(KEYS.GAS_URL) || '').trim();
+      const hasCustomUrl = Boolean(savedUrl && savedUrl !== DEFAULT_GAS_URL);
       return `<section class="section">
         <div class="container" style="max-width:460px;">
           <div class="card">
@@ -2630,17 +2635,21 @@
             ${state.loginError ? `<div class="alert alert-danger mb-4" style="display:block;">${esc(state.loginError)}</div>` : ''}
             <form id="form-admin-login">
               <div class="field">
-                <label>PIN Admin</label>
+                <label for="admin-pin-input">PIN Admin</label>
                 <div class="flex gap-2">
-                  <input class="input mono" name="pin" type="${state.showPin ? 'text' : 'password'}" required placeholder="Masukkan PIN Admin" autocomplete="current-password" />
-                  <button type="button" class="icon-btn" data-action="toggle-show-pin" style="flex-shrink:0;" aria-label="Tampilkan PIN">${state.showPin ? ICONS.eyeOff : ICONS.eye}</button>
+                  <input class="input" id="admin-pin-input" name="pin" type="${state.showPin ? 'text' : 'password'}" required placeholder="Masukkan PIN Admin..." autocomplete="current-password" style="flex:1;min-width:0;" />
+                  <button type="button" class="icon-btn" id="toggle-pin-btn" data-action="toggle-show-pin" title="${state.showPin ? 'Sembunyikan PIN' : 'Lihat PIN'}" aria-label="${state.showPin ? 'Sembunyikan PIN' : 'Lihat PIN'}">${state.showPin ? ICONS.eyeOff : ICONS.eye}</button>
                 </div>
               </div>
-              <details class="mb-4 text-xs text-muted">
+              <details class="mb-4 text-xs text-muted" ${hasCustomUrl ? 'open' : ''}>
                 <summary style="cursor:pointer;font-weight:700;">Pengaturan Lanjutan (URL Apps Script)</summary>
                 <div class="field mt-2 mb-0">
-                  <label>URL Web App /exec</label>
-                  <input class="input mono text-xs" name="gasUrl" value="${esc(getActiveGasUrl())}" />
+                  <label for="login-gas-url">URL Web App /exec</label>
+                  <input class="input mono text-xs" id="login-gas-url" name="gasUrl" value="${esc(getActiveGasUrl())}" />
+                  ${hasCustomUrl ? `<div class="alert alert-warning mt-2" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;">
+                    <span>Browser ini menyimpan URL berbeda dari default terbaru.</span>
+                    <button type="button" class="btn btn-soft btn-xs" data-action="reset-gas-url">Pakai Default</button>
+                  </div>` : ''}
                 </div>
               </details>
               <button type="submit" class="btn btn-primary w-full">${ICONS.shield} Masuk Panel Admin</button>
@@ -2868,7 +2877,7 @@
           <img src="${esc(imgSrc(val, fb))}" alt="${esc(label)}" data-fb="${fb}" />
         </div>
         <div class="flex gap-2">
-          <input class="input text-xs" name="${key}" id="input-${key}" value="${esc(val)}" data-url-preview="preview-${key}" data-fb="${fb}" placeholder="https://... atau upload →" style="flex:1;" />
+          <input class="input text-xs" name="${key}" id="input-${key}" value="${esc(val)}" data-url-preview="preview-${key}" data-fb="${fb}" placeholder="https://... atau upload →" style="flex:1;min-width:0;" />
           <label class="btn btn-soft btn-xs" style="cursor:pointer;">Upload
             <input type="file" accept="image/*" class="hidden" data-upload-target="input-${key}" data-upload-preview="preview-${key}" data-upload-folder="${subFolder}" data-upload-png="${isPngChecker ? '1' : '0'}" data-upload-fb="${fb}" />
           </label>
@@ -2939,6 +2948,7 @@
             </div>
             <div class="flex flex-wrap gap-2 mb-3">
               <button type="button" class="btn btn-primary btn-xs" data-action="save-gas-url">Simpan URL</button>
+              <button type="button" class="btn btn-outline btn-xs" data-action="reset-gas-url">Pakai Default</button>
               <button type="button" class="btn btn-outline btn-xs" data-action="test-gas-url">Test Ping Server</button>
               <button type="button" class="btn btn-soft btn-xs" data-action="toggle-auto-sync">Auto-Sync: ${state.autoSyncEnabled ? 'ON' : 'OFF'}</button>
             </div>
@@ -3085,7 +3095,8 @@
           ${extraRows ? `<div class="mt-2" style="border-top:1px dashed var(--border);padding-top:6px;">${extraRows}</div>` : ''}
         </div>
         ${missingIdWarn}
-        <div id="edit-surat-error" class="alert alert-danger mb-3 hidden" style="display:block;white-space:pre-line;"></div>
+        ${state.connStatus === 'offline' ? '<div class="alert alert-warning mb-3" style="display:block;"><strong>Peringatan Koneksi:</strong> Status saat ini offline/demo. Perubahan mungkin gagal disimpan ke Google Sheets hingga koneksi kembali online.</div>' : ''}
+        <div id="edit-surat-error" role="alert" class="alert alert-danger mb-3 hidden" style="white-space:pre-line;"></div>
         <form id="form-edit-surat">
           <input type="hidden" name="id" value="${esc(s.id || '')}" />
           <input type="hidden" name="kodeLacak" value="${esc(s.kodeLacak || '')}" />
@@ -3274,7 +3285,7 @@
             <label>${esc(fl.label)}</label>
             <div class="media-cover-preview mb-2" id="crud-prev-${fl.name}"><img src="${esc(imgSrc(val, fb))}" data-fb="${fb}" /></div>
             <div class="flex gap-2">
-              <input class="input text-xs" name="${fl.name}" id="crud-in-${fl.name}" value="${esc(val)}" data-url-preview="crud-prev-${fl.name}" data-fb="${fb}" placeholder="https://... atau upload →" style="flex:1;" />
+              <input class="input text-xs" name="${fl.name}" id="crud-in-${fl.name}" value="${esc(val)}" data-url-preview="crud-prev-${fl.name}" data-fb="${fb}" placeholder="https://... atau upload →" style="flex:1;min-width:0;" />
               <label class="btn btn-soft btn-xs" style="cursor:pointer;">Upload
                 <input type="file" accept="image/*" class="hidden" data-upload-target="crud-in-${fl.name}" data-upload-preview="crud-prev-${fl.name}" data-upload-folder="${fl.subFolder || 'umum'}" data-upload-png="0" data-upload-fb="${fb}" />
               </label>
@@ -3516,7 +3527,19 @@
         try { await navigator.clipboard.writeText(txt); toast('Disalin: ' + txt, 'success'); }
         catch (_) { toast('Kode: ' + txt, 'info'); }
       }
-      else if (act === 'toggle-show-pin') { state.showPin = !state.showPin; render(); }
+      else if (act === 'toggle-show-pin') {
+        state.showPin = !state.showPin;
+        const inp = document.getElementById('admin-pin-input');
+        if (inp) {
+          inp.type = state.showPin ? 'text' : 'password';
+          actEl.innerHTML = state.showPin ? ICONS.eyeOff : ICONS.eye;
+          actEl.title = state.showPin ? 'Sembunyikan PIN' : 'Lihat PIN';
+          actEl.setAttribute('aria-label', actEl.title);
+          inp.focus();
+        } else {
+          render();
+        }
+      }
       else if (act === 'set-admin-tab') { state.adminTab = actEl.dataset.val; render(); }
       else if (act === 'set-admin-sub-umkm') { state.adminSubUmkm = actEl.dataset.val; render(); }
       else if (act === 'set-admin-sub-data') { state.adminSubData = actEl.dataset.val; render(); }
@@ -3595,10 +3618,19 @@
           toast('URL harus diawali https://script.google.com/...', 'warning');
           return;
         }
-        if (val) safeStorage.set(KEYS.GAS_URL, val);
+        if (val && val !== DEFAULT_GAS_URL) safeStorage.set(KEYS.GAS_URL, val);
         else safeStorage.remove(KEYS.GAS_URL);
         toast('URL Web App disimpan. Menguji koneksi...', 'info');
         await syncPublicData({ force: true });
+      }
+      else if (act === 'reset-gas-url') {
+        safeStorage.remove(KEYS.GAS_URL);
+        state.loginError = '';
+        const inp = document.getElementById('login-gas-url') || document.getElementById('input-gas-url');
+        if (inp) inp.value = DEFAULT_GAS_URL;
+        toast('URL dikembalikan ke default terbaru.', 'success');
+        await syncPublicData({ force: true });
+        render();
       }
       else if (act === 'test-gas-url') {
         try {
@@ -3793,8 +3825,17 @@
       }
       else if (f.id === 'form-admin-login') {
         const pin = String(fd.get('pin') || '').trim();
-        const manualUrl = fd.get('gasUrl');
-        if (manualUrl) safeStorage.set(KEYS.GAS_URL, String(manualUrl).trim());
+        const manualUrl = String(fd.get('gasUrl') || '').trim();
+        if (manualUrl && manualUrl !== DEFAULT_GAS_URL) {
+          if (!/^https:\/\/script\.google\.com\//i.test(manualUrl)) {
+            state.loginError = 'URL Web App harus diawali https://script.google.com/...';
+            render();
+            return;
+          }
+          safeStorage.set(KEYS.GAS_URL, manualUrl);
+        } else {
+          safeStorage.remove(KEYS.GAS_URL);
+        }
         const btn = f.querySelector('button[type="submit"]');
         if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Memverifikasi...'; }
         if (document.activeElement && typeof document.activeElement.blur === 'function') {
@@ -3883,11 +3924,14 @@
               openPreviewSuratModal(finalId, finalKode);
             }
             await syncAdminData({ force: true });
-          } else if (!(r && r.code === 'UNAUTHORIZED')) {
+          } else if (r && r.code === 'UNAUTHORIZED') {
+            return;
+          } else {
             const msg = (r && r.error) || 'Server menolak pembaruan status surat.';
             if (errBox) {
               errBox.textContent = 'Gagal memproses surat (' + (kodeVal || idVal || 'tanpa ID') + '): ' + msg + (idVal ? '' : '\nPastikan kolom id di tab SuratMasuk Google Sheets terisi.');
               errBox.classList.remove('hidden');
+              errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
           }
         } catch (err) {
@@ -3896,6 +3940,7 @@
           if (errBox) {
             errBox.textContent = 'Kesalahan aplikasi: ' + msg;
             errBox.classList.remove('hidden');
+            errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         } finally {
           f.dataset.submitting = '0';
