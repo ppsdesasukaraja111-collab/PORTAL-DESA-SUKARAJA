@@ -3889,6 +3889,15 @@
           : f.querySelector(`button[data-then="${state.lastEditSuratAction || 'save'}"]`) || f.querySelector('button[data-then="save"]');
         const thenAction = (activeBtn && activeBtn.dataset && activeBtn.dataset.then) || state.lastEditSuratAction || 'save';
         state.lastEditSuratAction = 'save';
+        if (!state.adminToken || !state.adminLoggedIn) {
+          f.dataset.submitting = '0';
+          toast('Sesi admin belum aktif. Silakan login ulang.', 'warning');
+          closeModal();
+          state.page = 'admin';
+          state.adminLoggedIn = false;
+          render();
+          return;
+        }
         const origHtml = activeBtn ? activeBtn.innerHTML : '';
         btns.forEach(b => { b.disabled = true; });
         if (activeBtn) activeBtn.innerHTML = '<span class="spinner"></span> Menyimpan...';
