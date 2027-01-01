@@ -1950,7 +1950,120 @@
       if (state.adminToken && state.page === 'admin') syncAdminData({ silent: true });
       scheduleAutoSync();
     }
+    <script>
+(function patchSuratMasukFix() {
+  if (typeof normalizeSuratStatusClient !== 'function' || typeof findSurat !== 'function') return;
 
+  const origNormalizeRecord = typeof normalizeSuratRecord === 'function' ? normalizeSuratRecord : (r => r);
+  window.normalizeSuratRecord = function (r) {
+    const base = origNormalizeRecord(r);
+    if (!base || typeof base !== 'object') return base;
+    const rawRow = Number(base._row || base.rowNumber || base.row_number || 0);
+    base._row = rawRow > 1 ? rawRow : 0;
+    base.status = normalizeSuratStatusClient(base.status);
+    return base;
+  };
+
+  const origApplyUpdate = typeof applyLocalSuratUpdate === 'function' ? applyLocalSuratUpdate : null;
+  window.applyLocalSuratUpdate = function (id, kode, patch, rowNum) {
+    if (origApplyUpdate) {
+      const hit = origApplyUpdate(id, kode, patch, rowNum);
+      if (hit) return hit;
+    }
+    const rNum = Number(rowNum) || 0;
+    if (rNum >= 2 && Array.isArray(db.suratMasuk)) {
+      const idx = db.suratMasuk.findIndex(s => Number(s._row || 0) === rNum);
+      if (idx >= 0) {
+        db.suratMasuk[idx] = normalizeSuratRecord(Object.assign({}, db.suratMasuk[idx], patch));
+        return db.suratMasuk[idx];
+      }
+    }
+    return null;
+  };
+
+  // Pastikan form-edit-surat mengirim payload konsisten & tidak menutup modal saat error
+  document.addEventListener('submit', async function (e) {
+    const f = e.target;
+    if (!f || f.id !== 'form-edit-surat') return;
+    if (f.dataset.patchedHandled === '1') return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    if (f.dataset.submitting === '1') return;
+    f.dataset.submitting = '1';
+
+    const errBox = document.getElementById('edit-surat-error');
+    if (errBox) { errBox.classList.add('hidden'); errBox.textContent = ''; }
+
+    const fd = new FormData(f);
+    const idVal = String(fd.get('id') || '').trim();
+    const kodeVal = String(fd.get('kodeLacak') || '').trim();
+    const rowVal = Number(fd.get('rowNumber') || 0);
+    const statusVal = normalizeSuratStatusClient(fd.get('status') || 'Menunggu');
+    const rawNo = String(fd.get('nomorSurat') || '').trim();
+    const cleanNo = rawNo === '-' ? '' : rawNo;
+    const catatanVal = String(fd.get('catatanAdmin') || '').trim();
+
+    const activeBtn = (e.submitter && f.contains(e.submitter))
+      ? e.submitter
+      : f.querySelector('button[data-then="save"]');
+    const thenAction = (activeBtn && activeBtn.dataset && activeBtn.dataset.then) || 'save';
+    const btns = Array.from(f.querySelectorAll('button'));
+    btns.forEach(b => { b.disabled = true; });
+    const origHtml = activeBtn ? activeBtn.innerHTML : '';
+    if (activeBtn) activeBtn.innerHTML = '<span class="spinner"></span> Menyimpan...';
+
+    const payload = {
+      id: idVal,
+      kodeLacak: kodeVal,
+      rowNumber: rowVal > 1 ? rowVal : 0,
+      status: statusVal,
+      nomorSurat: cleanNo,
+      catatanAdmin: catatanVal
+    };
+
+    try {
+      const r = await saveToServer('updateSuratStatus', Object.assign({ payload }, payload));
+      if (r && r.ok) {
+        const srv = (r.record && typeof r.record === 'object') ? r.record : ((r.data && typeof r.data === 'object') ? r.data : {});
+        const finalStatus = normalizeSuratStatusClient(srv.status || r.status || statusVal);
+        const finalNo = srv.nomorSurat !== undefined ? srv.nomorSurat : (r.nomorSurat !== undefined ? r.nomorSurat : cleanNo);
+        const finalCatatan = srv.catatanAdmin !== undefined ? srv.catatanAdmin : (r.catatanAdmin !== undefined ? r.catatanAdmin : catatanVal);
+        const updated = applyLocalSuratUpdate(idVal, kodeVal, Object.assign({}, srv, {
+          status: finalStatus,
+          nomorSurat: finalNo,
+          catatanAdmin: finalCatatan
+        }), rowVal);
+
+        const finalId = (updated && updated.id) || srv.id || r.id || idVal;
+        const finalKode = (updated && updated.kodeLacak) || srv.kodeLacak || r.kodeLacak || kodeVal;
+
+        closeModal();
+        render();
+        toast(`Status surat diperbarui ke "${finalStatus}".`, 'success');
+        if (thenAction === 'preview' && typeof openPreviewSuratModal === 'function') {
+          openPreviewSuratModal(finalId, finalKode);
+        }
+        if (typeof syncAdminData === 'function') {
+          await syncAdminData({ force: true });
+        }
+      } else if (r && r.code !== 'UNAUTHORIZED' && errBox) {
+        errBox.textContent = (r && r.error) || 'Gagal memperbarui status surat.';
+        errBox.classList.remove('hidden');
+      }
+    } catch (err) {
+      if (errBox) {
+        errBox.textContent = 'Kesalahan: ' + (err && err.message ? err.message : err);
+        errBox.classList.remove('hidden');
+      }
+    } finally {
+      f.dataset.submitting = '0';
+      btns.forEach(b => { b.disabled = false; });
+      if (activeBtn) activeBtn.innerHTML = origHtml;
+    }
+  }, true);
+})();
+</script>
     init();
   })();
   </script>
