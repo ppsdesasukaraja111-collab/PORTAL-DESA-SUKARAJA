@@ -734,7 +734,9 @@
           tagline: 'Pelayanan Cepat, Transparan & Modern dari Genggaman Anda',
           sambutanKades: 'Selamat datang di Portal Resmi Desa Sukaraja. Bersama kita wujudkan tata kelola desa yang bersih, terbuka, dan melayani.',
           visi: 'Terwujudnya Desa Sukaraja yang Maju, Mandiri, Sejahtera, dan Transparan Berbasis Pelayanan Digital.',
-          misi: '1. Meningkatkan kualitas pelayanan publik berbasis digital.\n2. Mendorong transparansi anggaran dan pembangunan desa.\n3. Menggerakkan ekonomi kerakyatan melalui UMKM & BUMDes.',
+          misi: '1. Meningkatkan kualitas pelayanan publik berbasis digital.
+2. Mendorong transparansi anggaran dan pembangunan desa.
+3. Menggerakkan ekonomi kerakyatan melalui UMKM & BUMDes.',
           logoUrl: '', heroBannerUrl: '', fotoKadesUrl: '', fotoSekdesUrl: '', stempelUrl: '', ttdKadesUrl: ''
         },
         suratMasuk: [], pengaduan: [],
@@ -1274,7 +1276,7 @@
       }, 30000);
     }
 
-    /* GRAFIK & HALAMAN PUBLIK (identik dengan versi asli) */
+    /* GRAFIK & HALAMAN PUBLIK */
     function renderDonutSvg(items) {
       const colors = ['#065F46', '#D99B26', '#0284C7', '#EA580C', '#7C3AED', '#10B981'];
       const total = items.reduce((s, x) => s + (Number(x.jumlah) || 0), 0);
@@ -1550,25 +1552,57 @@
       const themes = [{ id: 'emerald', label: 'Emerald', c: '#065F46' }, { id: 'royal', label: 'Royal', c: '#1E3A8A' }, { id: 'terracotta', label: 'Terracotta', c: '#9A3412' }, { id: 'obsidian', label: 'Obsidian', c: '#0F766E' }];
       return `<div class="flex flex-col gap-5">
         <form id="form-settings" class="card">
-          <div class="flex justify-between items-center mb-4"><h3 class="font-extrabold text-base" style="margin:0;">Identitas Desa, Tema &amp; Media</h3><button type="submit" class="btn btn-primary btn-sm">${ICONS.check} Simpan</button></div>
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="font-extrabold text-base" style="margin:0;">Identitas Desa, Profil, Tema &amp; Media</h3>
+            <button type="submit" class="btn btn-primary btn-sm">${ICONS.check} Simpan Pengaturan</button>
+          </div>
           <div class="grid-2">
             <div class="field"><label>Nama Desa</label><input class="input" name="namaDesa" value="${esc(cfg.namaDesa || '')}" /></div>
-            <div class="field"><label>Nama Kepala Desa</label><input class="input" name="namaKades" value="${esc(cfg.namaKades || '')}" /></div>
-            <div class="field"><label>Format Nomor Surat</label><input class="input mono" name="formatNomorSurat" value="${esc(cfg.formatNomorSurat || '{SEQ}/DS-SRJ/{ROMAN}/{YEAR}')}" /></div>
+            <div class="field"><label>Kecamatan</label><input class="input" name="kecamatan" value="${esc(cfg.kecamatan || '')}" /></div>
+            <div class="field"><label>Kabupaten</label><input class="input" name="kabupaten" value="${esc(cfg.kabupaten || '')}" /></div>
+            <div class="field"><label>Provinsi</label><input class="input" name="provinsi" value="${esc(cfg.provinsi || '')}" /></div>
+            <div class="field"><label>Kode Pos</label><input class="input mono" name="kodePos" value="${esc(cfg.kodePos || '')}" /></div>
+            <div class="field"><label>Email Desa</label><input class="input" type="email" name="emailDesa" value="${esc(cfg.emailDesa || '')}" /></div>
             <div class="field"><label>WA Admin</label><input class="input" name="waAdmin" value="${esc(cfg.waAdmin || '')}" /></div>
+            <div class="field"><label>Jam Layanan</label><input class="input" name="jamLayanan" value="${esc(cfg.jamLayanan || '')}" /></div>
+            <div class="field"><label>Nama Kepala Desa</label><input class="input" name="namaKades" value="${esc(cfg.namaKades || '')}" /></div>
+            <div class="field"><label>Nama Sekretaris Desa</label><input class="input" name="namaSekdes" value="${esc(cfg.namaSekdes || '')}" /></div>
+            <div class="field"><label>Format Nomor Surat</label><input class="input mono" name="formatNomorSurat" value="${esc(cfg.formatNomorSurat || '{SEQ}/DS-SRJ/{ROMAN}/{YEAR}')}" /></div>
+            <div class="field"><label>Mode Gelap Default</label><select class="select" name="darkModeDefault"><option value="false" ${!toBool(cfg.darkModeDefault, false) ? 'selected' : ''}>Terang (Light)</option><option value="true" ${toBool(cfg.darkModeDefault, false) ? 'selected' : ''}>Gelap (Dark)</option></select></div>
           </div>
-          <input type="hidden" name="temaDefault" id="input-temaDefault" value="${esc(cfg.temaDefault || 'emerald')}" />
-          <div class="swatch-grid mb-3">${themes.map(t => `<button type="button" class="swatch-btn ${(cfg.temaDefault || 'emerald') === t.id ? 'active' : ''}" data-action="set-theme-preset" data-theme="${t.id}"><div class="swatch-dot" style="background:${t.c};"></div>${t.label}</button>`).join('')}</div>
-          <div class="grid-3">${mediaFieldHtml('logoUrl', 'Logo Desa', 'identitas', true)}${mediaFieldHtml('stempelUrl', 'Stempel Desa', 'identitas', true)}${mediaFieldHtml('ttdKadesUrl', 'TTD Kades', 'identitas', true)}</div>
+          <div class="field"><label>Alamat Kantor Desa</label><input class="input" name="alamatKantor" value="${esc(cfg.alamatKantor || '')}" /></div>
+          <div class="field"><label>Tagline Portal</label><input class="input" name="tagline" value="${esc(cfg.tagline || '')}" /></div>
+          <div class="field"><label>Sambutan Kepala Desa</label><textarea class="textarea" name="sambutanKades">${esc(cfg.sambutanKades || '')}</textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Visi Desa</label><textarea class="textarea" name="visi">${esc(cfg.visi || '')}</textarea></div>
+            <div class="field"><label>Misi Desa (pisahkan baris)</label><textarea class="textarea" name="misi">${esc(cfg.misi || '')}</textarea></div>
+          </div>
+          <div class="mb-3"><label class="text-xs font-bold block mb-2">Tema Warna Utama</label>
+            <input type="hidden" name="temaDefault" id="input-temaDefault" value="${esc(cfg.temaDefault || 'emerald')}" />
+            <div class="swatch-grid">${themes.map(t => `<button type="button" class="swatch-btn ${(cfg.temaDefault || 'emerald') === t.id ? 'active' : ''}" data-action="set-theme-preset" data-theme="${t.id}"><div class="swatch-dot" style="background:${t.c};"></div>${t.label}</button>`).join('')}</div>
+          </div>
+          <div class="grid-3 mt-4">
+            ${mediaFieldHtml('logoUrl', 'Logo Desa', 'identitas', true)}
+            ${mediaFieldHtml('stempelUrl', 'Stempel Desa', 'identitas', true)}
+            ${mediaFieldHtml('ttdKadesUrl', 'TTD Kades', 'identitas', true)}
+            ${mediaFieldHtml('fotoKadesUrl', 'Foto Kepala Desa', 'identitas', false)}
+            ${mediaFieldHtml('fotoSekdesUrl', 'Foto Sekretaris Desa', 'identitas', false)}
+            ${mediaFieldHtml('heroBannerUrl', 'Banner Hero Beranda', 'identitas', false)}
+          </div>
         </form>
         <div class="card">
-          <h3 class="font-extrabold text-base mb-3" style="margin:0;">Koneksi Cloud &amp; Export</h3>
+          <h3 class="font-extrabold text-base mb-3" style="margin:0;">Koneksi Cloud, Auto-Sync &amp; Export CSV</h3>
           <div class="field"><label>URL Web App /exec</label><input class="input mono text-xs" id="input-gas-url" value="${esc(getActiveGasUrl())}" /></div>
-          <div class="flex flex-wrap gap-2">
+          <div class="flex flex-wrap gap-2 mb-3">
             <button type="button" class="btn btn-primary btn-xs" data-action="save-gas-url">Simpan URL</button>
             <button type="button" class="btn btn-outline btn-xs" data-action="reset-gas-url">Pakai Default</button>
             <button type="button" class="btn btn-outline btn-xs" data-action="test-gas-url">Test Ping</button>
+            <button type="button" class="btn btn-soft btn-xs" data-action="toggle-auto-sync">${state.autoSyncEnabled ? 'Auto-Sync: AKTIF' : 'Auto-Sync: NONAKTIF'}</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
             <button type="button" class="btn btn-outline btn-xs" data-action="export-csv" data-sheet="SuratMasuk">${ICONS.download} CSV Surat</button>
+            <button type="button" class="btn btn-outline btn-xs" data-action="export-csv" data-sheet="Pengaduan">${ICONS.download} CSV Pengaduan</button>
+            <button type="button" class="btn btn-outline btn-xs" data-action="export-csv" data-sheet="APBDes">${ICONS.download} CSV APBDes</button>
           </div>
         </div>
       </div>`;
@@ -1771,6 +1805,7 @@
       else if (act === 'confirm-ok') { const fn = pendingConfirmCallback; pendingConfirmCallback = null; closeModal(); if (typeof fn === 'function') await fn(); }
       else if (act === 'toggle-mode') { state.localDarkOverride = !isDarkMode(); safeStorage.set(KEYS.DARK_OVERRIDE, String(state.localDarkOverride)); applyThemeAndChrome(); }
       else if (act === 'toggle-menu') { state.menuOpen = !state.menuOpen; applyThemeAndChrome(); }
+      else if (act === 'toggle-auto-sync') { state.autoSyncEnabled = !state.autoSyncEnabled; safeStorage.set(KEYS.AUTO_SYNC, String(state.autoSyncEnabled)); scheduleAutoSync(); render(); }
       else if (act === 'retry-sync' || act === 'sync-now') { toast('Menyinkronkan data...', 'info'); await syncPublicData({ force: true }); if (state.adminLoggedIn) await syncAdminData({ force: true }); }
       else if (act === 'hero-track') { const inp = document.getElementById('hero-track-input'); const kode = inp ? inp.value.trim() : ''; state.page = 'surat'; state.suratTab = 'lacak'; render(); if (kode) await runTrackSurat(kode); }
       else if (act === 'set-surat-tab') { state.suratTab = actEl.dataset.val; render(); }
@@ -1950,119 +1985,9 @@
       if (state.adminToken && state.page === 'admin') syncAdminData({ silent: true });
       scheduleAutoSync();
     }
-    <script>
-(function patchSuratMasukFix() {
-  if (typeof normalizeSuratStatusClient !== 'function' || typeof findSurat !== 'function') return;
 
-  const origNormalizeRecord = typeof normalizeSuratRecord === 'function' ? normalizeSuratRecord : (r => r);
-  window.normalizeSuratRecord = function (r) {
-    const base = origNormalizeRecord(r);
-    if (!base || typeof base !== 'object') return base;
-    const rawRow = Number(base._row || base.rowNumber || base.row_number || 0);
-    base._row = rawRow > 1 ? rawRow : 0;
-    base.status = normalizeSuratStatusClient(base.status);
-    return base;
-  };
-
-  const origApplyUpdate = typeof applyLocalSuratUpdate === 'function' ? applyLocalSuratUpdate : null;
-  window.applyLocalSuratUpdate = function (id, kode, patch, rowNum) {
-    if (origApplyUpdate) {
-      const hit = origApplyUpdate(id, kode, patch, rowNum);
-      if (hit) return hit;
-    }
-    const rNum = Number(rowNum) || 0;
-    if (rNum >= 2 && Array.isArray(db.suratMasuk)) {
-      const idx = db.suratMasuk.findIndex(s => Number(s._row || 0) === rNum);
-      if (idx >= 0) {
-        db.suratMasuk[idx] = normalizeSuratRecord(Object.assign({}, db.suratMasuk[idx], patch));
-        return db.suratMasuk[idx];
-      }
-    }
-    return null;
-  };
-
-  // Pastikan form-edit-surat mengirim payload konsisten & tidak menutup modal saat error
-  document.addEventListener('submit', async function (e) {
-    const f = e.target;
-    if (!f || f.id !== 'form-edit-surat') return;
-    if (f.dataset.patchedHandled === '1') return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
-    if (f.dataset.submitting === '1') return;
-    f.dataset.submitting = '1';
-
-    const errBox = document.getElementById('edit-surat-error');
-    if (errBox) { errBox.classList.add('hidden'); errBox.textContent = ''; }
-
-    const fd = new FormData(f);
-    const idVal = String(fd.get('id') || '').trim();
-    const kodeVal = String(fd.get('kodeLacak') || '').trim();
-    const rowVal = Number(fd.get('rowNumber') || 0);
-    const statusVal = normalizeSuratStatusClient(fd.get('status') || 'Menunggu');
-    const rawNo = String(fd.get('nomorSurat') || '').trim();
-    const cleanNo = rawNo === '-' ? '' : rawNo;
-    const catatanVal = String(fd.get('catatanAdmin') || '').trim();
-
-    const activeBtn = (e.submitter && f.contains(e.submitter))
-      ? e.submitter
-      : f.querySelector('button[data-then="save"]');
-    const thenAction = (activeBtn && activeBtn.dataset && activeBtn.dataset.then) || 'save';
-    const btns = Array.from(f.querySelectorAll('button'));
-    btns.forEach(b => { b.disabled = true; });
-    const origHtml = activeBtn ? activeBtn.innerHTML : '';
-    if (activeBtn) activeBtn.innerHTML = '<span class="spinner"></span> Menyimpan...';
-
-    const payload = {
-      id: idVal,
-      kodeLacak: kodeVal,
-      rowNumber: rowVal > 1 ? rowVal : 0,
-      status: statusVal,
-      nomorSurat: cleanNo,
-      catatanAdmin: catatanVal
-    };
-
-    try {
-      const r = await saveToServer('updateSuratStatus', Object.assign({ payload }, payload));
-      if (r && r.ok) {
-        const srv = (r.record && typeof r.record === 'object') ? r.record : ((r.data && typeof r.data === 'object') ? r.data : {});
-        const finalStatus = normalizeSuratStatusClient(srv.status || r.status || statusVal);
-        const finalNo = srv.nomorSurat !== undefined ? srv.nomorSurat : (r.nomorSurat !== undefined ? r.nomorSurat : cleanNo);
-        const finalCatatan = srv.catatanAdmin !== undefined ? srv.catatanAdmin : (r.catatanAdmin !== undefined ? r.catatanAdmin : catatanVal);
-        const updated = applyLocalSuratUpdate(idVal, kodeVal, Object.assign({}, srv, {
-          status: finalStatus,
-          nomorSurat: finalNo,
-          catatanAdmin: finalCatatan
-        }), rowVal);
-
-        const finalId = (updated && updated.id) || srv.id || r.id || idVal;
-        const finalKode = (updated && updated.kodeLacak) || srv.kodeLacak || r.kodeLacak || kodeVal;
-
-        closeModal();
-        render();
-        toast(`Status surat diperbarui ke "${finalStatus}".`, 'success');
-        if (thenAction === 'preview' && typeof openPreviewSuratModal === 'function') {
-          openPreviewSuratModal(finalId, finalKode);
-        }
-        if (typeof syncAdminData === 'function') {
-          await syncAdminData({ force: true });
-        }
-      } else if (r && r.code !== 'UNAUTHORIZED' && errBox) {
-        errBox.textContent = (r && r.error) || 'Gagal memperbarui status surat.';
-        errBox.classList.remove('hidden');
-      }
-    } catch (err) {
-      if (errBox) {
-        errBox.textContent = 'Kesalahan: ' + (err && err.message ? err.message : err);
-        errBox.classList.remove('hidden');
-      }
-    } finally {
-      f.dataset.submitting = '0';
-      btns.forEach(b => { b.disabled = false; });
-      if (activeBtn) activeBtn.innerHTML = origHtml;
-    }
-  }, true);
     init();
+  })();
   </script>
 </body>
 </html>
